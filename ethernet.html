@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("psi-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-    <link rel="stylesheet" href="css/style.css?v=5">
+    <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
   <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
@@ -50,15 +50,34 @@
       <h2 id="kabely">Pět druhů drátu</h2>
       <figure class="scene">
         <img src="img/pt-cables.webp" alt="Nabídka kabelů v Packet Traceru: měď, optika, konzole, sériový a automatická volba.">
-        <figcaption>V Packet Traceru jsou kabely vlevo dole, ikona blesku. Tohle je ta nabídka.</figcaption>
+        <figcaption>Kabely jsou v Packet Traceru vlevo dole, pod ikonou blesku.</figcaption>
       </figure>
-      <p><strong>Přímý</strong> (straight-through) dáváš mezi různé věci: počítač do switche, router do switche. V programu je to plná měděná čára. Tohle budeš používat pořád.</p>
-      <p><strong>Křížený</strong> (crossover) byl na stejný typ se stejným: počítač s počítačem, switch se switchem, router s routerem. V programu je čárkovaný. Dnes to často zachrání auto-MDIX, ale v Packet Traceru ho nemají všichni, takže stejné krabice občas křížený kabel potřebují.</p>
-      <p><strong>Konzolový</strong> je jen na nastavování. Světle modrý kabel z počítače do switche nebo routeru, když ještě nemají IP. Na počítači pak Desktop a Terminal. Data spolužáků po něm nejezdí.</p>
-      <p><strong>Sériový</strong> je starý propoj routerů na delší trasu. V učebnici pořád žije. V programu vypadá jako blesk s hodinami a router musí mít sériový modul. Hodiny (clock rate) nastavuje jen jedna strana, ta s koncem DCE.</p>
-      <p><strong>Optika</strong> vozí světlo, ne elektřinu. Dlouhé trasy a páteř. Oba konce musí být optické porty.</p>
-      <p>V Packet Traceru je nejjistější blesk <strong>Automatically Choose Connection Type</strong>. Sáhne pro správný kabel sám. Když linka zůstane červená, kabel je špatně, port neexistuje, nebo je interface vypnutý. Oranžová chvíli po zapojení často znamená, že switch pouští Spanning Tree a port ještě nepouští data. Zelená je v provozu.</p>
-      <p>Rychlost a duplex se dnes domluví samy. Plný duplex znamená, že obě strany mluví zároveň a na tom spoji není kolize. Poloviční duplex je stará sdílená řeč, buď mluvíš, nebo posloucháš. Hub umí jen poloviční.</p>
+      <div class="wire">
+        <h3>Přímý</h3>
+        <p>Počítač do switche. Router do switche.</p>
+        <p>V programu plná měděná čára. Tenhle budeš dávat skoro vždycky.</p>
+      </div>
+      <div class="wire">
+        <h3>Křížený</h3>
+        <p>Stejné se stejným. Počítač s počítačem, switch se switchem.</p>
+        <p>V programu čárkovaná čára.</p>
+      </div>
+      <div class="wire">
+        <h3>Konzolový</h3>
+        <p>Jen na nastavování. Světle modrý.</p>
+        <p>Po něm nejezdí data spolužáků. Na počítači otevři Desktop a Terminal.</p>
+      </div>
+      <div class="wire">
+        <h3>Sériový</h3>
+        <p>Starý kabel mezi dvěma routery.</p>
+        <p>Vypadá jako blesk. Hodiny nastavuje jen jedna strana.</p>
+      </div>
+      <div class="wire">
+        <h3>Optika</h3>
+        <p>Světlo, ne elektřina. Dlouhé trasy.</p>
+        <p>Oba konce musí být optické porty.</p>
+      </div>
+      <p>Když nevíš který vzít, zvol v Packet Traceru blesk <strong>Automatically Choose Connection Type</strong>. Červená čára znamená špatný kabel nebo vypnutý port. Zelená znamená, že to jede.</p>
 
       <aside class="note remember">
         <strong>Zapamatuj si</strong>
@@ -67,7 +86,7 @@
     </article>
   </main>
   <script src="js/ipmath.js"></script>
-  <script src="js/site.js?v=5"></script>
+  <script src="js/site.js?v=6"></script>
   <script src="js/tools.js"></script>
 </body>
 </html>
