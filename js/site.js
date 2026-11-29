@@ -50,12 +50,11 @@
     });
 
     const nav = groups.map((group) => {
-      const open = group.items.some((lesson) => lesson.file === current);
       const links = group.items.map((lesson) => {
         const here = lesson.file === current;
         return `<a href="${lesson.file}" class="${here ? "is-here" : ""}" ${here ? 'aria-current="page"' : ""}>${lesson.title}</a>`;
       }).join("");
-      return `<details class="nav-group" ${open ? "open" : ""}><summary class="nav-label">${group.name}</summary>${links}</details>`;
+      return `<div class="nav-group"><p class="nav-label">${group.name}</p>${links}</div>`;
     }).join("");
 
     sidebar.innerHTML = `
@@ -108,9 +107,10 @@
           if (show) any = true;
         });
         group.hidden = q.length > 0 && !any;
-        if (q && any) group.open = true;
       });
     });
+    const hereLink = sidebar.querySelector("#sitenav a.is-here");
+    if (hereLink) hereLink.scrollIntoView({ block: "nearest" });
   }
 
   const menu = document.querySelector(".menu");
