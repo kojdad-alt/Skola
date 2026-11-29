@@ -174,4 +174,56 @@
   foot.className = "site-foot";
   foot.innerHTML = "Poznámky pro třídu, napsané vlastními slovy. Není to text Cisca ani oficiální maturitní otázky tvé školy. Úkoly z NetAcadu piš sám, tohle je na pochopení.";
   document.querySelector("main").appendChild(foot);
+
+  document.querySelectorAll("article p").forEach((p) => {
+    if (p.closest(".wire, .lede, .tool, .steps, .quiz, .cli-log")) return;
+    if (p.children.length && p.querySelector("div, table, ul, ol, img")) return;
+    const html = p.innerHTML.trim();
+    if (html.length < 280) return;
+    const parts = html.split(/(?<=[.!?])\s+(?=[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ„])/).filter(Boolean);
+    if (parts.length < 3) return;
+    const chunks = [];
+    for (let i = 0; i < parts.length; i += 2) chunks.push(parts.slice(i, i + 2).join(" "));
+    const frag = document.createDocumentFragment();
+    chunks.forEach((part) => {
+      const next = document.createElement("p");
+      next.innerHTML = part;
+      frag.appendChild(next);
+    });
+    p.replaceWith(frag);
+  });
+
+  document.querySelectorAll(".table-wrap table").forEach((table) => {
+    const heads = Array.from(table.querySelectorAll("thead th")).map((th) => th.textContent.trim());
+    const box = document.createElement("div");
+    box.className = "wires";
+    table.querySelectorAll("tbody tr").forEach((tr) => {
+      const cells = Array.from(tr.children);
+      const wire = document.createElement("div");
+      wire.className = "wire";
+      cells.forEach((cell, i) => {
+        const text = cell.textContent.trim();
+        if (!text) return;
+        if (i === 0) {
+          const h = document.createElement("h3");
+          h.innerHTML = cell.innerHTML;
+          wire.appendChild(h);
+          return;
+        }
+        const line = document.createElement("p");
+        if (heads[i]) {
+          const label = document.createElement("strong");
+          label.textContent = heads[i] + ": ";
+          line.appendChild(label);
+        }
+        const rest = document.createElement("span");
+        rest.innerHTML = cell.innerHTML;
+        line.appendChild(rest);
+        wire.appendChild(line);
+      });
+      box.appendChild(wire);
+    });
+    const wrap = table.closest(".table-wrap") || table;
+    wrap.replaceWith(box);
+  });
 })();
