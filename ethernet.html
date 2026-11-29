@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("psi-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-    <link rel="stylesheet" href="css/style.css?v=4">
+    <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
   <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
@@ -23,7 +23,7 @@
       <h1>MAC je adresa na jeden skok. IP je adresa na celou cestu.</h1>
       <p class="lede">Ethernet je způsob, jakým spolu na drátě mluví zařízení v lokální síti. Wi-Fi dělá podobnou práci vzduchem. Obojí předává rámec sousedovi, ne přes celý svět.</p>
 
-      <h2>MAC adresa</h2>
+      <h2 id="mac">MAC adresa</h2>
       <p>Má 48 bitů, tedy 6 bajtů, a píše se šestnáctkově: <code>3C:22:FB:A1:09:11</code>. Síťová karta ji má od výrobce. První polovina označuje výrobce, druhá konkrétní kartu. Dá se softwarově přepsat, na maturitu ale říkej, že patří kartě, ne člověku a ne síti.</p>
       <p>Broadcast MAC je <code>FF:FF:FF:FF:FF:FF</code>. Rámec s ní má dostat každý v dané VLAN. Switch ho pošle na všechny porty té VLAN kromě příchozího.</p>
       <p>IP broadcast <code>192.168.1.255</code> a MAC broadcast nejsou totéž, ale často jedou spolu. Zařízení, které chce oslovit všechny v podsíti, zabalí IP broadcast do rámce s MAC broadcastem.</p>
@@ -47,19 +47,16 @@
         <li><strong>Multicast</strong> je přihlášené skupině. Stream, některé routovací protokoly, v IPv6 i ohlášení routeru.</li>
       </ul>
 
-      <h2>Kabely, ať v Packet Traceru nesvítí červená</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Kabel</th><th>Kdy</th><th>V Packet Traceru</th></tr></thead>
-          <tbody>
-            <tr><td>Přímý, straight-through</td><td>Počítač do switche, router do switche. Různé typy zařízení.</td><td>Měděná plná čára. Nejběžnější volba.</td></tr>
-            <tr><td>Křížený, crossover</td><td>Kdysi stejný typ se stejným: PC s PC, switch se switchem, router s routerem.</td><td>Čárkovaná měď. Dneska to často zachrání auto-MDIX a kabel je jedno. V PT to auto-MDIX nemají všichni, proto stejné typy občas potřebují křížený.</td></tr>
-            <tr><td>Konzolový</td><td>Nastavování switche nebo routeru z počítače, když ještě nemá IP.</td><td>Světle modrý. Na PC pak Desktop, Terminal. Data uživatelů po něm nejezdí.</td></tr>
-            <tr><td>Sériový</td><td>Starší propoj routerů na WAN. V učebnici pořád žije.</td><td>Blesk s hodinami, a na routeru musíš mít sériový modul. Hodiny, clock rate, dává jen jedna strana, DCE.</td></tr>
-            <tr><td>Optika</td><td>Dlouhé trasy a páteř. Světlo místo elektřiny.</td><td>Symbol vlákna. Oba konce musí být fiber porty.</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h2 id="kabely">Pět druhů drátu</h2>
+      <figure class="scene">
+        <img src="img/pt-cables.webp" alt="Nabídka kabelů v Packet Traceru: měď, optika, konzole, sériový a automatická volba.">
+        <figcaption>V Packet Traceru jsou kabely vlevo dole, ikona blesku. Tohle je ta nabídka.</figcaption>
+      </figure>
+      <p><strong>Přímý</strong> (straight-through) dáváš mezi různé věci: počítač do switche, router do switche. V programu je to plná měděná čára. Tohle budeš používat pořád.</p>
+      <p><strong>Křížený</strong> (crossover) byl na stejný typ se stejným: počítač s počítačem, switch se switchem, router s routerem. V programu je čárkovaný. Dnes to často zachrání auto-MDIX, ale v Packet Traceru ho nemají všichni, takže stejné krabice občas křížený kabel potřebují.</p>
+      <p><strong>Konzolový</strong> je jen na nastavování. Světle modrý kabel z počítače do switche nebo routeru, když ještě nemají IP. Na počítači pak Desktop a Terminal. Data spolužáků po něm nejezdí.</p>
+      <p><strong>Sériový</strong> je starý propoj routerů na delší trasu. V učebnici pořád žije. V programu vypadá jako blesk s hodinami a router musí mít sériový modul. Hodiny (clock rate) nastavuje jen jedna strana, ta s koncem DCE.</p>
+      <p><strong>Optika</strong> vozí světlo, ne elektřinu. Dlouhé trasy a páteř. Oba konce musí být optické porty.</p>
       <p>V Packet Traceru je nejjistější blesk <strong>Automatically Choose Connection Type</strong>. Sáhne pro správný kabel sám. Když linka zůstane červená, kabel je špatně, port neexistuje, nebo je interface vypnutý. Oranžová chvíli po zapojení často znamená, že switch pouští Spanning Tree a port ještě nepouští data. Zelená je v provozu.</p>
       <p>Rychlost a duplex se dnes domluví samy. Plný duplex znamená, že obě strany mluví zároveň a na tom spoji není kolize. Poloviční duplex je stará sdílená řeč, buď mluvíš, nebo posloucháš. Hub umí jen poloviční.</p>
 
@@ -70,7 +67,7 @@
     </article>
   </main>
   <script src="js/ipmath.js"></script>
-  <script src="js/site.js?v=4"></script>
+  <script src="js/site.js?v=5"></script>
   <script src="js/tools.js"></script>
 </body>
 </html>

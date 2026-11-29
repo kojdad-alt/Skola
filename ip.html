@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("psi-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-    <link rel="stylesheet" href="css/style.css?v=4">
+    <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
   <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
@@ -23,7 +23,7 @@
       <h1>IP adresa je číslo rozhraní v síti.</h1>
       <p class="lede">Není to číslo člověka ani číslo „internetu“. Je to číslo jedné síťové karty, jednoho portu routeru, jednoho wifi připojení. Jeden počítač jich může mít víc.</p>
 
-      <h2>Čtyři čísla</h2>
+      <h2 id="ipv4">IPv4, čtyři čísla</h2>
       <p>IPv4 je 32 bitů. Aby se to dalo vyslovit, píše se jako čtyři bajty oddělené tečkou. Každý bajt je 0 až 255. <code>192.168.1.10</code> je tedy čtyři bajty, ne čtyři náhodná čísla, která smíš libovolně nafouknout.</p>
       <p>Bajt je 8 bitů. Bit je nula nebo jednička. Hodnoty bitů v bajtu jsou pořád stejné, zleva doprava:</p>
       <div class="tool" data-tool="bits">
@@ -96,7 +96,7 @@
       <h2>Třídy A, B, C</h2>
       <p>Kdysi se velikost sítě poznala podle prvního čísla. 1 až 126 bylo A a maska <code>/8</code>. 128 až 191 bylo B a <code>/16</code>. 192 až 223 bylo C a <code>/24</code>. Dneska se sítě krájí prefixem jakkoli, třeba <code>192.168.5.0/27</code>. Říká se tomu CIDR. Třídu zmiň, když se na ni učitel ptá, a hned řekni, že v provozu rozhoduje prefix, ne první bajt.</p>
 
-      <h2>IPv6 v jedné obrazovce</h2>
+      <h2 id="ipv6">IPv6 v jedné obrazovce</h2>
       <p>IPv4 adres je málo, proto existuje IPv6. Má 128 bitů a píše se v šestnáctkové soustavě, osm skupin. Nuly se smí jednou stáhnout na <code>::</code>. <code>2001:db8::1</code> je dokumentační příklad, klidně ho používej v sešitě.</p>
       <ul>
         <li>Na lokální síti je skoro vždy prefix <code>/64</code>.</li>
@@ -112,7 +112,7 @@
     </article>
   </main>
   <script src="js/ipmath.js"></script>
-  <script src="js/site.js?v=4"></script>
+  <script src="js/site.js?v=5"></script>
   <script src="js/tools.js"></script>
 </body>
 </html>

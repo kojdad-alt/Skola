@@ -2,13 +2,13 @@
   "use strict";
 
   const LESSONS = [
-    { group: "Začni tady", file: "index.html", title: "Rozcestník", blurb: "Jak tenhle web číst a v jakém pořadí jít, když ti síť nic neříká.", minutes: 3 },
-    { group: "Začni tady", file: "zaklady.html", title: "Co je vůbec síť", blurb: "LAN, WAN, topologie a proč učebna vypadá jako hvězda.", minutes: 12 },
-    { group: "Začni tady", file: "zarizeni.html", title: "PC, switch, router", blurb: "Kdo čte MAC, kdo čte IP a proč hub už ve škole nepotkáš.", minutes: 14 },
-    { group: "Adresy a cesta", file: "ip.html", title: "IP, maska, brána, DNS", blurb: "Čtyři čísla. Bez nich ostatní kapitoly nedávají smysl.", minutes: 20 },
+    { group: "Začni tady", file: "index.html", title: "Cesta od nuly", blurb: "Deset kroků. Klikni na jedničku a jdi po řadě.", minutes: 3 },
+    { group: "Začni tady", file: "zaklady.html", title: "1. Co je síť", blurb: "LAN, WAN, topologie a proč učebna vypadá jako hvězda.", minutes: 12 },
+    { group: "Začni tady", file: "ethernet.html", title: "2. Kabely a MAC", blurb: "Druhy drátů a adresa karty na jeden skok.", minutes: 14 },
+    { group: "Začni tady", file: "zarizeni.html", title: "3. PC, switch, router", blurb: "Kdo čte MAC, kdo čte IP a proč hub už ve škole nepotkáš.", minutes: 14 },
+    { group: "Začni tady", file: "ip.html", title: "4. IPv4 a IPv6", blurb: "Čtyři čísla, maska, brána a delší adresa IPv6.", minutes: 20 },
     { group: "Adresy a cesta", file: "paket.html", title: "Cesta jednoho paketu", blurb: "Od kliknutí na web po odpověď serveru, s konkrétními adresami.", minutes: 15 },
     { group: "Adresy a cesta", file: "modely.html", title: "OSI a TCP/IP", blurb: "Sedm vrstev lidsky. Tohle u maturity chtějí slyšet nahlas.", minutes: 14 },
-    { group: "Adresy a cesta", file: "ethernet.html", title: "Ethernet, MAC a kabely", blurb: "Rámec, ARP a proč v Packet Traceru svítí červená.", minutes: 14 },
     { group: "Přepínání a směrování", file: "switching.html", title: "Switch a VLAN", blurb: "Jak switch pozná kam to poslat, a k čemu je VLAN.", minutes: 16 },
     { group: "Přepínání a směrování", file: "routing.html", title: "Router a cesty", blurb: "Směrovací tabulka, statická cesta a výchozí brána.", minutes: 16 },
     { group: "Přepínání a směrování", file: "subnetting.html", title: "Subnetting bez paniky", blurb: "Počítání podsítí metodou, která funguje u tabule.", minutes: 25 },

@@ -586,6 +586,49 @@ tr:last-child td { border-bottom: 0; }
   color: #7dffb3;
   font-weight: 700;
 }
+.trail {
+  list-style: none;
+  margin: 0.4rem 0 1.6rem;
+  padding: 0;
+}
+.trail a {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  gap: 0.85rem;
+  align-items: start;
+  text-decoration: none;
+  color: inherit;
+  padding: 0.85rem 0.15rem;
+  border-bottom: 1px solid var(--line);
+}
+.trail .n {
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--btn);
+  color: var(--btn-ink);
+  font-weight: 700;
+}
+.trail strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.28rem;
+  line-height: 1.2;
+}
+.trail a > span:last-child { color: var(--muted); }
+.trail strong { color: var(--ink); }
+.trail a.start {
+  background: var(--paper);
+  border: 2px solid var(--btn);
+  border-bottom: 2px solid var(--btn);
+  border-radius: 1rem;
+  padding: 1rem;
+  margin-bottom: 0.35rem;
+}
+.trail a:hover strong { color: var(--teal-dark); }
+
 .course-jump {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
