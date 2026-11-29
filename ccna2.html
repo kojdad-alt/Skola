@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CCNA 2, modul po modulu · Počítačové sítě</title>
+  <meta name="description" content="CCNA 2 Switching, Routing and Wireless Essentials: VLAN, STP, EtherChannel, DHCP, HSRP, WLAN a statické cesty.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <article>
+      <p class="here" aria-label="Pořadí kapitoly"></p>
+      <p class="back"><a href="index.html">Rozcestník</a></p>
+      <p class="kicker">CCNA 2 · Switching, Routing, and Wireless Essentials</p>
+      <h1>Dvojka je pořád ta samá škola, jen už jich je víc vedle sebe.</h1>
+      <p class="lede">CCNA 2 přidává oddělení sítí na jednom switchi, záložní cesty, rozdávání adres a wifi. Bez jedničky, tedy bez masky a bez rozdílu MAC a IP, to nedává smysl. Základ VLAN je v <a href="switching.html">switchi</a>, základ cest v <a href="routing.html">routeru</a>. Tady je zbytek, který krátké kapitoly neobsahují.</p>
+
+      <h2>1. Basic Device Configuration</h2>
+      <p>Opakování šablony z jedničky, plus věci, které se v dvojce začnou chtít pořád. Banner, ať je na zařízení vidět, čí je. Synchronní logování, ať hláška nepřepíše rozepsaný příkaz. A vypnutí překladu překlepů v DNS.</p>
+      <div class="code">
+        <div class="code-bar"><span>drobnosti, které laby chtějí</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>banner motd #Pouze sprava site#
+no ip domain-lookup
+line console 0
+ logging synchronous</code></pre>
+      </div>
+      <p>Když má rozhraní jet IPv4 i IPv6, říká se tomu dual stack. Obě adresy sedí na stejném portu, každá ve svém příkazu. IPv6 se samo nepřeposílá, musí být <code>ipv6 unicast-routing</code>.</p>
+
+      <h2>2. Switching Concepts</h2>
+      <p>Opakování: učení MAC, záplava, 300 sekund, store-and-forward versus cut-through, kolizní doména na port, broadcast doména na VLAN. Nové slovo je duplex. Full duplex na switchi znamená, že kolize na tom spoji prakticky nejsou, protože každé zařízení má svůj vysílací pár. Half duplex je dědictví hubu.</p>
+      <p>Když se MAC tabulka naplní, switch spadne zpátky do záplavy a chová se jako hub. Proto se na access portu omezuje počet MAC. To je port security o pár modulů níž.</p>
+
+      <h2>3. VLANs</h2>
+      <p>VLAN, access, trunk a 802.1Q jsou v <a href="switching.html">switchi</a>. Tady je DTP, protože na něm padají laby.</p>
+      <p>DTP je domluva „budeme trunk?“. Režim dynamic auto čeká, až si o trunk řekne druhá strana, a sám ho nenavrhne. Dynamic desirable trunk navrhne. Dva automaty trunk neudělají. Desirable s automatem nebo s druhým desirable ano. Access a trunk jsou natvrdo a nevyjednávají, když přidáš <code>switchport nonegotiate</code>.</p>
+      <aside class="note warn">
+        <strong>V labu trunk piš ručně</strong>
+        <p>Nespoléhej na DTP. Na portu k routeru nebo k druhému switchi dej <code>switchport mode trunk</code>. Na portu k počítači <code>switchport mode access</code> a VLAN. Native VLAN musí být na obou koncích trunku stejná.</p>
+      </aside>
+      <p>Hlasová VLAN je druhá značka na access portu, určená pro IP telefon. Telefon si vezme hlas, počítač za telefonem datovou VLAN. V CCNA stačí vědět, že existuje příkaz <code>switchport voice vlan 20</code> vedle <code>switchport access vlan 10</code>.</p>
+      <p>Mazání VLAN se dělá v globální konfiguraci: <code>no vlan 10</code>. Smazat VLAN 1 nejde, je výchozí. Rozhraní, které zůstane ve smazané VLAN, je mrtvé, dokud ho nepřeřadíš.</p>
+
+      <h2>4. Inter-VLAN Routing</h2>
+      <p>Mezi VLAN nejede nic, dokud někdo nesměruje. Dva způsoby.</p>
+      <p>Router na hůlce je jeden fyzický port, trunk do switche a podrozhraní pro každou VLAN. Příkazy jsou v <a href="cisco.html">Ciscu</a>. Číslo za <code>encapsulation dot1Q</code> je číslo VLAN, ne libovolná ozdoba. Fyzický port musí být <code>no shutdown</code>, i když IP leží až na podrozhraních.</p>
+      <p>Druhý způsob je přepínač vrstvy 3, v PT typicky 3560. Ten má virtuální rozhraní pro VLAN a směruje sám. Musíš zapnout směrování, jinak je to pořád jen switch.</p>
+      <div class="code">
+        <div class="code-bar"><span>3560, dvě VLAN</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>ip routing
+vlan 10
+vlan 20
+interface vlan 10
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+interface vlan 20
+ ip address 192.168.20.1 255.255.255.0
+ no shutdown</code></pre>
+      </div>
+      <p>Porty k počítačům zůstávají access ve své VLAN. Brána počítače je IP toho <code>interface vlan</code>. Když ping mezi VLAN nejde, <code>show ip route</code> musí obě sítě ukázat jako connected a <code>show vlan brief</code> musí mít porty ve správné VLAN.</p>
+
+      <h2>5. STP</h2>
+      <p>Dva kabely mezi switchi jsou záloha a zároveň smyčka. Broadcast by v ní jel dokola. Spanning Tree jednu cestu logicky vypne. Rychlá verze, kterou dneska switche jedou, je RSTP (802.1w). Pomalá stará je 802.1D.</p>
+      <p>Kořen stromu je switch s nejnižším bridge ID. Bridge ID je priorita plus MAC, a u Cisca se do priority ještě míchá číslo VLAN. Výchozí priorita je 32768. Nižší číslo vyhrává. Když je priorita stejná, vyhraje nižší MAC. Kořenem tedy často skončí nejstarší switch v síti, což nechceš. Proto se kořen určuje ručně:</p>
+      <div class="code">
+        <div class="code-bar"><span>kdo má být kořen</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>spanning-tree vlan 1 root primary
+spanning-tree vlan 1 root secondary</code></pre>
+      </div>
+      <p>Na každém jiném switchi je přesně jeden root port, kudy se jde ke kořeni. Na každém segmentu je jeden designated port, kudy segment mluví se zbytkem stromu. Ostatní porty jsou záloha a neposílají uživatelská data. U RSTP se záložnímu říká alternate.</p>
+      <p>Klasické stavy 802.1D jsou blocking, listening, learning, forwarding a disabled. Než port začne posílat, trvá to desítky sekund. RSTP má discarding, learning a forwarding a je hotové rychle. Oranžová dioda v PT je port, který ještě není forwarding, nebo je schválně záloha.</p>
+      <p>PortFast se dává na access port k počítači, ať PC nečeká na STP a dostane DHCP hned. Na trunk mezi switchi PortFast nepatří. BPDU guard na tom samém portu zařízení shodí, když se do zásuvky pro PC připojí cizí switch a začne posílat STP zprávy.</p>
+      <div class="code">
+        <div class="code-bar"><span>jen port k počítači</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>interface FastEthernet0/1
+ spanning-tree portfast
+ spanning-tree bpduguard enable</code></pre>
+      </div>
+
+      <h2>6. EtherChannel</h2>
+      <p>Víc kabelů mezi stejnými switchi STP normálně stáhne na jeden. EtherChannel z nich udělá jeden logický spoj, takže jedou data po všech a STP vidí jednu cestu, ne smyčku. Rozhraní se jmenuje <code>port-channel 1</code>.</p>
+      <p>Dva vyjednávací protokoly. LACP je standard, režimy active a passive. Active začne řeč, passive čeká. Aspoň jedna strana musí být active. PAgP je starší Cisco, režimy desirable a auto. Desirable začne řeč. Režim on je natvrdo bez domluvy a obě strany musí být on. LACP s PAgP dohromady trunk neudělá.</p>
+      <div class="code">
+        <div class="code-bar"><span>LACP, dva porty, pak trunk až na port-channelu</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>interface range FastEthernet0/1-2
+ channel-group 1 mode active
+interface port-channel 1
+ switchport mode trunk</code></pre>
+      </div>
+      <p>Než se kanál složí, porty musí mít stejnou rychlost, duplex, a stejné VLAN nastavení. Když to nesedí, v <code>show etherchannel summary</code> uvidíš příznaky, které nejsou <code>P</code> (bundled in port-channel). Písmeno <code>D</code> znamená down.</p>
+
+      <h2>7. DHCPv4</h2>
+      <p>Čtyři kroky DORA jsou v <a href="protokoly.html">protokolech</a>. Tady je router jako server. Nejdřív vyřadíš adresy, které se nemají půjčovat, typicky bránu a tiskárny. Pak pool.</p>
+      <div class="code">
+        <div class="code-bar"><span>router půjčuje 192.168.1.0/24</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>ip dhcp excluded-address 192.168.1.1 192.168.1.10
+ip dhcp pool LAN
+ network 192.168.1.0 255.255.255.0
+ default-router 192.168.1.1
+ dns-server 8.8.8.8</code></pre>
+      </div>
+      <p>Když server není ve stejné VLAN jako počítače, broadcast k němu nedojde. Na routeru v té VLAN se zapne pomocník. Ten z broadcastu udělá unicast a pošle ho na server.</p>
+      <div class="code">
+        <div class="code-bar"><span>relay, server je 192.168.2.10</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>interface GigabitEthernet0/0/0
+ ip helper-address 192.168.2.10</code></pre>
+      </div>
+      <p>Na PC v PT přepni IP Configuration na DHCP. Kontrola na routeru je <code>show ip dhcp binding</code> a <code>show ip dhcp pool</code>. Když PC spadne do 169.254, server neodpověděl: špatná VLAN, vypnutý port, chybějící helper, nebo pool je jiná síť než rozhraní.</p>
+
+      <h2>8. SLAAC a DHCPv6</h2>
+      <p>IPv6 často adresu z DHCP nepotřebuje. Router posílá ohlášení, RA. V něm je prefix, obvykle /64, a počítač si identifikátor doplní sám. Tomu se říká SLAAC. Výchozí brána není globální adresa routeru, ale jeho link-local.</p>
+      <p>Tři příznaky v RA rozhodují, co se děje dál. Žádný příznak, čistá SLAAC, i DNS umí jet v RA. Příznak O (other): adresu si PC složí samo, ale ostatní údaje, třeba DNS, si řekne bezestavovým DHCPv6. Příznak M (managed): adresu přiděluje stavové DHCPv6, podobně jako v IPv4.</p>
+      <p>Na routeru stačí pro SLAAC mít na rozhraní IPv6 adresu a zapnuté směrování. RA jde samo. Vypne se příkazem <code>ipv6 nd ra suppress</code>, a pak se PC adresy global samy nedočkají.</p>
+
+      <h2>9. FHRP</h2>
+      <p>Počítač má v bráně jedno číslo. Když ten router spadne, síť za ním je hluchá, i když vedle stojí druhý. HSRP, VRRP a GLBP to řeší virtuální IP. Počítače míří na ni. Jeden router je aktivní a odpovídá na ARP. Druhý čeká. Aktivní ztichne a druhý IP převezme.</p>
+      <p>HSRP je Cisco. Vyšší priorita vyhrává, výchozí je 100. Preempt znamená, že po návratu silnějšího routeru si roli vezme zpátky. Bez preempt zůstane aktivní ten, který roli jednou dostal.</p>
+      <div class="code">
+        <div class="code-bar"><span>virtuální brána 192.168.1.1</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>interface GigabitEthernet0/0/0
+ ip address 192.168.1.2 255.255.255.0
+ standby 1 ip 192.168.1.1
+ standby 1 priority 110
+ standby 1 preempt</code></pre>
+      </div>
+      <p>Na druhém routeru je vlastní adresa třeba <code>192.168.1.3</code>, stejná <code>standby 1 ip 192.168.1.1</code> a nižší priorita. Číslo skupiny, ta jednička, musí být stejné. PC mají bránu <code>192.168.1.1</code>, ne .2 ani .3. Kontrola je <code>show standby brief</code>.</p>
+
+      <h2>10 a 11. Bezpečnost LAN a switche</h2>
+      <p>Myšlenka je pořád stejná: access port nemá věřit každému, kdo se do něj připojí. Útoky stačí pojmenovat a vědět, čím se zastaví. Návod, jak je provést, sem nepatří.</p>
+      <ul>
+        <li>Cizí počítač ve školní zásuvce zastaví port security. Konfigurace je v <a href="bezpecnost.html">zabezpečení</a>. Port pak spadne do err-disabled a zvedá se přes <code>shutdown</code> a <code>no shutdown</code>.</li>
+        <li>Podvržený DHCP server, který rozdá svou bránu, zastaví DHCP snooping. Důvěryhodný je jen port směrem k opravdovému serveru. Ostatní jsou nedůvěryhodné a nabídky DHCP z nich switch zahodí.</li>
+        <li>Podvržené ARP, kdy se někdo vydává za bránu, zastaví Dynamic ARP Inspection. Kouká do tabulky, kterou si snooping postavil, a odpověď, která nesedí, zahodí.</li>
+        <li>VLAN hopping, prostrčení se do cizí VLAN, se zmenší tím, že trunky jsou jen tam, kde mají být, access porty mají vypnuté DTP a native VLAN není ta, ve které sedí uživatelé.</li>
+      </ul>
+      <div class="code">
+        <div class="code-bar"><span>DHCP snooping, důvěra jen na trunku k serveru</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>ip dhcp snooping
+ip dhcp snooping vlan 10
+interface GigabitEthernet0/1
+ ip dhcp snooping trust</code></pre>
+      </div>
+
+      <h2>12 a 13. WLAN</h2>
+      <p>Pojmy SSID, pásma a WPA jsou v <a href="wifi.html">Wi-Fi</a>. V dvojce k tomu přibude rozdíl dvou typů přístupového bodu. Autonomous AP se nastavuje sám, hodí se domů. Lightweight AP je hloupý vysílač a nastavení dostane z kontroléru WLC. Mezi nimi je tunel CAPWAP. Ve škole s dvaceti AP chceš kontrolér, ať kanály a hesla nejsou na každém jiné.</p>
+      <p>V Packet Traceru lab s WLC vypadá dlouze, ale pořád je to: vytvoř WLAN, dej jí SSID, zabezpečení WPA2, přiřaď VLAN a rozhraní, a AP ať je ve stejném switchi jako kontrolér. Klient pak dostane adresu z DHCP té VLAN. Když vidí SSID a nedostane adresu, není to „rozbitá wifi“, je to VLAN nebo DHCP.</p>
+
+      <h2>14. Routing Concepts</h2>
+      <p>Nejdelší shodující se prefix vyhrává. Když sedí víc cest se stejnou délkou, rozhodne administrative distance, důvěra ve zdroj cesty. Nižší číslo vyhrává.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Zdroj</th><th>AD</th></tr></thead>
+          <tbody>
+            <tr><td>přímo připojená síť</td><td>0</td></tr>
+            <tr><td>statická cesta</td><td>1</td></tr>
+            <tr><td>eBGP, jen ať číslo znáš, konfigurace BGPčka v CCNA není</td><td>20</td></tr>
+            <tr><td>OSPF</td><td>110</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Proto statická cesta přebije OSPF, když ukazuje na stejnou síť. Když chceš statickou jen jako zálohu, dáš jí horší AD, třeba 150, a použije se, až OSPF zmizí. Tomu se říká floating static.</p>
+      <div class="code">
+        <div class="code-bar"><span>záloha, která čeká, až OSPF spadne</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>ip route 192.168.2.0 255.255.255.0 10.0.0.2 150</code></pre>
+      </div>
+
+      <h2>15. IP Static Routing</h2>
+      <p>Syntaxe a to, že cesta musí být i zpátky, je v <a href="routing.html">routeru</a>. Na Ethernet piš next hop, IP souseda. Samotný výstupní interface na LAN nutí router dělat ARP na každou cílovou adresu na světě.</p>
+      <p>IPv6 statická cesta používá prefix, ne masku, a next hop bývá link-local. Když je next hop link-local, musíš říct i výstupní rozhraní, protože fe80 není jednoznačné napříč porty.</p>
+      <div class="code">
+        <div class="code-bar"><span>IPv6 výchozí cesta</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>ipv6 route ::/0 GigabitEthernet0/0/1 2001:db8:2::1</code></pre>
+      </div>
+
+      <h2>16. Troubleshoot Static and Default Routes</h2>
+      <p>Pořadí, když statická cesta „nejde“:</p>
+      <ol>
+        <li>Rozhraní k sousedovi je up/up. Jinak se cesta do tabulky často ani nedostane.</li>
+        <li>Next hop je v síti, kterou máš jako connected. Na next hop, který není soused, router cestu nepoužije.</li>
+        <li>V <code>show ip route</code> řádek opravdu je. Písmeno S, u výchozí S*.</li>
+        <li>Druhá strana má cestu zpátky. Jednosměrný ping je skoro vždy tohle.</li>
+        <li>Maska cíle není moc krátká ani moc dlouhá. /24 a /25 nejsou totéž a nejdelší prefix vyhraje i nad tou „hlavní“ cestou, kterou jsi myslel.</li>
+      </ol>
+      <aside class="note remember">
+        <strong>Zapamatuj si z celé dvojky</strong>
+        <p>Access a trunk piš ručně. Mezi VLAN směruje router na hůlce nebo L3 switch s <code>ip routing</code>. STP volí kořen podle nejnižší priority. EtherChannel je jeden logický kabel z několika, LACP active. DHCP pool potřebuje excluded adresy a mimo svou síť helper. Brána počítačů při HSRP je virtuální IP. Statická cesta musí mít pár i na zpáteční cestě.</p>
+      </aside>
+    </article>
+  </main>
+  <script src="js/ipmath.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>
