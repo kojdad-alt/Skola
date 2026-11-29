@@ -23,7 +23,10 @@ Všechno je psané česky, lidsky a krok za krokem.
 3. Pokračuj přes `CCNA1` -> `CCNA2` -> `CCNA3`
 4. Trénuj v [Packet Traceru](https://kojdad-alt.github.io/pocitacove-site/packet-tracer.html)
 5. Otestuj se v [Testu nanečisto](https://kojdad-alt.github.io/pocitacove-site/test.html)
-6. Když něco nejde, použij [Diagnostiku](https://kojdad-alt.github.io/pocitacove-site/diagnostika.html)
+6. Udělej [Mini lab](https://kojdad-alt.github.io/pocitacove-site/mini-lab.html) (2 PC + switch)
+7. Pak [Mini lab přes router](https://kojdad-alt.github.io/pocitacove-site/mini-lab-router.html)
+8. Bifluj [kartičky](https://kojdad-alt.github.io/pocitacove-site/karticky.html)
+9. Když něco nejde, použij [Diagnostiku](https://kojdad-alt.github.io/pocitacove-site/diagnostika.html) nebo [Typické chyby](https://kojdad-alt.github.io/pocitacove-site/chyby.html)
 
 ## Důležité poznámky
 

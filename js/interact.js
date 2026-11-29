@@ -390,4 +390,61 @@
     run("start", ["Start"]);
   });
 
+
+  const CARDS = [
+    { q: "Co dělá switch?", a: "Posílá rámce podle MAC adresy ve stejné síti (L2)." },
+    { q: "Co dělá router?", a: "Posílá pakety mezi různými IP sítěmi (L3)." },
+    { q: "K čemu je Default Gateway?", a: "Je to IP routeru ve tvé síti. Sem jde provoz mimo vlastní síť." },
+    { q: "Co znamená /24?", a: "Maska 255.255.255.0. První 3 čísla = síť, poslední = host." },
+    { q: "Co je administratively down?", a: "Port je vypnutý příkazem shutdown. Oprava: no shutdown." },
+    { q: "Kdy použiješ ping?", a: "Když chceš zjistit, jestli cíl vůbec odpovídá (IP konektivita)." },
+    { q: "Kdy použiješ tracert?", a: "Když chceš vidět, kudy paket jde a kde se ztrácí." },
+    { q: "Co je DNS?", a: "Překlad jména (seznam.cz) na IP adresu." },
+    { q: "K čemu je PuTTY?", a: "Program na SSH/Telnet/serial. Připojíš se jím na router mimo Packet Tracer." },
+    { q: "Proč 192.168.1.10 a 192.168.2.10 spolu napřímo nemluví?", a: "U /24 jsou to jiné sítě. Potřebují router." },
+    { q: "Co ukáže show ip interface brief?", a: "Rychlý přehled portů routeru: IP a jestli jsou up/up." },
+    { q: "Co je ARP?", a: "Zjišťování MAC adresy k známé IP ve stejné síti." }
+  ];
+
+  document.querySelectorAll("[data-tool=flashcards]").forEach((box) => {
+    const card = box.querySelector("[data-card]");
+    const left = box.querySelector("[data-left]");
+    const know = box.querySelector("[data-know]");
+    let deck = CARDS.slice();
+    let shown = null;
+    let flipped = false;
+    let known = 0;
+
+    const paint = () => {
+      if (left) left.textContent = String(deck.length);
+      if (know) know.textContent = String(known);
+      if (!deck.length) {
+        card.textContent = "Hotovo. Všechno umíš. Obnov stránku a jed znovu.";
+        return;
+      }
+      shown = deck[0];
+      flipped = false;
+      card.textContent = shown.q;
+    };
+
+    box.querySelector("[data-flip]").addEventListener("click", () => {
+      if (!shown) return;
+      flipped = !flipped;
+      card.textContent = flipped ? shown.a : shown.q;
+    });
+    card.addEventListener("click", () => box.querySelector("[data-flip]").click());
+    box.querySelector("[data-again]").addEventListener("click", () => {
+      if (!shown) return;
+      deck.push(deck.shift());
+      paint();
+    });
+    box.querySelector("[data-ok]").addEventListener("click", () => {
+      if (!shown) return;
+      deck.shift();
+      known += 1;
+      paint();
+    });
+    paint();
+  });
+
 })();

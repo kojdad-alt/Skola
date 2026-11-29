@@ -484,3 +484,20 @@ tr:last-child td { border-bottom: 0; }
   body { background: white; font-size: 12pt; }
   .code, .note, .card { box-shadow: none; }
 }
+
+
+.flash {
+  display: block;
+  width: 100%;
+  min-height: 9rem;
+  margin: 0.8rem 0;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(160deg, #172436, #24384f);
+  color: #f4f0e8;
+  font: 600 1.25rem/1.45 var(--serif);
+  text-align: left;
+  cursor: pointer;
+}
+.flash:hover { border-color: #c9b89a; }

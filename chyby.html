@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Typické chyby · Počítačové sítě</title>
+  <meta name="description" content="Nejčastější chyby v Packet Traceru a u maturity, vysvětlené lidsky.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+<aside id="sidebar"></aside>
+<main id="main">
+  <article>
+    <p class="here" aria-label="Pořadí kapitoly"></p>
+    <p class="back"><a href="index.html">Rozcestník</a></p>
+    <p class="kicker">Procvičování</p>
+    <h1>Typické chyby, které dělá skoro každý.</h1>
+    <p class="lede">Než se budeš vztekat, projdi tohle. V 80 % případů je to jedna z těchhle blbostí.</p>
+
+    <div class="tool" data-tool="pktfilter">
+      <label>Hledej chybu <input name="q" type="search" placeholder="např. ping, maska, no shutdown, DNS"></label>
+      <ul data-list>
+        <li data-k="administratively down no shutdown port vypnuty">
+          <strong>Port je administratively down</strong>
+          <p>Zapomněl jsi <code>no shutdown</code>. Router port je vypnutý v konfiguraci, i když kabel svítí.</p>
+        </li>
+        <li data-k="ping nejde brana gateway maska">
+          <strong>Ping na jinou síť nejde</strong>
+          <p>Chybí Default Gateway na PC, nebo je špatně. Gateway musí být IP routeru ve TVOJÍ síti.</p>
+        </li>
+        <li data-k="stejna sit ruzna sit maska /24">
+          <strong>PC mají IP, ale „nejsou ve stejné síti“</strong>
+          <p>U /24 musí sedět první 3 čísla. 192.168.1.10 a 192.168.2.10 = jiné sítě → potřebuješ router.</p>
+        </li>
+        <li data-k="dns web jde ping ip nejde jmeno">
+          <strong>Ping na IP jde, web na jméno ne</strong>
+          <p>DNS. Zkontroluj DNS server v IP Configuration / <code>ipconfig /all</code>.</p>
+        </li>
+        <li data-k="cerveny kabel wrong cable crossover straight">
+          <strong>Kabel je červený</strong>
+          <p>Špatný typ kabelu nebo špatný port. Na začátek používej auto kabel (blesk).</p>
+        </li>
+        <li data-k="169.254 dhcp">
+          <strong>IP začíná 169.254...</strong>
+          <p>DHCP nepřišlo. Buď není DHCP server, nebo je špatný kabel/VLAN.</p>
+        </li>
+        <li data-k="procenta pka save hostname description">
+          <strong>Ping jde, ale procenta v .pka nestoupají</strong>
+          <p>Čti poslední větu zadání. Často chce hostname, description nebo uložení configu.</p>
+        </li>
+        <li data-k="switch router mac ip">
+          <strong>Pleteš switch a router</strong>
+          <p>Switch = MAC (ve stejné síti). Router = IP (mezi sítěmi). Tohle je classic u ústního.</p>
+        </li>
+        <li data-k="putty console baud serial">
+          <strong>PuTTY nejde připojit</strong>
+          <p>Špatný COM port / špatná rychlost (většinou 9600) / není console kabel.</p>
+        </li>
+        <li data-k="ospf rip static route default">
+          <strong>Router nezná cestu dál</strong>
+          <p>Chybí default route nebo routing protokol. Zkus <code>show ip route</code>.</p>
+        </li>
+      </ul>
+      <p class="muted" data-empty hidden>Nic nenašlo. Zkus jiné slovo (ping, DNS, kabel...).</p>
+    </div>
+  </article>
+</main>
+<script src="js/ipmath.js"></script>
+<script src="js/site.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/interact.js"></script>
+</body>
+</html>
