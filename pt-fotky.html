@@ -28,10 +28,16 @@
       <figcaption>Při prvním spuštění uvidíš login. Ve škole většinou stačí "Guest Login" nebo školní Cisco účet podle pokynů učitele.</figcaption>
     </figure>
 
-    <h2>2) Kde co je v hlavním okně</h2>
+    <h2>2) Hlavní okno (skutečný screenshot)</h2>
     <figure>
-      <img src="img/ucebna.svg" alt="Schéma rozložení hlavních částí Packet Traceru" style="width:100%;border-radius:12px;border:1px solid var(--line);background:#0f1622;">
-      <figcaption>Horní lišta = otevření/uložení. Spodní levá část = zařízení. Spodní střed = typy kabelů. Uprostřed stavíš topologii.</figcaption>
+      <img src="img/pt-ui-main.webp" alt="Hlavní okno Cisco Packet Traceru" style="width:100%;border-radius:12px;border:1px solid var(--line);">
+      <figcaption>1) Nahoře jsou nástroje. 2) Uprostřed bílá plocha na topologii. 3) Dole vlevo vybíráš zařízení. 4) Dole vpravo přepínáš Realtime/Simulation.</figcaption>
+    </figure>
+
+    <h2>3) Kde vybereš dráty (kabely)</h2>
+    <figure>
+      <img src="img/pt-cables.webp" alt="Packet Tracer se zapnutou nabídkou kabelů" style="width:100%;border-radius:12px;border:1px solid var(--line);">
+      <figcaption>Klikni na blesk vlevo dole (Connections). Vedle se ukážou typy kabelů. Na začátek klidně používej auto-kabel (blesk).</figcaption>
     </figure>
 
     <div class="note">
@@ -39,7 +45,13 @@
       <p>Máš zařízení v ploše, ale nekomunikuje. Často je to jen špatný kabel nebo chybí <code>no shutdown</code> na routeru.</p>
     </div>
 
-    <h2>3) Který kabel použít (lidsky)</h2>
+    <h2>4) Kde přidáš PC a další koncová zařízení</h2>
+    <figure>
+      <img src="img/pt-end-devices.webp" alt="Packet Tracer s vybranou sekcí End Devices" style="width:100%;border-radius:12px;border:1px solid var(--line);">
+      <figcaption>Klikni na End Devices (ikona monitoru). Pak vyber třeba PC nebo Laptop a klikni do bílé plochy, tím zařízení položíš.</figcaption>
+    </figure>
+
+    <h2>5) Který kabel použít (lidsky)</h2>
     <ul>
       <li><strong>Auto kabel (blesk)</strong> — nejlepší pro začátek, Packet Tracer vybere sám.</li>
       <li><strong>Copper Straight-Through</strong> — PC ↔ switch, router ↔ switch.</li>
@@ -47,7 +59,13 @@
       <li><strong>Console</strong> — když jdeš do CLI přes konzoli.</li>
     </ul>
 
-    <h2>4) Co kliknout, když děláš úplný základ</h2>
+    <h2>6) Realtime vs Simulation (co to dělá)</h2>
+    <figure>
+      <img src="img/pt-simulation.webp" alt="Packet Tracer v režimu Simulation" style="width:100%;border-radius:12px;border:1px solid var(--line);">
+      <figcaption>V Simulation režimu vidíš tok paketů krok po kroku. Super na pochopení, proč ping prošel/neprošel.</figcaption>
+    </figure>
+
+    <h2>7) Co kliknout, když děláš úplný základ</h2>
     <ol>
       <li>Vlevo dole vyber <strong>End Devices</strong> a přetáhni 2× PC.</li>
       <li>Vyber <strong>Switches</strong>, dej 1× switch.</li>
