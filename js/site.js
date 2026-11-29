@@ -50,11 +50,12 @@
     });
 
     const nav = groups.map((group) => {
+      const open = group.items.some((lesson) => lesson.file === current);
       const links = group.items.map((lesson) => {
         const here = lesson.file === current;
         return `<a href="${lesson.file}" class="${here ? "is-here" : ""}" ${here ? 'aria-current="page"' : ""}>${lesson.title}</a>`;
       }).join("");
-      return `<p class="nav-label">${group.name}</p>${links}`;
+      return `<details class="nav-group" ${open ? "open" : ""}><summary class="nav-label">${group.name}</summary>${links}</details>`;
     }).join("");
 
     sidebar.innerHTML = `
@@ -62,6 +63,12 @@
         <span class="logo" aria-hidden="true">PSI</span>
         <span>Počítačové sítě<small>od nuly k maturitě</small></span>
       </a>
+      <nav class="course-jump" aria-label="Kurzy">
+        <a href="ccna1.html">CCNA 1</a>
+        <a href="ccna2.html">CCNA 2</a>
+        <a href="ccna3.html">CCNA 3</a>
+      </nav>
+      <button class="theme" id="theme" type="button"></button>
       <label class="finder">
         <span class="visually-hidden">Najdi kapitolu</span>
         <input id="find" type="search" placeholder="Najdi kapitolu" autocomplete="off">
@@ -69,20 +76,39 @@
       <nav id="sitenav" aria-label="Kapitoly">${nav}</nav>
     `;
 
+    const themeBtn = document.getElementById("theme");
+    const paintTheme = () => {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      themeBtn.textContent = dark ? "Světlý režim" : "Tmavý režim";
+      themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+    };
+    paintTheme();
+    themeBtn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("psi-theme", next); } catch (e) {}
+      paintTheme();
+    });
+
+    sidebar.querySelectorAll(".course-jump a").forEach((link) => {
+      if (link.getAttribute("href") === current) {
+        link.classList.add("is-here");
+        link.setAttribute("aria-current", "page");
+      }
+    });
+
     const find = document.getElementById("find");
     find.addEventListener("input", () => {
       const q = find.value.trim().toLowerCase();
-      sidebar.querySelectorAll("#sitenav a").forEach((link) => {
-        link.hidden = q.length > 0 && !link.textContent.toLowerCase().includes(q);
-      });
-      sidebar.querySelectorAll(".nav-label").forEach((label) => {
-        let node = label.nextElementSibling;
+      sidebar.querySelectorAll(".nav-group").forEach((group) => {
         let any = false;
-        while (node && !node.classList.contains("nav-label")) {
-          if (node.matches("a") && !node.hidden) any = true;
-          node = node.nextElementSibling;
-        }
-        label.hidden = !any;
+        group.querySelectorAll("a").forEach((link) => {
+          const show = q.length === 0 || link.textContent.toLowerCase().includes(q);
+          link.hidden = !show;
+          if (show) any = true;
+        });
+        group.hidden = q.length > 0 && !any;
+        if (q && any) group.open = true;
       });
     });
   }

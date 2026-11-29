@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem("psi-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -30,19 +31,45 @@
         <p>Jdi popořadě. Každá kapitola předpokládá tu předchozí a nic z NetAcadu. Cisco kurzy jsou CCNA 1 (sítě), CCNA 2 (přepínání, směrování, Wi-Fi) a CCNA 3 (větší síť, bezpečnost, automatizace). Maturita se ptá na stejné věci, jen kratším jazykem.</p>
       </aside>
 
-      <h2>Když máš hodinu a nevíš kde začít</h2>
+      <h2>Podle kurzu ve škole</h2>
+      <div class="courses">
+        <a class="course c1" href="ccna1.html">
+          <span class="course-tag">CCNA 1</span>
+          <strong>Sítě od nuly</strong>
+          <span>Kabel, IP, OSI a malá síť. Začni tady, když jednička nedává smysl.</span>
+        </a>
+        <a class="course c2" href="ccna2.html">
+          <span class="course-tag">CCNA 2</span>
+          <strong>Switch, VLAN, Wi-Fi</strong>
+          <span>Přepínání, statické cesty, DHCP a bezdrát. Až když sedí maska a brána.</span>
+        </a>
+        <a class="course c3" href="ccna3.html">
+          <span class="course-tag">CCNA 3</span>
+          <strong>Větší síť</strong>
+          <span>OSPF, ACL, NAT, bezpečnost a správa. Na maturitu hlavně princip.</span>
+        </a>
+      </div>
+      <p class="back"><a href="ccna.html">Celá mapa, co z kurzu je na které stránce</a></p>
+
+      <h2>Před hodinou, rychle</h2>
+      <div class="quick">
+        <a href="tahak.html"><strong>Tahák</strong><span>Masky, porty, příkazy.</span></a>
+        <a href="karticky.html"><strong>Kartičky</strong><span>Otoč a řekni to nahlas.</span></a>
+        <a href="test.html"><strong>Test nanečisto</strong><span>Krátké otázky, hned oprava.</span></a>
+        <a href="simulace.html"><strong>Maturitní simulace</strong><span>20 otázek a co zopakovat.</span></a>
+        <a href="diagnostika.html"><strong>Nejde síť</strong><span>Co napsat a co má vyjít.</span></a>
+        <a href="chyby.html"><strong>Typické chyby</strong><span>Packet Tracer, co se plete.</span></a>
+      </div>
+
+      <h2>Když začínáš od nuly</h2>
       <div class="path">
         <a href="zaklady.html"><strong>1. Co je síť</strong><span>Aby slovo „síť“ přestalo být mlha.</span></a>
         <a href="ip.html"><strong>2. IP adresa</strong><span>Čtyři čísla, maska a brána.</span></a>
         <a href="paket.html"><strong>3. Cesta paketu</strong><span>Co se stane po kliknutí na web.</span></a>
         <a href="packet-tracer.html"><strong>4. Packet Tracer</strong><span>Dva malé laby, ping musí projít.</span></a>
         <a href="prikazy.html"><strong>5. Ping a PuTTY</strong><span>Klikni na řádek a zjisti, co znamená.</span></a>
-        <a href="test.html"><strong>6. Test nanečisto</strong><span>Krátké otázky jako ve škole, hned oprava.</span></a>
-        <a href="mini-lab.html"><strong>7. Mini lab klik za klikem</strong><span>2 PC + switch + IP + ping jako recept.</span></a>
-        <a href="mini-lab-router.html"><strong>8. Mini lab přes router</strong><span>Dvě sítě + gateway. Maturitní klasika.</span></a>
-        <a href="karticky.html"><strong>9. Kartičky</strong><span>Rychlé biflování před hodinou.</span></a>
-        <a href="cli.html"><strong>10. CLI trenažér</strong><span>Piš příkazy jako na routeru.</span></a>
-        <a href="simulace.html"><strong>11. Maturitní simulace</strong><span>20 otázek + co zopakovat.</span></a>
+        <a href="mini-lab.html"><strong>6. Mini lab</strong><span>2 PC, switch, IP a ping.</span></a>
+        <a href="mini-lab-router.html"><strong>7. Lab přes router</strong><span>Dvě sítě a brána. Maturitní klasika.</span></a>
       </div>
 
       <h2>Co tady fakt je</h2>
