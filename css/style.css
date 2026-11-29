@@ -501,3 +501,43 @@ tr:last-child td { border-bottom: 0; }
   cursor: pointer;
 }
 .flash:hover { border-color: #c9b89a; }
+
+
+.cli-shell {
+  grid-column: 1 / -1;
+  background: #102018;
+  color: #d7ffe8;
+  border-radius: 0.9rem;
+  padding: 0.8rem;
+  border: 1px solid #244743;
+}
+.cli-log {
+  margin: 0;
+  min-height: 14rem;
+  max-height: 22rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+.cli-form {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.45rem;
+  align-items: center;
+  margin-top: 0.6rem;
+}
+.cli-form span {
+  font-family: var(--mono);
+  color: #7dffb3;
+  font-weight: 700;
+}
+.cli-form input {
+  background: #0b1611;
+  color: #e8fff2;
+  border: 1px solid #2f5a52;
+  border-radius: 0.45rem;
+  padding: 0.45rem 0.55rem;
+  font-family: var(--mono);
+}

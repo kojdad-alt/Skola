@@ -26,7 +26,9 @@ Všechno je psané česky, lidsky a krok za krokem.
 6. Udělej [Mini lab](https://kojdad-alt.github.io/pocitacove-site/mini-lab.html) (2 PC + switch)
 7. Pak [Mini lab přes router](https://kojdad-alt.github.io/pocitacove-site/mini-lab-router.html)
 8. Bifluj [kartičky](https://kojdad-alt.github.io/pocitacove-site/karticky.html)
-9. Když něco nejde, použij [Diagnostiku](https://kojdad-alt.github.io/pocitacove-site/diagnostika.html) nebo [Typické chyby](https://kojdad-alt.github.io/pocitacove-site/chyby.html)
+9. Piš příkazy v [CLI trenažéru](https://kojdad-alt.github.io/pocitacove-site/cli.html)
+10. Dej si [maturitní simulaci](https://kojdad-alt.github.io/pocitacove-site/simulace.html)
+11. Když něco nejde, použij [Diagnostiku](https://kojdad-alt.github.io/pocitacove-site/diagnostika.html) nebo [Typické chyby](https://kojdad-alt.github.io/pocitacove-site/chyby.html)
 
 ## Důležité poznámky
 
