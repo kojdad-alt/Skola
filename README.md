@@ -1,9 +1,32 @@
-# Počítačové sítě od nuly
+# Počítačové sítě od nuly (PSI + CCNA 1/2/3)
 
-Web pro třídu, která má PSI, Cisco CCNA 1, 2 a 3 a maturitu. Vysvětleno česky, od IP adresy po Packet Tracer. CCNA 1, 2 a 3 jsou sepsané modul po modulu, Packet Tracer po zařízeních, modulech a kabelech. Není to text Cisca ani oficiální otázky konkrétní školy.
+Jednoduchý web pro studenty, kteří chtějí pochopit sítě od úplných základů až po maturitu.  
+Všechno je psané česky, lidsky a krok za krokem.
 
-Otevři `index.html`, nebo po zapnutí GitHub Pages adresu v About repozitáře.
+## Rychlý start
 
-Pořadí kapitol je v levém menu. Kalkulačka sítě, cvičení na subnetting a odškrtávací seznam k ústnímu jedou v prohlížeči a nic nikam neposílají.
+- **Web online:** [kojdad-alt.github.io/pocitacove-site](https://kojdad-alt.github.io/pocitacove-site/)
+- **Domovská stránka v repu:** [`index.html`](index.html)
 
-Školní soubory `.pka` a hotová řešení labů sem nepatří.
+## Co na webu najdeš
+
+- **Základy sítí:** co je IP, maska, gateway, DNS, router, switch
+- **CCNA 1 / 2 / 3:** modul po modulu, lidské vysvětlení
+- **Packet Tracer:** zařízení, kabely, typické chyby a postupy
+- **Praktické příkazy:** `ping`, `tracert`, `ipconfig`, `nslookup`, `arp`, práce v PuTTY
+- **Interaktivní části:** kalkulačky, procvičování, test nanečisto, diagnostika "nejde síť"
+
+## Doporučená cesta učením
+
+1. Otevři [Rozcestník](https://kojdad-alt.github.io/pocitacove-site/index.html)
+2. Projdi kapitolu „Úplné základy“
+3. Pokračuj přes `CCNA1` -> `CCNA2` -> `CCNA3`
+4. Trénuj v [Packet Traceru](https://kojdad-alt.github.io/pocitacove-site/packet-tracer.html)
+5. Otestuj se v [Testu nanečisto](https://kojdad-alt.github.io/pocitacove-site/test.html)
+6. Když něco nejde, použij [Diagnostiku](https://kojdad-alt.github.io/pocitacove-site/diagnostika.html)
+
+## Důležité poznámky
+
+- Tohle není oficiální text Cisca ani oficiální maturitní zadání školy.
+- Školní soubory `.pka` ani hotová řešení labů sem nepatří.
+- Většina interaktivních nástrojů běží jen v prohlížeči a nic nikam neposílá.
