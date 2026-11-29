@@ -1,0 +1,137 @@
+(function () {
+  "use strict";
+
+  const LESSONS = [
+    { group: "Začni tady", file: "index.html", title: "Rozcestník", blurb: "Jak tenhle web číst a v jakém pořadí jít, když ti síť nic neříká.", minutes: 3 },
+    { group: "Začni tady", file: "zaklady.html", title: "Co je vůbec síť", blurb: "LAN, WAN, topologie a proč učebna vypadá jako hvězda.", minutes: 12 },
+    { group: "Začni tady", file: "zarizeni.html", title: "PC, switch, router", blurb: "Kdo čte MAC, kdo čte IP a proč hub už ve škole nepotkáš.", minutes: 14 },
+    { group: "Adresy a cesta", file: "ip.html", title: "IP, maska, brána, DNS", blurb: "Čtyři čísla. Bez nich ostatní kapitoly nedávají smysl.", minutes: 20 },
+    { group: "Adresy a cesta", file: "paket.html", title: "Cesta jednoho paketu", blurb: "Od kliknutí na web po odpověď serveru, s konkrétními adresami.", minutes: 15 },
+    { group: "Adresy a cesta", file: "modely.html", title: "OSI a TCP/IP", blurb: "Sedm vrstev lidsky. Tohle u maturity chtějí slyšet nahlas.", minutes: 14 },
+    { group: "Adresy a cesta", file: "ethernet.html", title: "Ethernet, MAC a kabely", blurb: "Rámec, ARP a proč v Packet Traceru svítí červená.", minutes: 14 },
+    { group: "Přepínání a směrování", file: "switching.html", title: "Switch a VLAN", blurb: "Jak switch pozná kam to poslat, a k čemu je VLAN.", minutes: 16 },
+    { group: "Přepínání a směrování", file: "routing.html", title: "Router a cesty", blurb: "Směrovací tabulka, statická cesta a výchozí brána.", minutes: 16 },
+    { group: "Přepínání a směrování", file: "subnetting.html", title: "Subnetting bez paniky", blurb: "Počítání podsítí metodou, která funguje u tabule.", minutes: 25 },
+    { group: "Přepínání a směrování", file: "protokoly.html", title: "TCP, UDP, DHCP, DNS, NAT", blurb: "Porty a protokoly, které se fakt objevují v otázkách.", minutes: 18 },
+    { group: "Přepínání a směrování", file: "wifi.html", title: "Wi-Fi", blurb: "SSID, 2,4 a 5 GHz a proč je kabel pořád jistější.", minutes: 10 },
+    { group: "Přepínání a směrování", file: "bezpecnost.html", title: "Zabezpečení sítě", blurb: "Firewall, ACL, hesla a co říct, když se zeptají na bezpečnost.", minutes: 14 },
+    { group: "Cisco a lab", file: "cisco.html", title: "Co je v tom Ciscu", blurb: "Módy IOS, příkazy a šablona, kterou opíšeš do routeru.", minutes: 20 },
+    { group: "Cisco a lab", file: "packet-tracer.html", title: "Packet Tracer od nuly", blurb: "Dva laby: ping ve stejné síti a ping přes router.", minutes: 35 },
+    { group: "Na maturitu", file: "ccna.html", title: "Mapa CCNA 1, 2 a 3", blurb: "Co je v kterém kurzu NetAcadu a kam to patří tady.", minutes: 8 },
+    { group: "Na maturitu", file: "maturita.html", title: "Jak odpovědět u tabule", blurb: "Kostra odpovědi a odškrtávací seznam okruhů.", minutes: 12 },
+    { group: "Na maturitu", file: "tahak.html", title: "Jedna stránka příkazů", blurb: "Masky, porty a příkazy, když už není čas číst kapitoly.", minutes: 5 },
+    { group: "Na maturitu", file: "slovnik.html", title: "Slovník", blurb: "Když v hodině padne slovo a nikdo neví, co znamená.", minutes: 5 },
+  ];
+
+  const current = location.pathname.split("/").pop() || "index.html";
+  const index = Math.max(0, LESSONS.findIndex((lesson) => lesson.file === current));
+
+  const sidebar = document.getElementById("sidebar");
+  if (sidebar) {
+    const groups = [];
+    LESSONS.forEach((lesson) => {
+      const last = groups[groups.length - 1];
+      if (!last || last.name !== lesson.group) groups.push({ name: lesson.group, items: [lesson] });
+      else last.items.push(lesson);
+    });
+
+    const nav = groups.map((group) => {
+      const links = group.items.map((lesson) => {
+        const here = lesson.file === current;
+        return `<a href="${lesson.file}" class="${here ? "is-here" : ""}" ${here ? 'aria-current="page"' : ""}>${lesson.title}</a>`;
+      }).join("");
+      return `<p class="nav-label">${group.name}</p>${links}`;
+    }).join("");
+
+    sidebar.innerHTML = `
+      <a class="brand" href="index.html">
+        <span class="logo" aria-hidden="true">PSI</span>
+        <span>Počítačové sítě<small>od nuly k maturitě</small></span>
+      </a>
+      <label class="finder">
+        <span class="visually-hidden">Najdi kapitolu</span>
+        <input id="find" type="search" placeholder="Najdi kapitolu" autocomplete="off">
+      </label>
+      <nav id="sitenav" aria-label="Kapitoly">${nav}</nav>
+    `;
+
+    const find = document.getElementById("find");
+    find.addEventListener("input", () => {
+      const q = find.value.trim().toLowerCase();
+      sidebar.querySelectorAll("#sitenav a").forEach((link) => {
+        link.hidden = q.length > 0 && !link.textContent.toLowerCase().includes(q);
+      });
+      sidebar.querySelectorAll(".nav-label").forEach((label) => {
+        let node = label.nextElementSibling;
+        let any = false;
+        while (node && !node.classList.contains("nav-label")) {
+          if (node.matches("a") && !node.hidden) any = true;
+          node = node.nextElementSibling;
+        }
+        label.hidden = !any;
+      });
+    });
+  }
+
+  const menu = document.querySelector(".menu");
+  if (menu && sidebar) {
+    menu.addEventListener("click", () => {
+      const open = sidebar.classList.toggle("open");
+      menu.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    sidebar.addEventListener("click", (event) => {
+      if (event.target.closest("a")) sidebar.classList.remove("open");
+    });
+  }
+
+  const article = document.querySelector("article");
+  if (article) {
+    let pager = article.querySelector(".pager");
+    if (!pager) {
+      pager = document.createElement("nav");
+      pager.className = "pager";
+      pager.setAttribute("aria-label", "Další kapitola");
+      article.appendChild(pager);
+    }
+    const prev = LESSONS[index - 1];
+    const next = LESSONS[index + 1];
+    pager.innerHTML = `
+      ${prev ? `<a class="prev" href="${prev.file}"><span>Předchozí</span><strong>${prev.title}</strong></a>` : "<span></span>"}
+      ${next ? `<a class="next" href="${next.file}"><span>Další</span><strong>${next.title}</strong></a>` : "<span></span>"}
+    `;
+  }
+
+  const list = document.getElementById("lesson-list");
+  if (list) {
+    const groups = [];
+    LESSONS.filter((lesson) => lesson.file !== "index.html").forEach((lesson) => {
+      const last = groups[groups.length - 1];
+      if (!last || last.name !== lesson.group) groups.push({ name: lesson.group, items: [lesson] });
+      else last.items.push(lesson);
+    });
+    list.innerHTML = groups.map((group) => `
+      <section class="group">
+        <h2>${group.name}</h2>
+        <div class="cards">
+          ${group.items.map((lesson) => `
+            <a class="card" href="${lesson.file}">
+              <span class="mins">${lesson.minutes} min</span>
+              <strong>${lesson.title}</strong>
+              <span>${lesson.blurb}</span>
+            </a>
+          `).join("")}
+        </div>
+      </section>
+    `).join("");
+  }
+
+  const here = document.querySelector(".here");
+  if (here) {
+    here.textContent = `${index + 1} / ${LESSONS.length}`;
+  }
+
+  const foot = document.createElement("footer");
+  foot.className = "site-foot";
+  foot.innerHTML = "Poznámky pro třídu, napsané vlastními slovy. Není to text Cisca ani oficiální maturitní otázky tvé školy. Úkoly z NetAcadu piš sám, tohle je na pochopení.";
+  document.querySelector("main").appendChild(foot);
+})();

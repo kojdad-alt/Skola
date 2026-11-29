@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Switch a VLAN · Počítačové sítě</title>
+  <meta name="description" content="Jak switch přepíná, co je VLAN, access a trunk, a proč Spanning Tree blokuje port.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <article>
+      <p class="here" aria-label="Pořadí kapitoly"></p>
+      <p class="back"><a href="index.html">Rozcestník</a></p>
+      <p class="kicker">CCNA 1 a 2</p>
+      <h1>Switch posílá rámec jen tam, kde má adresát.</h1>
+      <p class="lede">Dokud jsou všichni v jedné síti, router se neúčastní. Celou práci udělá switch. VLAN přijde ve chvíli, kdy v jednom switchi chceš víc oddělených sítí.</p>
+
+      <h2>Pět kroků, nic víc</h2>
+      <ol>
+        <li>Přijde rámec na port.</li>
+        <li>Switch si zapíše zdrojovou MAC a číslo portu. Tomu se říká učení.</li>
+        <li>Když cílovou MAC zná, pošle rámec jen tam. Tomu se říká forward.</li>
+        <li>Když ji nezná, nebo je to broadcast, pošle ji na všechny ostatní porty ve stejné VLAN. Flooding.</li>
+        <li>Na port, odkud rámec přišel, ho nevrací.</li>
+      </ol>
+      <p>Tabulka není věčná. Záznam po chvíli vyprší, u Cisca obvykle za 300 sekund, a switch se ho naučí znovu. Proto po výměně kabelu do jiného portu provoz za chvíli zase sedne.</p>
+
+      <h2>Proč VLAN</h2>
+      <p>Bez VLAN je celý switch jedna broadcast doména. DHCP, ARP a jakýkoli křik slyší všichni. Žáci a kancelář by si viděli na tiskárny a broadcast z učebny by budil ředitele.</p>
+      <p>VLAN je virtuální rozdělení. Porty ve VLAN 10 jsou jedna síť, porty ve VLAN 20 druhá, i když je to stejná železná krabice. Mezi VLAN se bez směrování nedostaneš. Broadcast z desítky do dvacítky neprojde.</p>
+      <aside class="note warn">
+        <strong>VLAN není heslo</strong>
+        <p>Je to oddělení provozu, ne šifrování. Kdo si přepojí kabel do jiného portu, je v jiné VLAN, pokud porty hlídáš. K bezpečnosti patří ještě hesla, port security a firewall. Samotná VLAN je plot, ne zámek.</p>
+      </aside>
+
+      <h2>Access a trunk</h2>
+      <p><strong>Access port</strong> vede k počítači, tiskárně nebo kameře. Je v jedné VLAN. Rámec odchází bez VLAN značky, zařízení o VLAN neví a ani nemusí.</p>
+      <p><strong>Trunk</strong> vede mezi switchi, nebo ze switche do routeru, když má router vozit víc VLAN po jednom kabelu. V rámci je značka 802.1Q: číslo VLAN. Druhá strana značku přečte a zařadí rámec do správné VLAN.</p>
+      <p>Native VLAN je VLAN, která na trunku jezdí bez značky. Na obou koncích musí být stejná, jinak si provoz přeleješ mezi sítěmi, ani nevíš jak. Nechávat native VLAN 1 a ještě v ní vozit uživatele je zlozvyk z laboratoře. V hodině to stačí pojmenovat.</p>
+
+      <div class="code">
+        <div class="code-bar"><span>switch, VLAN 10 a 20</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>enable
+configure terminal
+vlan 10
+ name Ucebna
+vlan 20
+ name Kancelar
+exit
+interface FastEthernet0/1
+ switchport mode access
+ switchport access vlan 10
+interface FastEthernet0/2
+ switchport mode access
+ switchport access vlan 20
+interface GigabitEthernet0/1
+ switchport mode trunk
+end
+write memory</code></pre>
+      </div>
+      <p>Jména portů se liší. Starší switch v PT má <code>FastEthernet0/1</code>. Novější má <code>GigabitEthernet1/0/1</code>. Neopisuj název z paměti, koukej na obrázek portu nebo na <code>show ip interface brief</code>. Příkaz <code>switchport mode trunk</code> na access portu k počítači je častá chyba: počítač značku nečeká a mlčí.</p>
+
+      <h2>Když mají VLAN spolu mluvit</h2>
+      <p>Učebna a kancelář se mají vidět jen tam, kde chceme, třeba na internet, a ne navzájem na disky. Stejně potřebují router, protože to jsou dvě IP sítě. Dva způsoby:</p>
+      <ul>
+        <li><strong>Router na hůlce.</strong> Jeden fyzický port routeru, trunk do switche, a na routeru podrozhraní pro každou VLAN. <code>GigabitEthernet0/0/0.10</code> má značku 10 a IP té sítě, <code>.20</code> má značku 20 a jinou IP.</li>
+        <li><strong>L3 switch.</strong> Switch dostane IP na vlan rozhraní a směruje sám. <code>interface vlan 10</code> a <code>ip address ...</code> a ještě <code>ip routing</code>.</li>
+      </ul>
+      <p>Příkazy na hůlku jsou v kapitole o Ciscu. Tady stačí důvod: VLAN oddělí broadcast, router je zase spojí tam, kde má paket cestu.</p>
+
+      <h2>Smyčka a Spanning Tree</h2>
+      <p>Dva kabely mezi dvěma switchi jsou pojistka, když jeden chcípne. Bez pojistky v logice jsou taky smyčka. Broadcast vletí dokola, kopíruje se a síť spadne. Říká se tomu broadcast storm.</p>
+      <p>Spanning Tree (STP, dneska spíš rychlé RSTP) jednu z těch cest logicky vypne. Fyzicky kabel svítí, data jím nejdou. Když ta živá cesta chcípne, blokovaná se otevře. V Packet Traceru to vidíš jako oranžový port, který po chvíli zezelená nebo zůstane blokovaný.</p>
+      <p>Kdo je kořen stromu, určuje priorita a MAC adresa switche. Nižší priorita vyhrává. Default je 32768. Příkaz <code>spanning-tree vlan 1 root primary</code> řekne switchi, ať si prioritu sníží a je kořen. Na maturitu stačí: STP ruší smyčky, jedna cesta zůstane záloha.</p>
+
+      <h2>Port security, jedna věta navíc</h2>
+      <p>Na access portu se dá říct: tady smí být jen tahle MAC, nebo jen jedna naučená. Cizí notebook po zapojení port shodí, nebo mu provoz zahodíš. Je to školní ochrana zásuvky ve zdi. Konfigurace je v kapitole o bezpečnosti.</p>
+
+      <aside class="note remember">
+        <strong>Zapamatuj si</strong>
+        <p>Switch se učí zdrojové MAC a posílá podle cílových. Neznámé a broadcast pouští všem ve VLAN. Access je jeden počítač, jedna VLAN, bez značky. Trunk vozí víc VLAN se značkou 802.1Q. Mezi VLAN směruje router. STP drží smyčku, aby se broadcast nezacyklil.</p>
+      </aside>
+    </article>
+  </main>
+  <script src="js/ipmath.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

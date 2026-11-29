@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OSI a TCP/IP · Počítačové sítě</title>
+  <meta name="description" content="Model OSI a TCP/IP vysvětlený na maturitu. Vrstvy, PDU a co říct u tabule.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <article>
+      <p class="here" aria-label="Pořadí kapitoly"></p>
+      <p class="back"><a href="index.html">Rozcestník</a></p>
+      <p class="kicker">Modely</p>
+      <h1>Vrstvy jsou jen způsob, jak se nehádat.</h1>
+      <p class="lede">Model není krabička v racku. Je to dohoda, kdo kterou práci dělá. Díky tomu umí prohlížeč od jednoho výrobce mluvit se serverem od druhého a po kabelu od třetího.</p>
+
+      <h2>OSI, sedm pater</h2>
+      <p>Klikej odshora. U maturity se vyjmenovávají od 7 k 1 nebo od 1 k 7, hlavně ať je nevynecháš a ke každé umíš jeden příklad. Pomůcka na pořadí: <strong>A</strong>plikace <strong>P</strong>rezentace <strong>R</strong>elace <strong>T</strong>ransport <strong>S</strong>íť <strong>S</strong>poj <strong>F</strong>yzika. Aspoň první písmena, zbytek je v tlačítkách.</p>
+      <div class="osi" data-tool="osi">
+        <div class="osi-stack">
+          <button type="button" data-layer="7">7 Aplikační</button>
+          <button type="button" data-layer="6">6 Prezentační</button>
+          <button type="button" data-layer="5">5 Relační</button>
+          <button type="button" data-layer="4">4 Transportní</button>
+          <button type="button" data-layer="3">3 Síťová</button>
+          <button type="button" data-layer="2">2 Spojová</button>
+          <button type="button" data-layer="1">1 Fyzická</button>
+        </div>
+        <div class="osi-detail"></div>
+      </div>
+
+      <h2>TCP/IP, čtyři patra, tenhle se fakt používá</h2>
+      <p>Internet nevznikl podle OSI. OSI je pěkná učební mapa. Provoz běží podle TCP/IP, který vrstvy 5, 6 a 7 slepuje do jedné a fyzickou se spojovou taky.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>TCP/IP</th><th>Odpovídá OSI</th><th>Příklady</th></tr></thead>
+          <tbody>
+            <tr><td>Aplikační</td><td>7, 6, 5</td><td>HTTP, DNS, DHCP, SSH</td></tr>
+            <tr><td>Transportní</td><td>4</td><td>TCP, UDP</td></tr>
+            <tr><td>Internetová</td><td>3</td><td>IP, ICMP</td></tr>
+            <tr><td>Síťového přístupu</td><td>2 a 1</td><td>Ethernet, Wi-Fi, kabely</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="note exam">
+        <strong>Věta k tabuli</strong>
+        <p>OSI má sedm vrstev a používá se k popisu. TCP/IP má čtyři a podle něj je postavený internet. Čísla portů jsou transport, IP adresy jsou síť, MAC adresy jsou spoj.</p>
+      </aside>
+
+      <h2>Proč je to k něčemu při závadě</h2>
+      <p>Když „nejde internet“, neopravuješ internet. Jdeš po vrstvách odspodu, protože vršek bez spodku nemá na čem jet.</p>
+      <ol>
+        <li>Fyzická: svítí linka? Je kabel v portu? Není Wi-Fi vypnutá?</li>
+        <li>Spoj: vidí switch MAC adresu? Není port vypnutý nebo ve špatné VLAN?</li>
+        <li>Síť: máš IP, masku a bránu? Ping na bránu projde? Ping na <code>8.8.8.8</code> projde?</li>
+        <li>Transport a aplikace: ping jede a web ne? Pak je to DNS, port, firewall nebo samotný server. Zkus otevřít stránku přes IP, nebo <code>nslookup seznam.cz</code>.</li>
+      </ol>
+      <p>Ping jede a jméno ne, je skoro vždy DNS. Jméno se přeloží a stránka stejně nejde, je to spíš port, firewall nebo cíl. Ping nejde ani na bránu, jsi pořád ve své síti a dál nemá smysl hledat.</p>
+
+      <h2>Co která krabička vidí</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Zařízení</th><th>Nejvýš, kam kouká</th></tr></thead>
+          <tbody>
+            <tr><td>Hub</td><td>vrstva 1, bity, všem</td></tr>
+            <tr><td>Switch</td><td>vrstva 2, MAC</td></tr>
+            <tr><td>Router</td><td>vrstva 3, IP</td></tr>
+            <tr><td>Firewall</td><td>často i vrstva 4, porty, a někdy výš</td></tr>
+            <tr><td>Počítač</td><td>všechno, od kabelu po prohlížeč</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Existuje i L3 switch. Umí přepínat podle MAC a k tomu směrovat mezi VLAN. Na CCNA 2 ho potkáš jako řešení „inter-VLAN“. Pořád platí, že směrování je rozhodnutí podle IP.</p>
+
+      <aside class="note remember">
+        <strong>Zapamatuj si</strong>
+        <p>Sedm vrstev OSI umět odříkat s příkladem. TCP/IP je slepená verze, podle které to doopravdy jezdí. Port je vrstva 4, IP je vrstva 3, MAC je vrstva 2. Diagnostika se dělá od kabelu nahoru.</p>
+      </aside>
+    </article>
+  </main>
+  <script src="js/ipmath.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

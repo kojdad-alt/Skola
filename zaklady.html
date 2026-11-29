@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Co je vůbec síť · Počítačové sítě</title>
+  <meta name="description" content="Co je počítačová síť, LAN, WAN a topologie. Základ pro maturitu z předmětu PSI.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <article>
+      <p class="here" aria-label="Pořadí kapitoly"></p>
+      <p class="back"><a href="index.html">Rozcestník</a></p>
+      <p class="kicker">Základy</p>
+      <h1>Síť je jen skupina zařízení, co si umí poslat data.</h1>
+      <p class="lede">Nic víc v tom na začátku není. Dva počítače s kabelem jsou síť. Učebna s dvaceti PC, tiskárnou a wifi je síť. Celý internet je síť sítí.</p>
+
+      <h2>K čemu to je</h2>
+      <p>Sdílet tiskárnu. Otevřít web, který neleží v tvé učebně. Nahrát úkol. Hrát hru s někým, kdo sedí jinde. Volat. Kdyby každé zařízení umělo jen samo sebe, žádný z těchhle úkonů neexistuje.</p>
+      <p>Ve škole to vypadá složitě, protože mezi tebou a webem je schovaná hromada krabiček. Každá dělá jednu nudnou práci. Až je budeš umět pojmenovat, předmět přestane být magie.</p>
+
+      <h2>Tři slova, která maturita chce hned</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Slovo</th><th>Znamená</th><th>Příklad</th></tr></thead>
+          <tbody>
+            <tr><td>LAN</td><td>Local Area Network. Síť na jednom místě, pod jednou správou.</td><td>Učebna, byt, jedna budova školy.</td></tr>
+            <tr><td>WAN</td><td>Wide Area Network. Síť přes města a státy, často cizí infrastruktura.</td><td>Internet. Propoj školních budov přes poskytovatele.</td></tr>
+            <tr><td>Internet</td><td>WAN poskládaná z mnoha sítí, které se domluvily na IP.</td><td>Cokoli s veřejnou adresou, na co se dostaneš z domova.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>MAN (městská síť) občas zazní taky. Je to síť velká jako město, mezi LAN a WAN. Na pochopení ti stačí LAN a WAN.</p>
+
+      <h2>Topologie: jak je to nakreslené</h2>
+      <p>Topologie je tvar. Kdo je s kým spojený. Učitel kreslí obrázky a chce název.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tvar</th><th>Jak vypadá</th><th>Proč o tom mluvit</th></tr></thead>
+          <tbody>
+            <tr><td>Hvězda</td><td>Všechno jde do jednoho středu, skoro vždy switche.</td><td>Takhle vypadá učebna. Když chcípne střed, nejde nikdo. Když chcípne jeden kabel, chcípne jeden počítač.</td></tr>
+            <tr><td>Sběrnice</td><td>Jeden společný kabel, na něj jsou všichni napíchnutí.</td><td>Staré sítě a koaxiál. Všichni slyší všechno. Dnescky už jen v učebnici.</td></tr>
+            <tr><td>Kruh</td><td>Každý má souseda vlevo a vpravo, dokola.</td><td>Také hlavně historie. Porucha jednoho místa rozbije okruh, pokud není druhá cesta.</td></tr>
+            <tr><td>Mesh</td><td>Hodně propojů, ideálně každý s každým.</td><td>Drahé a odolné. Páteř internetu a některé bezdrátové sítě. Výpadek jedné linky nic nepoloží.</td></tr>
+            <tr><td>Strom</td><td>Hvězdy napojené na další hvězdy.</td><td>Skutečná škola. Učebny do rozvaděče, rozvaděč do routeru, router ven.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="note exam">
+        <strong>Věta k tabuli</strong>
+        <p>Naše učebna je hvězda. Celá škola je strom hvězd. Internet je mesh sítí, které spolu směují.</p>
+      </aside>
+
+      <h2>Klient a server</h2>
+      <p>Server je počítač, který službu nabízí a obvykle běží pořád. Klient si o ni řekne a zase jde. Tvůj prohlížeč je klient. Počítač, na kterém leží web, je server. Stejná mašina umí být v jednu chvíli obojí: tiskárna je server tisku a přitom si sama sahá na časový server.</p>
+      <p>U maturity neříkej „server je velká skříň“. Server je role. Klidně to může být notebook ve skříni, nebo jeden program na školním serveru vedle deseti dalších.</p>
+
+      <h2>Rychlost, zpoždění, spolehlivost</h2>
+      <p>Tři různé věci, které se pletou:</p>
+      <ul>
+        <li><strong>Šířka pásma</strong> je kapacita linky. 1 Gb/s znamená, že linka unese miliardu bitů za sekundu, když je prázdná a v pohodě.</li>
+        <li><strong>Propustnost</strong> je to, co reálně proteče. Bývá menší. Dělí se o ni víc lidí, jsou tam hlavičky, ztráty, slabší kus cesty.</li>
+        <li><strong>Zpoždění (latence)</strong> je jak dlouho trvá, než první bit dorazí. Ping 2 ms je LAN. Ping 40 ms je už nějaká cesta po republice nebo dál. Na hru tě zajímá zpoždění víc než šířka pásma.</li>
+      </ul>
+      <p>Pozor na b a B. Mbps je megabit za sekundu, linky se tak značí. MB/s je megabajt za sekundu, tak se tváří stahování v prohlížeči. Jeden bajt je 8 bitů, takže 800 Mbps je zhruba 100 MB/s, ne 800.</p>
+
+      <h2>Co je paket</h2>
+      <p>Data se neposílají jako jeden nekonečný proud. Rozsekají se na kousky. Na síťové vrstvě se kousku říká paket. Na každém je adresa odesílatele a příjemce, aby ho krabičky po cestě uměly posunout dál. Detailně to rozebere kapitola o cestě paketu. Teď stačí: zpráva nejede v jednom kuse, jede po obálkách.</p>
+
+      <h2>Malá škola, kterou budeme používat pořád</h2>
+      <p>Ať se příklady nehádají, měj v hlavě tuhle budovu:</p>
+      <ul>
+        <li>Učebna má switch a počítače <code>192.168.1.10</code>, <code>192.168.1.11</code> a dál.</li>
+        <li>Router učebny má na straně učebny adresu <code>192.168.1.1</code>. To je výchozí brána.</li>
+        <li>Na druhé straně router kouká ven, do internetu.</li>
+        <li>Jména jako <code>seznam.cz</code> překládá DNS. V příkladech budeme brát <code>8.8.8.8</code>, veřejný DNS Googlu, ať je to konkrétní.</li>
+      </ul>
+      <aside class="note remember">
+        <strong>Zapamatuj si</strong>
+        <p>Síť přenáší data mezi zařízeními. LAN je u tebe, WAN je přes svět. Tvar zapojení je topologie. Hvězda je učebna, strom je škola. Data jedou v paketech, ne jako jeden nekonečný kabel myšlenek.</p>
+      </aside>
+    </article>
+  </main>
+  <script src="js/ipmath.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

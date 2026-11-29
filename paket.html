@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cesta jednoho paketu · Počítačové sítě</title>
+  <meta name="description" content="Co se stane od kliknutí na web po odpověď serveru: DNS, ARP, switch, router, NAT.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <article>
+      <p class="here" aria-label="Pořadí kapitoly"></p>
+      <p class="back"><a href="index.html">Rozcestník</a></p>
+      <p class="kicker">Jedna cesta</p>
+      <h1>Klikneš na web. Co se fakt stane.</h1>
+      <p class="lede">Vezmeme jeden počítač ve škole a jeden web. Čísla jsou vymyšlená schválně jednoduše, princip je tentýž jako v učebně.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kdo</th><th>Adresa</th></tr></thead>
+          <tbody>
+            <tr><td>Tvůj počítač</td><td><code>192.168.1.10/24</code>, brána <code>192.168.1.1</code>, DNS <code>8.8.8.8</code></td></tr>
+            <tr><td>Router, strana učebny</td><td><code>192.168.1.1/24</code></td></tr>
+            <tr><td>Router, strana ven</td><td>veřejná adresa, třeba <code>203.0.113.5</code></td></tr>
+            <tr><td>Web, na který jdeš</td><td>třeba <code>203.0.113.50</code>, port 443</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><code>203.0.113.0/24</code> je oficiální rozsah na příklady v dokumentaci. Nikomu tím nepingáš do obýváku.</p>
+
+      <ol class="steps">
+        <li>
+          <h3>Prohlížeč má jméno, ne číslo</h3>
+          <p>Napíšeš <code>https://seznam.cz</code>. Počítač s jménem nic nesměruje. Potřebuje IP. Podívá se do své paměti. Když ji nemá, zeptá se DNS serveru <code>8.8.8.8</code> na portu 53.</p>
+        </li>
+        <li>
+          <h3>DNS není ve tvé síti, takže paket jde na bránu</h3>
+          <p><code>8.8.8.8</code> AND maska <code>255.255.255.0</code> není <code>192.168.1.0</code>. Jiná síť. Počítač tedy nehledá MAC adresu Googlu. Hledá MAC adresu brány <code>192.168.1.1</code>.</p>
+        </li>
+        <li>
+          <h3>ARP: „kdo z vás má 192.168.1.1?“</h3>
+          <p>IP brány zná, MAC ne. Pošle broadcast na celou učebnu: kdo má <code>192.168.1.1</code>, ať se ozve. Router odpoví svou MAC adresou. Switch se u toho naučí, za kterým portem sedíš ty i router. Odpověď si počítač na chvíli uloží. Příště se neptá znova. Na Windows to ukáže <code>arp -a</code>.</p>
+        </li>
+        <li>
+          <h3>Ven jde rámec, uvnitř je paket</h3>
+          <p>Na Ethernetu se obálce říká rámec. V něm je cílová MAC brány a tvoje zdrojová MAC. Uvnitř leží IP paket: zdroj <code>192.168.1.10</code>, cíl <code>8.8.8.8</code>. Ještě uvnitř je UDP na port 53 a otázka „jaká je IP pro seznam.cz“. MAC je jen na tenhle jeden skok. IP jede dál, dokud nedorazí.</p>
+        </li>
+        <li>
+          <h3>Switch MAC přečte, IP ne</h3>
+          <p>Switch vidí cílovou MAC routeru, koukne do tabulky a rámec pošle portem k routeru. Ostatní počítače ho nedostanou. Kdyby MAC ještě neznal, poslal by to všem a učil se z toho.</p>
+        </li>
+        <li>
+          <h3>Router rámec zahodí a rozhodne podle IP</h3>
+          <p>Router přijme rámec, ověří, že MAC je jeho, a rámec sundá. Zůstane paket. Cílová IP je <code>8.8.8.8</code>. Ve směrovací tabulce najde cestu ven, obvykle výchozí cestu <code>0.0.0.0/0</code>. Sníží TTL o jedničku, ať paket nebloudí věčně, a zabalí ho do nového rámce. Nová zdrojová MAC je venkovní port routeru. Nová cílová MAC je další skok, třeba router poskytovatele. Tvoje MAC už v tom dávno není.</p>
+        </li>
+        <li>
+          <h3>NAT vymění soukromou adresu</h3>
+          <p><code>192.168.1.10</code> na internetu nemá smysl. Takových je milion. Router přepíše zdrojovou IP na svou veřejnou <code>203.0.113.5</code> a zapamatuje si, že odpověď na tenhle port patří tobě. Tomu se říká NAT, přesněji PAT, protože rozlišuje i číslo portu. Spolužák vedle tebe jde ven stejnou veřejnou adresou, jiným portem.</p>
+        </li>
+        <li>
+          <h3>DNS odpoví a začíná teprve web</h3>
+          <p>Odpověď se vrátí stejnou logikou, NAT ji přeloží zpátky na tebe. Prohlížeč dostane IP webu. Teď teprve otevírá TCP na port 443. Třícestný stisk: SYN, SYN-ACK, ACK. Pak se domluví šifrování TLS a teprve potom letí HTTP požadavek „dej mi stránku“. Každý z těch paketů znovu prochází bránou, switchem a NAT. ARP se už neptá, dokud mu nevyprší záznam.</p>
+        </li>
+      </ol>
+
+      <h2>Co se po cestě mění a co ne</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>Na každém skoku</th><th>Po celou cestu</th></tr></thead>
+          <tbody>
+            <tr><td>MAC adresy</td><td>Nový rámec, nové MAC. Switch je čte.</td><td>Nejedou přes router dál.</td></tr>
+            <tr><td>IP adresy</td><td>Router je čte a nemění, kromě NAT na hranici.</td><td>Zdroj a cíl zůstávají, dokud NAT neřekne jinak.</td></tr>
+            <tr><td>Porty</td><td>Router je ke směrování nepotřebuje.</td><td>Říkají, který program si to má vzít. NAT si je pamatuje.</td></tr>
+            <tr><td>TTL</td><td>Každý router ubere 1. Na nule paket zemře a pošle se ICMP Time Exceeded.</td><td>Proto traceroute umí vykreslit cestu.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Zapouzdření, to slovo z písemky</h2>
+      <p>Každá vrstva přidá svou hlavičku a tu spodní už neřeší. Říká se tomu zapouzdření, encapsulation.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Vrstva</th><th>Jak se kousku říká</th><th>Co přidá</th></tr></thead>
+          <tbody>
+            <tr><td>Aplikace</td><td>data</td><td>třeba HTTP požadavek</td></tr>
+            <tr><td>Transport</td><td>segment u TCP, datagram u UDP</td><td>zdrojový a cílový port</td></tr>
+            <tr><td>Síť</td><td>paket</td><td>zdrojová a cílová IP</td></tr>
+            <tr><td>Spoj</td><td>rámec</td><td>zdrojová a cílová MAC</td></tr>
+            <tr><td>Fyzická</td><td>bity</td><td>signál na kabelu nebo v rádiu</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Na druhé straně se hlavičky sundavají v opačném pořadí. Nejdřív MAC, pak IP, pak port, a prohlížeč dostane data. Tomu sundávání se říká decapsulation. Když si učitel není jistý názvem kousku, říkej vrstvu: „na transportní vrstvě je port“.</p>
+
+      <aside class="note remember">
+        <strong>Zapamatuj si</strong>
+        <p>Jméno přeloží DNS. Stejnou síť řeší ARP a switch. Jinou síť řeší brána. Router mění MAC, ne IP. Na odchodu ze školy NAT vymění soukromou adresu za veřejnou. Port řekne, kterému programu to patří.</p>
+      </aside>
+    </article>
+  </main>
+  <script src="js/ipmath.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

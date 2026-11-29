@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subnetting bez paniky · Počítačové sítě</title>
+  <meta name="description" content="Počítání podsítí přes velikost bloku. Tři rozepsané příklady a cvičení s kontrolou.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <article>
+      <p class="here" aria-label="Pořadí kapitoly"></p>
+      <p class="back"><a href="index.html">Rozcestník</a></p>
+      <p class="kicker">Počítání</p>
+      <h1>Subnetting je krájení jedné sítě na menší.</h1>
+      <p class="lede">Dostaneš třeba <code>192.168.0.0/24</code> a máš z toho udělat čtyři učebny, které se navzájem nevidí. Potřebuješ čtyři menší sítě. Žádná magie, jen mocniny dvojky.</p>
+
+      <h2>Tabulka, kterou si napiš na okraj písemky</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Prefix</th><th>Maska v posledním bajtu</th><th>Blok</th><th>Použitelných adres</th></tr></thead>
+          <tbody>
+            <tr><td>/24</td><td>0</td><td>256</td><td>254</td></tr>
+            <tr><td>/25</td><td>128</td><td>128</td><td>126</td></tr>
+            <tr><td>/26</td><td>192</td><td>64</td><td>62</td></tr>
+            <tr><td>/27</td><td>224</td><td>32</td><td>30</td></tr>
+            <tr><td>/28</td><td>240</td><td>16</td><td>14</td></tr>
+            <tr><td>/29</td><td>248</td><td>8</td><td>6</td></tr>
+            <tr><td>/30</td><td>252</td><td>4</td><td>2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Blok je o kolik skáče další síť. Použitelných je o 2 míň, protože první adresa bloku je síť a poslední je broadcast. <code>/30</code> má právě dvě použitelné, proto se dává na spoj mezi dva routery. <code>/31</code> je novější varianta téhož, obě adresy se použijí a broadcast odpadá. <code>/32</code> je jedna jediná adresa, třeba loopback routeru.</p>
+      <p>Proč ty masky: v posledním bajtu jsou jedničky zleva. <code>/26</code> má v posledním bajtu 2 jedničky, <code>128+64 = 192</code>. Blok je <code>256 − 192 = 64</code>. Sedí to na řádku nahoře. Na papíře si pamatuj bloky 128, 64, 32, 16, 8, 4. Maska je 256 minus blok.</p>
+
+      <h2>Příklad, který se vejde na tabuli</h2>
+      <p>Škola má <code>192.168.0.0/24</code>. Čtyři učebny, v každé nejvýš 40 počítačů.</p>
+      <ol>
+        <li>40 počítačů plus brána se musí vejít do použitelných adres. Řádek s 62 použitelnými stačí, řádek s 30 ne. Bereš <code>/26</code>, blok 64.</li>
+        <li>Z jedné <code>/24</code> vyjdou čtyři bloky po 64. To je přesně čtyři učebny. <code>256 / 64 = 4</code>.</li>
+        <li>Sítě začínají na 0 a skáčou po 64.</li>
+      </ol>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Učebna</th><th>Síť</th><th>První použitelná, brána</th><th>Poslední použitelná</th><th>Broadcast</th></tr></thead>
+          <tbody>
+            <tr><td>A</td><td>192.168.0.0/26</td><td>192.168.0.1</td><td>192.168.0.62</td><td>192.168.0.63</td></tr>
+            <tr><td>B</td><td>192.168.0.64/26</td><td>192.168.0.65</td><td>192.168.0.126</td><td>192.168.0.127</td></tr>
+            <tr><td>C</td><td>192.168.0.128/26</td><td>192.168.0.129</td><td>192.168.0.190</td><td>192.168.0.191</td></tr>
+            <tr><td>D</td><td>192.168.0.192/26</td><td>192.168.0.193</td><td>192.168.0.254</td><td>192.168.0.255</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Počítač <code>192.168.0.77</code> je v učebně B. Jak to poznáš rychle: 77 je mezi 64 a 127. Síť je tedy <code>.64</code>, broadcast <code>.127</code>. Brána, když držíte konvenci, je <code>.65</code>.</p>
+      <p>Kontrola ANDem, ať tomu věříš. Poslední bajt 77 je <code>01001101</code>. Maska <code>/26</code> v tom bajtu je <code>11000000</code>, tedy 192. AND nechá jen první dva bity: <code>01000000</code>, což je 64. Síť je <code>192.168.0.64</code>. Hotovo.</p>
+
+      <h2>Druhý typ příkladu: „kolik sítí“</h2>
+      <p>Máš <code>172.16.0.0/16</code> a potřebuješ 256 podsítí. 256 je <code>2^8</code>, takže si ze stávajícího hostitele půjčíš 8 bitů. <code>/16 + 8 = /24</code>. Každá podsíť je <code>/24</code> a vejde se do ní 254 adres. První je <code>172.16.0.0/24</code>, druhá <code>172.16.1.0/24</code>, poslední <code>172.16.255.0/24</code>.</p>
+      <p>Když se ptají opačně, „kolik podsítí vznikne z /24 při /28“: rozdíl je 4 bity, <code>2^4 = 16</code> podsítí, v každé 14 použitelných adres.</p>
+
+      <h2>Třetí typ: dvě adresy na drát mezi routery</h2>
+      <p><code>10.0.0.0/30</code>. Blok je 4. Síť <code>10.0.0.0</code>, broadcast <code>10.0.0.3</code>, použitelné jen <code>10.0.0.1</code> a <code>10.0.0.2</code>. Přesně pro dva porty naproti sobě. Další takový spoj je <code>10.0.0.4/30</code>.</p>
+
+      <aside class="note exam">
+        <strong>Postup, který piš do písemky i když se nemýlíš</strong>
+        <p>1) Kolik adres potřebuju, ber nejbližší vyšší „použitelných“ z tabulky. 2) Z toho prefix a blok. 3) Sítě kresli od dané adresy po skocích bloku. 4) V každém bloku je první adresa síť, poslední broadcast, mezi tím zařízení. 5) Jednu použitelnou dej bráně.</p>
+      </aside>
+
+      <h2>Cvičení</h2>
+      <p>Piš výsledek bez mezer. U sítě piš i prefix, třeba <code>192.168.10.64/26</code>. Když se ptám na ano nebo ne, piš <code>ano</code> nebo <code>ne</code>.</p>
+      <ol class="quiz" data-tool="quiz">
+        <li data-answer="/26|26">
+          <p>Síť <code>192.168.10.0/24</code> máš rozdělit tak, aby v každé části bylo aspoň 50 použitelných adres a části byly co nejmenší. Jaký prefix vznikne?</p>
+          <div class="row"><input aria-label="Odpověď" autocomplete="off"><button type="button" data-check>Zkontrolovat</button></div>
+          <p class="verdict" hidden></p>
+          <p class="explain" hidden>50 se nevejde do 30 adres u /27. Nejbližší vyšší je 62 adres, tedy /26, blok 64.</p>
+        </li>
+        <li data-answer="192.168.10.64|192.168.10.64/26">
+          <p>Ve které síti je adresa <code>192.168.10.77/26</code>? Stačí adresa sítě.</p>
+          <div class="row"><input aria-label="Odpověď" autocomplete="off"><button type="button" data-check>Zkontrolovat</button></div>
+          <p class="verdict" hidden></p>
+          <p class="explain" hidden>Blok 64. 77 leží mezi 64 a 127, takže síť je 192.168.10.64. Broadcast je 192.168.10.127.</p>
+        </li>
+        <li data-answer="192.168.10.127">
+          <p>Jaký je broadcast sítě <code>192.168.10.64/26</code>?</p>
+          <div class="row"><input aria-label="Odpověď" autocomplete="off"><button type="button" data-check>Zkontrolovat</button></div>
+          <p class="verdict" hidden></p>
+          <p class="explain" hidden>Další síť začíná na .128. O jednu níž je broadcast .127.</p>
+        </li>
+        <li data-answer="30">
+          <p>Kolik použitelných adres má síť s prefixem /27?</p>
+          <div class="row"><input aria-label="Odpověď" autocomplete="off"><button type="button" data-check>Zkontrolovat</button></div>
+          <p class="verdict" hidden></p>
+          <p class="explain" hidden>Hostitelských bitů je 5, 2^5 = 32 adres v bloku, minus síť a broadcast je 30.</p>
+        </li>
+        <li data-answer="ano">
+          <p>Jsou <code>10.0.0.15</code> a <code>10.5.1.9</code> se stejnou maskou <code>/8</code> ve stejné síti? Piš ano nebo ne.</p>
+          <div class="row"><input aria-label="Odpověď" autocomplete="off"><button type="button" data-check>Zkontrolovat</button></div>
+          <p class="verdict" hidden></p>
+          <p class="explain" hidden>/8 znamená, že síť určuje jen první bajt. Oba mají 10, takže ano, oba jsou v 10.0.0.0/8. Je to obří síť, proto se v praxi dál dělí.</p>
+        </li>
+        <li data-answer="/24|24">
+          <p><code>172.16.0.0/16</code> potřebuješ rozdělit na 256 stejně velkých podsítí. Jaký je nový prefix?</p>
+          <div class="row"><input aria-label="Odpověď" autocomplete="off"><button type="button" data-check>Zkontrolovat</button></div>
+          <p class="verdict" hidden></p>
+          <p class="explain" hidden>256 je 2^8. K /16 přičteš 8 bitů a máš /24.</p>
+        </li>
+        <li data-answer="192.168.5.1 a 192.168.5.2|192.168.5.1,192.168.5.2">
+          <p>Spoj dvou routerů má síť <code>192.168.5.0/30</code>. Které dvě adresy dáš na porty? Odděl je „ a “.</p>
+          <div class="row"><input aria-label="Odpověď" autocomplete="off"><button type="button" data-check>Zkontrolovat</button></div>
+          <p class="verdict" hidden></p>
+          <p class="explain" hidden>/30 má blok 4. Síť je .0, broadcast .3, použitelné jen .1 a .2.</p>
+        </li>
+      </ol>
+      <p>Když chceš vidět libovolnou adresu rozsekanou na síť a broadcast, kalkulačka je v kapitole o IP. Sem se vracej, dokud tabulku bloků nenapíšeš z hlavy.</p>
+
+      <aside class="note remember">
+        <strong>Zapamatuj si</strong>
+        <p>Najdi nejmenší blok, kam se zařízení vejdou. Maska je 256 minus blok. Sítě skáčou o velikost bloku. První adresa bloku je síť, poslední broadcast. Mezi nimi jsou lidé a brána.</p>
+      </aside>
+    </article>
+  </main>
+  <script src="js/ipmath.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

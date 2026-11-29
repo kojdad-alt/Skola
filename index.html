@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Počítačové sítě od nuly</title>
+  <meta name="description" content="Sítě vysvětlené od nuly pro maturitu a CCNA 1, 2 a 3. IP, router, switch, Cisco IOS a Packet Tracer.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <article>
+      <p class="here" aria-label="Pořadí kapitoly"></p>
+      <p class="kicker">PSI · CCNA 1, 2, 3 · maturita</p>
+      <h1>Počítačové sítě, konečně lidsky.</h1>
+      <p class="lede">Router, IP adresa, switch, maska, Cisco i Packet Tracer. Jedna stránka pro tebe a pro třídu, když v hodině nikdo neví, o čem ten předmět je.</p>
+
+      <aside class="note">
+        <strong>Jak to číst</strong>
+        <p>Jdi popořadě. Každá kapitola předpokládá tu předchozí a nic z NetAcadu. Cisco kurzy jsou CCNA 1 (sítě), CCNA 2 (přepínání, směrování, Wi-Fi) a CCNA 3 (větší síť, bezpečnost, automatizace). Maturita se ptá na stejné věci, jen kratším jazykem.</p>
+      </aside>
+
+      <h2>Když máš hodinu a nevíš kde začít</h2>
+      <div class="path">
+        <a href="zaklady.html"><strong>1. Co je síť</strong><span>Aby slovo „síť“ přestalo být mlha.</span></a>
+        <a href="ip.html"><strong>2. IP adresa</strong><span>Čtyři čísla, maska a brána.</span></a>
+        <a href="paket.html"><strong>3. Cesta paketu</strong><span>Co se stane po kliknutí na web.</span></a>
+        <a href="packet-tracer.html"><strong>4. Packet Tracer</strong><span>Dva malé laby, ping musí projít.</span></a>
+      </div>
+
+      <h2>Co tady fakt je</h2>
+      <ul>
+        <li>Základy, které ve škole přeskakují, protože „to je přece jasné“.</li>
+        <li>Počítání podsítí způsobem, který se vejde na tabuli.</li>
+        <li>Co který příkaz v Ciscu dělá a proč je <code>no shutdown</code> opak, než bys čekal.</li>
+        <li>Návod na Packet Tracer 9 od prázdného souboru po ping přes router.</li>
+        <li>Seznam k ústnímu zkoušení. Odškrtává se v tomhle prohlížeči.</li>
+      </ul>
+
+      <div id="lesson-list"></div>
+    </article>
+  </main>
+  <script src="js/ipmath.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>
