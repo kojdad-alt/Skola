@@ -125,6 +125,25 @@ copy running-config startup-config</code></pre>
       </ol>
       <p>V labu 2 máš vidět tohle pořadí: PC-A pošle rámec na MAC routeru, ne na MAC druhého počítače. Router ho přijme, sundá rámec, podívá se do směrovací tabulky a udělá nový rámec směrem na PC-B. Zpět jede odpověď. Když obálka u routeru zčervená a v detailu je „no route“ nebo „failed“, IP na portech nesedí s tím, co máš na PC.</p>
 
+
+      <h2>.pka orientace a vyhledávání</h2>
+      <p>Když otevřeš školní <code>.pka</code>, bývá tam spousta textu. Nehledej všechno ručně očima, napiš do pole slovo z problému a nech si vyfiltrovat nejčastější závady.</p>
+      <div class="tool" data-tool="pktfilter">
+        <label>Hledám problém<input name="q" placeholder="třeba no shutdown, gateway, procenta, save" autocomplete="off"></label>
+        <div class="tool-out">
+          <ul class="checks" data-list>
+            <li data-k="procenta pka instruction posledni veta save startup running"><strong>Procenta stojí a ping jede.</strong> Přečti poslední větu zadání. Často chybí jen <code>hostname</code>, <code>description</code> nebo <code>copy running-config startup-config</code>.</li>
+            <li data-k="administratively down no shutdown port interface"> <strong>Port je administratively down.</strong> Vlez do správného interface a dej <code>no shutdown</code>.</li>
+            <li data-k="gateway default brana nejde ping"> <strong>Ping na bránu nejde.</strong> Na PC zkontroluj IP, masku a Default Gateway. Brána musí být ve stejné síti jako PC.</li>
+            <li data-k="vlan trunk access switch"> <strong>VLAN lab nechodí.</strong> PC porty musí být access ve správné VLAN. Link mezi switchi nebo ke směrovači musí být trunk.</li>
+            <li data-k="serial dce clock rate"> <strong>Sériová linka svítí a nejde.</strong> Na DCE straně chybí <code>clock rate</code> nebo je jiné encapsulation.</li>
+            <li data-k="dns jmeno nslookup"> <strong>IP jde, jméno ne.</strong> Přidej správný DNS server na klienta nebo oprav DNS záznam na Server-PT.</li>
+            <li data-k="save file"> <strong>Po zavření je všechno pryč.</strong> Ulož dvakrát: v routeru <code>copy running-config startup-config</code> a nahoře File, Save.</li>
+          </ul>
+          <p class="muted" data-empty hidden>Nenašlo to nic. Zkus kratší slovo, třeba „vlan“, „save“ nebo „gateway“.</p>
+        </div>
+      </div>
+
       <h2>Co s úkoly z NetAcadu</h2>
       <p>Otevřeš <code>.pka</code> a vpravo je zadání. Procenta dole nejsou známka z pochopení, je to kontrola, jestli sedí adresy a pár příkazů, které autor úkolu hlídá. Postup je pořád stejný jako tady: nejdřív obrázek, kdo je v jaké síti, pak kabely do zelena, pak IP na PC, pak CLI, pak ping na bránu, pak ping dál. Když procenta nelezou a ping jde, často chybí jen <code>hostname</code>, popis portu, nebo uložení, které zadání výslovně chce. Čti poslední větu zadání, bývá tam.</p>
       <p>Hotový <code>.pkt</code> se školním řešením do veřejného repozitáře nedávej. Cisco ty activity soubory nerozdává volně a spolužákům stačí tenhle postup.</p>
@@ -138,5 +157,6 @@ copy running-config startup-config</code></pre>
   <script src="js/ipmath.js"></script>
   <script src="js/site.js"></script>
   <script src="js/tools.js"></script>
+  <script src="js/interact.js"></script>
 </body>
 </html>

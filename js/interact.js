@@ -260,4 +260,134 @@
     });
     show("ping");
   }
+
+  document.querySelectorAll("[data-tool=pktfilter]").forEach((box) => {
+    const q = box.querySelector("input[name=q]");
+    const rows = box.querySelectorAll("[data-list] li");
+    const empty = box.querySelector("[data-empty]");
+    const paint = () => {
+      const term = q.value.trim().toLowerCase();
+      let shown = 0;
+      rows.forEach((row) => {
+        const bag = (row.dataset.k + " " + row.textContent).toLowerCase();
+        const hit = term.length === 0 || bag.includes(term);
+        row.hidden = !hit;
+        if (hit) shown += 1;
+      });
+      if (empty) empty.hidden = shown !== 0;
+    };
+    q.addEventListener("input", paint);
+    paint();
+  });
+
+  const BANK = [
+    { q: "Když jde ping na 8.8.8.8, ale nejde seznam.cz, kde je nejspíš problém?", options: ["DNS", "Kabel", "Maska"], a: 0, why: "IP konektivita funguje. Selhává překlad jména na IP, tedy DNS." },
+    { q: "Co znamená administratively down u interface na routeru?", options: ["Port je vypnutý v konfiguraci", "Kabel je přerušený", "Router nezná trasu"], a: 0, why: "Tuhle hlášku dává přímo konfigurace shutdown. Oprava je no shutdown." },
+    { q: "Který příkaz na PC ukáže IP, masku a bránu?", options: ["ipconfig", "show ip route", "arp -a"], a: 0, why: "ipconfig je klientský příkaz ve Windows. show ip route je příkaz routeru." },
+    { q: "Switch přeposílá rámec hlavně podle…", options: ["MAC adresy", "IP adresy", "portu TCP"], a: 0, why: "Switch vrstva 2 řeší MAC. IP řeší router." },
+    { q: "Co dělá výchozí brána na PC?", options: ["Posílá provoz mimo vlastní síť", "Překládá domény", "Rozděluje VLAN"], a: 0, why: "Když cíl není ve stejné síti, jde paket na bránu." },
+    { q: "Když je na kabelu mezi switchi oranžová chvíli po zapojení, často je to…", options: ["Spanning Tree přechod", "Určitě špatný kabel", "Rozbitý router"], a: 0, why: "STP port krátce zablokuje, než pustí forwarding." },
+    { q: "Kde se v Packet Traceru nejčastěji dělá chyba u routeru?", options: ["Chybí no shutdown", "Chybí tabulátor", "Málo RAM"], a: 0, why: "Začátečníci zapomenou port zapnout, takže zůstane administratively down." },
+    { q: "Který program ve Windows použiješ pro SSH do routeru mimo Packet Tracer?", options: ["PuTTY", "Kalkulačka", "Paint"], a: 0, why: "PuTTY je klient pro SSH, Telnet i serial konzoli." },
+    { q: "Jaký příkaz na routeru rychle ukáže, jestli jsou porty up/up?", options: ["show ip interface brief", "show vlan brief", "tracert"], a: 0, why: "Brief výpis je první diagnostický krok na routeru." },
+    { q: "Když dvě PC mají /24 a IP 192.168.1.10 a 192.168.2.10, mluví napřímo?", options: ["Ne, potřebují router", "Ano, stačí switch", "Jen když je DNS"], a: 0, why: "U /24 je síť první tři čísla. 1 a 2 jsou různé sítě." }
+  ];
+
+  document.querySelectorAll("[data-tool=mocktest]").forEach((box) => {
+    const out = box.querySelector(".tool-out");
+    const btn = box.querySelector("button[data-new]");
+    const scoreEl = box.querySelector("[data-score]");
+    let score = 0;
+    let count = 0;
+
+    const pick = () => BANK[Math.floor(Math.random() * BANK.length)];
+
+    const ask = () => {
+      const item = pick();
+      out.innerHTML = `<p><strong>${item.q}</strong></p><div class="chips">${item.options.map((opt, i) => `<button type="button" data-opt="${i}">${opt}</button>`).join("")}</div><p class="muted" data-why hidden></p>`;
+      const why = out.querySelector("[data-why]");
+      out.querySelectorAll("button[data-opt]").forEach((option) => {
+        option.addEventListener("click", () => {
+          const i = Number(option.dataset.opt);
+          const ok = i === item.a;
+          if (ok) score += 1;
+          count += 1;
+          out.querySelectorAll("button[data-opt]").forEach((b) => { b.disabled = true; });
+          option.style.background = ok ? "#1d6b3a" : "#9c3b32";
+          if (!ok) out.querySelector(`button[data-opt="${item.a}"]`).style.background = "#1d6b3a";
+          why.hidden = false;
+          why.textContent = (ok ? "Správně. " : "Špatně. ") + item.why;
+          if (scoreEl) scoreEl.textContent = `${score}/${count}`;
+        });
+      });
+    };
+
+    btn.addEventListener("click", ask);
+    ask();
+  });
+
+  const FLOW = {
+    start: {
+      q: "Co přesně nefunguje?",
+      options: [
+        { label: "Nejde žádný web ani ping ven", next: "ipconfig" },
+        { label: "Ping na IP jde, ale web na jméno ne", next: "dns" },
+        { label: "V Packet Traceru to zčervenalo", next: "ptred" },
+      ],
+    },
+    ipconfig: {
+      q: "Spusť ipconfig. Vidíš adresu 169.254.x.x?",
+      options: [
+        { label: "Ano", done: "DHCP nepřišlo. Zkontroluj kabel/VLAN nebo server DHCP. V PT zkus u klienta přepnout DHCP znovu a na routeru show ip dhcp binding." },
+        { label: "Ne", next: "gateway" },
+      ],
+    },
+    gateway: {
+      q: "Pingneš vlastní bránu? (např. ping 192.168.1.1)",
+      options: [
+        { label: "Ne", done: "Problém je lokálně: špatná IP, maska, brána nebo vypnutý port routeru. Na routeru dej show ip interface brief a hledej administratively down." },
+        { label: "Ano", done: "Lokální síť je v pořádku. Zkus ping 8.8.8.8. Když ten nejde, hledej trasu/NAT/ACL na routeru (show ip route, show access-lists)." },
+      ],
+    },
+    dns: {
+      q: "Spusť nslookup seznam.cz. Vrátí IP adresu?",
+      options: [
+        { label: "Ne", done: "DNS server je špatně nebo nedostupný. Zkontroluj DNS v ipconfig /all a ping na DNS server." },
+        { label: "Ano", done: "DNS funguje. Zkus web přes jiný prohlížeč nebo port 443 blokuje firewall/proxy." },
+      ],
+    },
+    ptred: {
+      q: "Co je červené?",
+      options: [
+        { label: "Kabel mezi zařízeními", done: "Zkus blesk (Automatically Choose), ověř správný typ portu a no shutdown na routeru." },
+        { label: "Interface je administratively down", done: "V CLI: interface ..., no shutdown. Pak znovu show ip interface brief." },
+        { label: "Procenta v .pka stojí, ale ping jde", done: "Hledej ve filtru .pka na stránce Packet Tracer: často chybí hostname/description/save." },
+      ],
+    },
+  };
+
+  document.querySelectorAll("[data-tool=diag]").forEach((box) => {
+    const out = box.querySelector(".tool-out");
+    const trail = box.querySelector("[data-trail]");
+    const run = (key, path) => {
+      const node = FLOW[key];
+      if (!node) return;
+      if (trail) trail.textContent = path.join(" → ");
+      out.innerHTML = `<p><strong>${node.q}</strong></p><div class="chips">${node.options.map((opt, i) => `<button type="button" data-i="${i}">${opt.label}</button>`).join("")}</div>`;
+      out.querySelectorAll("button").forEach((button) => {
+        button.addEventListener("click", () => {
+          const opt = node.options[Number(button.dataset.i)];
+          if (opt.done) {
+            if (trail) trail.textContent = [...path, opt.label].join(" → ");
+            out.innerHTML = `<p><strong>Co udělej teď:</strong></p><p>${opt.done}</p><button type="button" data-restart>Začít znovu</button>`;
+            out.querySelector("[data-restart]").addEventListener("click", () => run("start", ["Start"]));
+          } else {
+            run(opt.next, [...path, opt.label]);
+          }
+        });
+      });
+    };
+    run("start", ["Start"]);
+  });
+
 })();

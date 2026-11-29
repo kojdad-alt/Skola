@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Packet Tracer na obrázcích · Počítačové sítě</title>
+  <meta name="description" content="Packet Tracer krok za krokem na obrázcích: kde co je, jaké kabely a tlačítka použít.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+<aside id="sidebar"></aside>
+<main id="main">
+  <article>
+    <p class="here" aria-label="Pořadí kapitoly"></p>
+    <p class="back"><a href="index.html">Rozcestník</a></p>
+    <p class="kicker">Packet Tracer</p>
+    <h1>Packet Tracer na obrázcích: co je kde.</h1>
+    <p class="lede">Tohle je vizuální tahák. Když nevíš kam kliknout, projdi to shora dolů a dělej stejné kroky.</p>
+
+    <h2>1) Přihlášení (skutečný screenshot)</h2>
+    <figure>
+      <img src="img/pt-login.webp" alt="Přihlašovací obrazovka Cisco Packet Traceru" style="width:100%;border-radius:12px;border:1px solid var(--line);">
+      <figcaption>Při prvním spuštění uvidíš login. Ve škole většinou stačí "Guest Login" nebo školní Cisco účet podle pokynů učitele.</figcaption>
+    </figure>
+
+    <h2>2) Kde co je v hlavním okně</h2>
+    <figure>
+      <img src="img/ucebna.svg" alt="Schéma rozložení hlavních částí Packet Traceru" style="width:100%;border-radius:12px;border:1px solid var(--line);background:#0f1622;">
+      <figcaption>Horní lišta = otevření/uložení. Spodní levá část = zařízení. Spodní střed = typy kabelů. Uprostřed stavíš topologii.</figcaption>
+    </figure>
+
+    <div class="note">
+      <strong>Nejčastější omyl</strong>
+      <p>Máš zařízení v ploše, ale nekomunikuje. Často je to jen špatný kabel nebo chybí <code>no shutdown</code> na routeru.</p>
+    </div>
+
+    <h2>3) Který kabel použít (lidsky)</h2>
+    <ul>
+      <li><strong>Auto kabel (blesk)</strong> — nejlepší pro začátek, Packet Tracer vybere sám.</li>
+      <li><strong>Copper Straight-Through</strong> — PC ↔ switch, router ↔ switch.</li>
+      <li><strong>Copper Cross-Over</strong> — switch ↔ switch (ve starších scénářích).</li>
+      <li><strong>Console</strong> — když jdeš do CLI přes konzoli.</li>
+    </ul>
+
+    <h2>4) Co kliknout, když děláš úplný základ</h2>
+    <ol>
+      <li>Vlevo dole vyber <strong>End Devices</strong> a přetáhni 2× PC.</li>
+      <li>Vyber <strong>Switches</strong>, dej 1× switch.</li>
+      <li>Klikni na blesk (auto kabel), propoj PC0→Switch a PC1→Switch.</li>
+      <li>Na PC: <strong>Desktop → IP Configuration</strong>, nastav IP + masku.</li>
+      <li>Na jednom PC: <strong>Desktop → Command Prompt → ping</strong> druhé PC.</li>
+    </ol>
+
+    <p>Pokud ping neprojde, otevři stránku <a href="diagnostika.html">Nejde síť? Co teď</a> a jeď rozhodovacím stromem.</p>
+  </article>
+</main>
+<script src="js/ipmath.js"></script>
+<script src="js/site.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/interact.js"></script>
+</body>
+</html>
