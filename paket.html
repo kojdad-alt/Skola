@@ -34,6 +34,14 @@
         </table>
       </div>
       <p><code>203.0.113.0/24</code> je oficiální rozsah na příklady v dokumentaci. Nikomu tím nepingáš do obýváku.</p>
+      <figure class="scene">
+        <img src="img/obal.svg" alt="Data se postupně zabalí do portu, potom do IP adresy a nakonec do MAC adresy.">
+        <figcaption>Nejdřív je zpráva. Pak se k ní přidá port, pak IP, a na drát už jde rámec s MAC. Každá obálka je jedna vrstva.</figcaption>
+      </figure>
+      <div class="journey" data-tool="journey">
+        <div class="hops"></div>
+        <p class="journey-text"></p>
+      </div>
 
       <ol class="steps">
         <li>
@@ -108,5 +116,6 @@
   <script src="js/ipmath.js"></script>
   <script src="js/site.js"></script>
   <script src="js/tools.js"></script>
+  <script src="js/interact.js"></script>
 </body>
 </html>

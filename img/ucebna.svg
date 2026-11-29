@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 320" role="img" aria-labelledby="ucebnaTitle ucebnaDesc">
+  <title id="ucebnaTitle">Učebna, switch, router a internet</title>
+  <desc id="ucebnaDesc">Tři počítače jsou kabelem ve switchi. Switch je kabelem v routeru. Router vede ven do internetu.</desc>
+  <rect width="880" height="320" rx="18" fill="#fffdf8"/>
+  <rect x="24" y="28" width="430" height="264" rx="16" fill="#f6efe4" stroke="#e4d9cb"/>
+  <text x="44" y="58" fill="#5e584f" font-family="Georgia, serif" font-size="18">Učebna, jedna síť</text>
+  <g fill="#fffdf8" stroke="#1c1915" stroke-width="2">
+    <rect x="48" y="150" width="86" height="58" rx="8"/>
+    <rect x="156" y="150" width="86" height="58" rx="8"/>
+    <rect x="264" y="150" width="86" height="58" rx="8"/>
+  </g>
+  <g fill="#0f6b60" font-family="Georgia, serif" font-size="15">
+    <text x="70" y="184">PC .10</text>
+    <text x="178" y="184">PC .11</text>
+    <text x="278" y="184">PC .12</text>
+  </g>
+  <path d="M91 150 V110 H307 V150" fill="none" stroke="#a85b12" stroke-width="3"/>
+  <rect x="168" y="84" width="120" height="36" rx="8" fill="#12211f"/>
+  <text x="196" y="107" fill="#f3efe6" font-family="Georgia, serif" font-size="16">Switch</text>
+  <path d="M288 102 H470" fill="none" stroke="#a85b12" stroke-width="3"/>
+  <rect x="470" y="78" width="130" height="48" rx="10" fill="#0f6b60"/>
+  <text x="500" y="107" fill="#fffdf8" font-family="Georgia, serif" font-size="18">Router</text>
+  <text x="492" y="148" fill="#5e584f" font-family="Georgia, serif" font-size="14">brána .1</text>
+  <path d="M600 102 H700" fill="none" stroke="#0f6b60" stroke-width="3"/>
+  <ellipse cx="760" cy="102" rx="62" ry="36" fill="#d7ebe6" stroke="#0f6b60" stroke-width="2"/>
+  <text x="724" y="108" fill="#0c4e47" font-family="Georgia, serif" font-size="16">Internet</text>
+  <text x="48" y="250" fill="#5e584f" font-family="Georgia, serif" font-size="15">Switch čte MAC a posílá jen sousedovi.</text>
+  <text x="470" y="210" fill="#5e584f" font-family="Georgia, serif" font-size="15">Router čte IP</text>
+  <text x="470" y="232" fill="#5e584f" font-family="Georgia, serif" font-size="15">a pouští tě ven.</text>
+</svg>

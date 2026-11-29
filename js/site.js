@@ -16,6 +16,7 @@
     { group: "Přepínání a směrování", file: "wifi.html", title: "Wi-Fi", blurb: "SSID, 2,4 a 5 GHz a proč je kabel pořád jistější.", minutes: 10 },
     { group: "Přepínání a směrování", file: "bezpecnost.html", title: "Zabezpečení sítě", blurb: "Firewall, ACL, hesla a co říct, když se zeptají na bezpečnost.", minutes: 14 },
     { group: "Cisco a lab", file: "cisco.html", title: "Co je v tom Ciscu", blurb: "Módy IOS, příkazy a šablona, kterou opíšeš do routeru.", minutes: 20 },
+    { group: "Cisco a lab", file: "prikazy.html", title: "Příkazy a programy", blurb: "Ping, tracert, ipconfig, PuTTY. Klikneš na řádek a řekne se ti, co znamená.", minutes: 20 },
     { group: "Cisco a lab", file: "packet-tracer.html", title: "Packet Tracer od nuly", blurb: "Dva laby: ping ve stejné síti a ping přes router.", minutes: 35 },
     { group: "Cisco a lab", file: "pt-zarizeni.html", title: "Všechna zařízení v Packet Traceru", blurb: "Routery, switche, moduly, kabely, servery a proč má každý jiné jméno portu.", minutes: 30 },
     { group: "Celé kurzy", file: "ccna.html", title: "Mapa CCNA 1, 2 a 3", blurb: "Rozcestník kurzů. Pod ním jsou tři kapitoly, modul po modulu.", minutes: 5 },

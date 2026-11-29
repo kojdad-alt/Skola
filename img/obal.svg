@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-labelledby="obalTitle">
+  <title id="obalTitle">Obálky kolem dat</title>
+  <rect width="760" height="280" rx="18" fill="#fffdf8"/>
+  <g font-family="Georgia, serif" font-size="16">
+    <rect x="40" y="36" width="150" height="200" rx="12" fill="#f6efe4" stroke="#c9b89a"/>
+    <text x="78" y="150" fill="#1c1915">data</text>
+    <text x="62" y="258" fill="#5e584f" font-size="14">web, zpráva</text>
+    <rect x="210" y="36" width="150" height="200" rx="12" fill="#f6dfc4" stroke="#a85b12"/>
+    <text x="255" y="120" fill="#7a3e08">port</text>
+    <text x="248" y="150" fill="#1c1915">data</text>
+    <text x="248" y="258" fill="#5e584f" font-size="14">TCP nebo UDP</text>
+    <rect x="380" y="36" width="150" height="200" rx="12" fill="#d7ebe6" stroke="#0f6b60"/>
+    <text x="430" y="100" fill="#0c4e47">IP</text>
+    <text x="418" y="130" fill="#7a3e08">port</text>
+    <text x="418" y="160" fill="#1c1915">data</text>
+    <text x="420" y="258" fill="#5e584f" font-size="14">paket</text>
+    <rect x="550" y="36" width="170" height="200" rx="12" fill="#12211f"/>
+    <text x="600" y="90" fill="#e0a15a">MAC</text>
+    <text x="608" y="120" fill="#8fd0c6">IP</text>
+    <text x="596" y="150" fill="#f6dfc4">port</text>
+    <text x="596" y="180" fill="#fffdf8">data</text>
+    <text x="590" y="258" fill="#5e584f" font-size="14">rámec na drátě</text>
+  </g>
+</svg>

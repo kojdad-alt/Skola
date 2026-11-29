@@ -1,0 +1,263 @@
+(function () {
+  "use strict";
+
+  const JOURNEY = [
+    { name: "Ty", text: "Napíšeš seznam.cz. Počítač jméno nezná, potřebuje číslo. Zeptá se DNS." },
+    { name: "Switch", text: "DNS není v učebně, takže rámec má MAC adresu brány. Switch se na IP nekouká a pošle rámec jen do routeru." },
+    { name: "Router", text: "Router sundá MAC, podívá se na cílovou IP a vybere cestu ven. Tvoje soukromá adresa se tu přepíše na veřejnou." },
+    { name: "Internet", text: "Cestou každý další router jen předá paket dál. MAC se mění na každém skoku, IP cíle zůstává." },
+    { name: "Server", text: "Server odpoví. Odpověď se stejným způsobem vrátí k tobě a prohlížeč konečně kreslí stránku." },
+  ];
+
+  document.querySelectorAll("[data-tool=journey]").forEach((box) => {
+    const hops = box.querySelector(".hops");
+    const out = box.querySelector(".journey-text");
+    hops.innerHTML = JOURNEY.map((step, i) => `${i ? '<span class="arrow" aria-hidden="true">→</span>' : ""}<button type="button" data-step="${i}">${step.name}</button>`).join("");
+    const show = (index) => {
+      hops.querySelectorAll("button").forEach((button) => {
+        button.setAttribute("aria-pressed", button.dataset.step === String(index) ? "true" : "false");
+      });
+      out.textContent = JOURNEY[index].text;
+    };
+    hops.addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (button) show(Number(button.dataset.step));
+    });
+    show(0);
+  });
+
+  const ITEMS = [
+    {
+      group: "Programy",
+      id: "cmd",
+      label: "Příkazový řádek",
+      lead: "Černé okno ve Windows, kde nepíšeš myší, ale příkazy.",
+      text: "Otevřeš ho tak, že zmáčkneš klávesu Windows, napíšeš cmd a odentrueš. To okno je program, který jen předá, co napíšeš, jinému programu. Napíšeš ping a spustí se program ping. Napíšeš ipconfig a spustí se program ipconfig. Samo od sebe nic neopravuje. Když okno zavřeš, síť se nezmění.",
+    },
+    {
+      group: "Programy",
+      id: "ps",
+      label: "PowerShell",
+      lead: "Novější okno vedle příkazového řádku. Ping v něm funguje stejně.",
+      text: "PowerShell umí víc než cmd, ale na síťové příkazy z maturity je to skoro totéž. ping, ipconfig, tracert i nslookup v něm pojede. Když učitel řekne „otevři příkazový řádek“, smíš otevřít i tohle.",
+    },
+    {
+      group: "Programy",
+      id: "putty",
+      label: "PuTTY",
+      lead: "Program, kterým se z Windows dostaneš do routeru nebo switche. V Packet Traceru ho nepotřebuješ.",
+      text: "PuTTY je černé okno jako cmd, ale na druhém konci není tvůj počítač. Je tam Cisco. Tři způsoby připojení: SSH, port 22, přes síť a šifrovaně, to chceš. Telnet, port 23, taky přes síť, ale heslo jde čitelně, ve škole naživo ho nepoužívej. Serial je modrý konzolový kabel, žádná IP, v okně vybereš Serial, zapíšeš COM port ze Správce zařízení a rychlost 9600. Pak se objeví Router> a dál platí příkazy z kapitoly o Ciscu. V Packet Traceru je totéž okno záložka CLI, nebo u PC Desktop a Terminal. PuTTY tam nespouštíš.",
+    },
+    {
+      group: "Programy",
+      id: "shark",
+      label: "Wireshark",
+      lead: "Program, který ukáže kopii rámců, co prošly síťovou kartou.",
+      text: "Každý řádek je jeden rámec. Rozklikneš ho a vidíš vrstvy: Ethernet, IP, TCP, a uvnitř třeba DNS. Filtr icmp ukáže jen ping, arp jen ARP, dns jen DNS. Ve škole ho učitel pouští, ať je vidět, co ping a ARP opravdu posílají. Na cizí síti bez dovolení ho nezapínej. Viděl bys provoz ostatních a to není cvičení, to je cizí věc.",
+    },
+    {
+      group: "Windows",
+      id: "ping",
+      label: "ping",
+      lead: "Zeptá se jedné adresy: jsi tam? a čtyřikrát počká na odpověď.",
+      lines: [
+        ["C:\\> ping 192.168.1.1", "Tohle jsi napsal ty. ping je program, za ním je adresa, koho se ptáš. Může to být i jméno, třeba seznam.cz, ale pak se nejdřív ptá DNS."],
+        ["", "Prázdný řádek nic neznamená. Program si jen oddechl."],
+        ["Příkaz PING na 192.168.1.1 s 32 bajty dat:", "Posílá krátké zprávy ICMP, každou o 32 bajtech. To není web a není to soubor. Je to jen ťuknutí na dveře."],
+        ["Odpověď od 192.168.1.1: bajty=32 čas=1ms TTL=255", "Odpověď od znamená, že ta adresa žije a ozvala se. Bajty=32 znamená, že vrátila stejně velkou zprávu. Čas je, jak dlouho trvala cesta tam a zpět. TTL je kolik skoků přes router zpráva ještě smí; 255 obvykle znamená, že jsi blízko, třeba na bráně."],
+        ["Odpověď od 192.168.1.1: bajty=32 čas=2ms TTL=255", "Druhý pokus. Ping jich posílá víc, ať jedna náhoda nerozhoduje."],
+        ["Odpověď od 192.168.1.1: bajty=32 čas=1ms TTL=255", "Třetí pokus. Pořád stejná adresa, pořád žije."],
+        ["Odpověď od 192.168.1.1: bajty=32 čas=1ms TTL=255", "Čtvrtý pokus. Na anglických Windows místo Odpověď od uvidíš Reply from. Je to totéž."],
+        ["", ""],
+        ["Statistika pingu pro 192.168.1.1:", "Souhrn pod čarou. Tohle čti, když se nechceš dívat na čtyři řádky."],
+        ["    Pakety: Odeslané = 4, Přijaté = 4, Ztracené = 0", "Čtyři ven, čtyři zpátky, nic nezmizelo. Ztracené větší než nula znamená, že část cesty mlčí nebo je přetížená."],
+        ["    (ztráta 0%)", "Nula procent je výhra. Sto procent je, že se neozval nikdo."],
+      ],
+    },
+    {
+      group: "Windows",
+      id: "pingbad",
+      label: "ping, když mlčí",
+      lead: "Čtyři tečky, nebo hláška, že cesta neexistuje. To jsou dvě různé závady.",
+      lines: [
+        ["C:\\> ping 192.168.1.50", "Ptáš se adresy ve své síti, která neodpovídá."],
+        ["Vypršel časový limit žádosti.", "Česky timeout. Zpráva odešla, odpověď nepřišla. Počítač je vypnutý, špatná IP, špatná VLAN, nebo firewall ping zahazuje. Kabel k tvé bráně přitom může být v pořádku."],
+        ["Vypršel časový limit žádosti.", "Ping to zkusí víckrát. Pořád nic."],
+        ["C:\\> ping 8.8.8.8", "Nový pokus, tentokrát ven z učebny."],
+        ["Odpověď od 192.168.1.10: Cílový hostitel není dostupný.", "Tohle neříká osm osmiček. To říká tvůj vlastní počítač. Neví, kam to poslat, nebo brána neodpověděla. Zkontroluj výchozí bránu v ipconfig. Na angličtině je to Destination host unreachable."],
+      ],
+    },
+    {
+      group: "Windows",
+      id: "tracert",
+      label: "tracert",
+      lead: "Ukáže routery po cestě. Ping řekne jen ano nebo ne, tracert řekne kudy.",
+      lines: [
+        ["C:\\> tracert 8.8.8.8", "Program se jmenuje tracert. Na Ciscu je to traceroute, bez er na konci. Ptáš se, kudy se jde na 8.8.8.8."],
+        ["Výpis trasy k 8.8.8.8, nejvýše 30 směrování", "Zkusí nejvýš 30 routerů. Dál už by to byla zbloudilá cesta a stejně to ukončí."],
+        ["  1    <1 ms    <1 ms    <1 ms  192.168.1.1", "První skok je tvoje brána. Tři časy jsou tři pokusy. Míň než milisekunda znamená, že router stojí ve stejné budově, ne v jiném státě."],
+        ["  2     8 ms     9 ms     8 ms  203.0.113.1", "Druhý router, už venku ze školy. Časy jsou delší, protože paket dojel dál."],
+        ["  3       *        *        *  Vypršel časový limit.", "Hvězdička znamená, že tenhle router nechtěl odpovědět. Trasa tím nemusí končit. Některé routery na traceroute mlčí schválně."],
+        ["  4    14 ms    15 ms    13 ms  8.8.8.8", "Cíl. Trasování hotové. Když řada skončí u brány a dál jsou jen hvězdičky, ven to z učebny nejde."],
+      ],
+    },
+    {
+      group: "Windows",
+      id: "ipconfig",
+      label: "ipconfig",
+      lead: "Řekne, jakou máš adresu, masku a bránu. Nic nemění.",
+      lines: [
+        ["C:\\> ipconfig", "Spustíš přehled všech síťových karet. /all přidá MAC, DHCP a DNS. To chceš, když tě zajímá víc než tři řádky."],
+        ["Adaptér sítě Ethernet:", "Tohle je drátová karta. Pod tím bývá ještě Wi-Fi. Čti tu, která je opravdu připojená. Vypnutá karta má adresu prázdnou."],
+        ["   Adresa IPv4. . . : 192.168.1.10", "Tvoje adresa v učebně. Když tu vidíš 169.254, DHCP nepřišlo a na internet nesáhneš."],
+        ["   Maska podsítě . : 255.255.255.0", "Říká, že síť jsou první tři čísla. Spolužák 192.168.1.11 je soused. 192.168.2.11 už ne."],
+        ["   Výchozí brána. . : 192.168.1.1", "Router, na který jde všechno mimo tvou síť. Prázdná brána znamená, že ven neodešleš nic, i když soused vedle tebe pingne."],
+      ],
+    },
+    {
+      group: "Windows",
+      id: "nslookup",
+      label: "nslookup",
+      lead: "Zeptá se DNS: jaké číslo má tohle jméno? Prohlížeč to dělá sám, tady to vidíš.",
+      lines: [
+        ["C:\\> nslookup seznam.cz", "Jméno, které chceš přeložit. Když program vůbec nenaběhne, často nejde síť až k DNS serveru."],
+        ["Server:   dns.google", "Kdo odpovídá. Není to seznam. Je to tvůj DNS server, tady veřejný Google DNS."],
+        ["Address:  8.8.8.8", "Jeho IP. Má ji být stejná jako DNS v ipconfig /all. Když se ptáš špatného serveru, dostaneš špatnou nebo žádnou odpověď."],
+        ["Název:    seznam.cz", "Jméno, na které se ptal. Někdy se ukáže i delší přezdívka, CNAME. Pořád je to ten web."],
+        ["Address:  77.75.79.53", "Číslo, na které se prohlížeč potom připojí. Konkrétní číslo Seznamu se mění, důležité je, že nějaké přišlo. Když tu není nic, DNS mlčí a ping na 8.8.8.8 ti řekne, jestli je mrtvá celá cesta, nebo jen překlad jmen."],
+      ],
+    },
+    {
+      group: "Windows",
+      id: "arp",
+      label: "arp -a",
+      lead: "Ukáže sešit, ve kterém má počítač k IP adresám MAC adresy sousedů.",
+      lines: [
+        ["C:\\> arp -a", "Vypíše ARP tabulku. Vzniká sama, když s někým v síti mluvíš. Není to seznam celé školy, jen koho jsi nedávno potřeboval."],
+        ["Rozhraní: 192.168.1.10", "Tabulka patří téhle tvé adrese. Druhá karta, třeba wifi, má tabulku vlastní."],
+        ["192.168.1.1    00-1a-2b-3c-4d-5e   dynamická", "Brána 192.168.1.1 má tuhle MAC. Dynamická znamená, že se to počítač naučil sám a po chvíli to zapomene. Pak se zeptá znovu."],
+        ["192.168.1.255  ff-ff-ff-ff-ff-ff   statická", "Broadcast, zpráva všem v síti. MAC samé ff je schválně pro všechny. Statická znamená, že ji tam dal systém, ne že bys ji vypsal ty."],
+      ],
+    },
+    {
+      group: "Cisco",
+      id: "brief",
+      label: "show ip interface brief",
+      lead: "První příkaz, když na routeru něco nejde. Jedna řádka na každý port.",
+      lines: [
+        ["R1# show ip interface brief", "Jsi v privilegovaném režimu, proto je tam mřížka. Příkaz nic nemění, jen ukáže."],
+        ["Interface            IP-Address    OK? Method Status                 Protocol", "Hlavička sloupců. Interface je jméno portu. To jméno opisuj odsud, nevymýšlej ho."],
+        ["GigabitEthernet0/0/0 192.168.1.1   YES manual up                     up", "Port do učebny. Adresa 192.168.1.1, zadaná ručně (manual). OK? YES znamená, že adresa na portu dává smysl. Status up je, že jsi ho zapnul. Protocol up je, že na druhém konci kabelu někdo je. Dvě up jsou výhra."],
+        ["GigabitEthernet0/0/1 unassigned    YES unset  administratively down down", "Port bez adresy a vypnutý schválně. Administratively down znamená, že v konfiguraci pořád platí shutdown. Oprava je no shutdown a ip address. Když je status up a protocol down, kabel nebo druhá strana mlčí."],
+      ],
+    },
+    {
+      group: "Cisco",
+      id: "route",
+      label: "show ip route",
+      lead: "Směrovací tabulka. Podle ní se router rozhoduje, kam paket poslat.",
+      lines: [
+        ["R1# show ip route", "Vypíše cesty, které router zná. Když tu cílová síť není a není tu ani výchozí cesta, paket zahodí."],
+        ["Gateway of last resort is 203.0.113.1 to network 0.0.0.0", "Poslední záchrana. Cokoli neznámého pošle na 203.0.113.1. To je výchozí cesta, na počítači se jí říká brána."],
+        ["S*    0.0.0.0/0 [1/0] via 203.0.113.1", "S je statická, hvězdička znamená, že je to ta výchozí. [1/0] je důvěra 1 a metrika 0. Via je soused, kterému se to předá."],
+        ["C        192.168.1.0/24 is directly connected, GigabitEthernet0/0/0", "C je síť, která visí přímo na portu. Na tu se nejde přes další router. Ping na ni má jít, i když ven nejde nic."],
+        ["L        192.168.1.1/32 is directly connected, GigabitEthernet0/0/0", "L je přímo adresa toho portu. /32 znamená jedna jediná adresa, ten router sám. Není to síť pro počítače."],
+      ],
+    },
+    {
+      group: "Cisco",
+      id: "cping",
+      label: "ping na routeru",
+      lead: "Stejná otázka jako ve Windows, jen odpověď jsou vykřičníky a tečky.",
+      lines: [
+        ["R1# ping 192.168.2.10", "Router se ptá počítače ve druhé síti. Pět pokusů, ne čtyři."],
+        ["!!!!!", "Každý vykřičník je jedna odpověď. Pět z pěti. Tečka místo vykřičníku je ticho, jako timeout ve Windows."],
+        ["Success rate is 100 percent (5/5)", "Souhrn. 0 percent (0/5) znamená, že se neozval nikdo. Nejdřív pingni vlastní port, pak souseda, pak až něco za dalším routerem."],
+      ],
+    },
+    {
+      group: "Cisco",
+      id: "mac",
+      label: "show mac address-table",
+      lead: "Sešit switche. Za kterým portem sedí která MAC. Na routeru tenhle příkaz není.",
+      lines: [
+        ["SW1# show mac address-table", "Jen na switchi. Router MAC tabulku switche nemá, má ARP."],
+        ["Vlan   Mac Address     Type      Ports", "VLAN, adresa karty, jestli se ji switch naučil sám, a zásuvka."],
+        ["10     3c22.fba1.0911  DYNAMIC   Fa0/1", "Počítač s touhle MAC je ve VLAN 10 v zásuvce FastEthernet0/1. DYNAMIC znamená naučené, po pěti minutách ticha to zmizí. Když tu MAC nevidíš, switch rámec pošle na všechny porty té VLAN."],
+      ],
+    },
+    {
+      group: "Cisco",
+      id: "vlan",
+      label: "show vlan brief",
+      lead: "Které VLAN existují a které zásuvky v nich jsou.",
+      lines: [
+        ["SW1# show vlan brief", "Krátký přehled. Když je počítač ve špatné VLAN, má třeba správnou IP a ping na bránu stejně nejde, protože brána je ve VLAN vedle."],
+        ["1    default   active   Fa0/3, Fa0/4", "VLAN 1 je výchozí. Porty, které jsi nikam nepřeřadil, skončí tady. Uživatelé by v ní ve škole sedět neměli."],
+        ["10   Ucebna    active   Fa0/1, Fa0/2", "VLAN 10, jméno Ucebna, a dvě zásuvky. Trunk v tomhle výpisu často neuvidíš, trunk vozí víc VLAN a není členem jedné."],
+      ],
+    },
+    {
+      group: "Cisco",
+      id: "cdp",
+      label: "show cdp neighbors",
+      lead: "Kdo sedí na druhém konci kabelu. Hodí se, když v racku nevíš, kam který drát vede.",
+      lines: [
+        ["R1# show cdp neighbors", "CDP je cisco protokol. Jednou za čas řekne sousedovi, kdo jsem a z jakého portu mluvím. Vypíše jen přímé sousedy, ne celou cestu jako traceroute."],
+        ["Device ID  Local Intrfce  Holdtme  Capability  Platform  Port ID", "Jméno souseda, tvůj port, za jak dlouho záznam zmizí, co ten soused umí, jaký je to model, a jeho port."],
+        ["SW1        Gig 0/0/0      150      S I         WS-C2960  Gig 0/1", "Na tvém Gi0/0/0 visí switch SW1, model 2960, a kabel u něj končí v GigabitEthernet0/1. S je switch, R by byl router. Když řádek chybí, kabel nejede, CDP je vypnuté, nebo na druhé straně není Cisco."],
+      ],
+    },
+  ];
+
+  const studio = document.querySelector("[data-tool=studio]");
+  if (studio) {
+    const chips = studio.querySelector(".studio-nav");
+    const screen = studio.querySelector(".terminal");
+    const help = studio.querySelector(".studio-help");
+    const groups = [];
+    ITEMS.forEach((item) => {
+      const last = groups[groups.length - 1];
+      if (!last || last.name !== item.group) groups.push({ name: item.group, items: [item] });
+      else last.items.push(item);
+    });
+    chips.innerHTML = groups.map((group) => `
+      <p class="chip-label">${group.name}</p>
+      <div class="chips">${group.items.map((item) => `<button type="button" data-id="${item.id}">${item.label}</button>`).join("")}</div>
+    `).join("");
+
+    const show = (id) => {
+      const item = ITEMS.find((entry) => entry.id === id);
+      chips.querySelectorAll("button").forEach((button) => {
+        button.setAttribute("aria-pressed", button.dataset.id === id ? "true" : "false");
+      });
+      if (item.lines) {
+        screen.hidden = false;
+        screen.innerHTML = item.lines.map((line, index) => {
+          const visible = line[0].length ? line[0] : " ";
+          return `<button type="button" data-line="${index}">${visible.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]))}</button>`;
+        }).join("");
+        const paint = (index) => {
+          screen.querySelectorAll("button").forEach((button) => {
+            button.classList.toggle("is-on", Number(button.dataset.line) === index);
+          });
+          help.innerHTML = `<strong>${item.label}</strong><p>${item.lines[index][1] || item.lead}</p>`;
+        };
+        screen.onclick = (event) => {
+          const button = event.target.closest("button");
+          if (button) paint(Number(button.dataset.line));
+        };
+        paint(0);
+      } else {
+        screen.hidden = true;
+        screen.innerHTML = "";
+        help.innerHTML = `<strong>${item.label}</strong><p>${item.lead}</p><p>${item.text}</p>`;
+      }
+    };
+    chips.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-id]");
+      if (button) show(button.dataset.id);
+    });
+    show("ping");
+  }
+})();
