@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini lab krok za krokem · Počítačové sítě</title>
+  <meta name="description" content="Mini lab v Packet Traceru: 2 PC, switch, kabely, IP a ping - krok za krokem se screenshoty.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+<aside id="sidebar"></aside>
+<main id="main">
+  <article>
+    <p class="here" aria-label="Pořadí kapitoly"></p>
+    <p class="back"><a href="index.html">Rozcestník</a></p>
+    <p class="kicker">Packet Tracer lab</p>
+    <h1>Mini lab 2 PC + switch + ping (úplně od nuly).</h1>
+    <p class="lede">Cíl: přenést ping mezi dvěma počítači. Když tohle zvládneš, chápeš základ celé sítě.</p>
+
+    <h2>1) Prázdná plocha</h2>
+    <figure>
+      <img src="img/lab-start.webp" alt="Prázdné okno Packet Traceru před stavbou labu" style="width:100%;border-radius:12px;border:1px solid var(--line);">
+      <figcaption>Začni v režimu Logical. Dole vybíráš zařízení a kabely.</figcaption>
+    </figure>
+
+    <h2>2) Přidej 2 počítače</h2>
+    <figure>
+      <img src="img/lab-two-pc.webp" alt="Dva počítače v pracovní ploše Packet Traceru" style="width:100%;border-radius:12px;border:1px solid var(--line);">
+      <figcaption>End Devices -> PC. Klikni do plochy dvakrát. Vznikne PC0 a PC1.</figcaption>
+    </figure>
+
+    <h2>3) Přidej switch a propoj kabely</h2>
+    <p>Network Devices -> Switches -> dej třeba 2960 doprostřed mezi PC. Pak v Connections (blesk) použij auto kabel:</p>
+    <ul>
+      <li>PC0 FastEthernet0 -> Switch Fa0/1</li>
+      <li>PC1 FastEthernet0 -> Switch Fa0/2</li>
+    </ul>
+    <figure>
+      <img src="img/pt-cables.webp" alt="Výběr kabelů v Packet Traceru" style="width:100%;border-radius:12px;border:1px solid var(--line);">
+      <figcaption>Na začátek je nejjednodušší Auto kabel (blesk).</figcaption>
+    </figure>
+
+    <h2>4) Nastav IP adresy na obou PC</h2>
+    <figure>
+      <img src="img/lab-desktop.webp" alt="Desktop nástroje na PC v Packet Traceru" style="width:100%;border-radius:12px;border:1px solid var(--line);">
+      <figcaption>U každého PC otevři Desktop -> IP Configuration.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/lab-ipconfig.webp" alt="Okno IP Configuration v Packet Traceru" style="width:100%;border-radius:12px;border:1px solid var(--line);">
+      <figcaption>Nastav třeba: PC0 = 192.168.1.10/24, PC1 = 192.168.1.20/24. Gateway zatím nech prázdnou.</figcaption>
+    </figure>
+
+    <h2>5) Otestuj ping</h2>
+    <p>Na PC0: Desktop -> Command Prompt -> napiš <code>ping 192.168.1.20</code>.</p>
+    <p>Když vidíš <code>Reply from...</code>, lab je hotový.</p>
+
+    <div class="note">
+      <strong>Když to nefunguje</strong>
+      <p>Zkontroluj: stejnou masku, správnou IP, správné porty kabelu. Pak otevři <a href="diagnostika.html">Nejde síť? Co teď</a>.</p>
+    </div>
+  </article>
+</main>
+<script src="js/ipmath.js"></script>
+<script src="js/site.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/interact.js"></script>
+</body>
+</html>

@@ -20,6 +20,7 @@
     { group: "Cisco a lab", file: "packet-tracer.html", title: "Packet Tracer od nuly", blurb: "Dva laby: ping ve stejné síti a ping přes router.", minutes: 35 },
     { group: "Cisco a lab", file: "pt-zarizeni.html", title: "Všechna zařízení v Packet Traceru", blurb: "Routery, switche, moduly, kabely, servery a proč má každý jiné jméno portu.", minutes: 30 },
     { group: "Cisco a lab", file: "pt-fotky.html", title: "Packet Tracer obrazovky", blurb: "Skutečné obrazovky z programu a co kde najdeš.", minutes: 12 },
+    { group: "Cisco a lab", file: "mini-lab.html", title: "Mini lab krok za krokem", blurb: "2 PC, switch, kabel, IP a ping přesné klikání od nuly.", minutes: 18 },
     { group: "Procvičování", file: "test.html", title: "Test nanečisto", blurb: "Namíchané otázky, hned vysvětlení proč to je správně.", minutes: 15 },
     { group: "Procvičování", file: "diagnostika.html", title: "Nejde síť? Co teď", blurb: "Rozhodovací strom: co napsat a co má vyjít.", minutes: 10 },
     { group: "Celé kurzy", file: "ccna.html", title: "Mapa CCNA 1, 2 a 3", blurb: "Rozcestník kurzů. Pod ním jsou tři kapitoly, modul po modulu.", minutes: 5 },
