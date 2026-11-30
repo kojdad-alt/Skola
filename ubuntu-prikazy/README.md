@@ -534,3 +534,116 @@ Operation not permitted / Operace není povolena            # měníš majitele 
 sudo: … not in the sudoers file                            # nejsi admin – tenhle příkaz musí udělat správce. Česky je v hlášce taky slovo sudoers. Na nejnovějším Ubuntu může hláška znít jinak, třeba I'm sorry … I'm afraid I can't do that
 usermod -G bez a                                           # člověk vypadl ze všech ostatních doplňkových skupin, i ze sudo. Admin ho musí vrátit: sudo usermod -aG nazev_skupiny jmeno. Když se to stalo tobě (adminovi): hlavně se neodhlašuj a nezavírej terminál! V okně, které máš otevřené, sudo většinou ještě funguje. Hned napiš sudo usermod -aG sudo tvoje_jmeno. Když už nefunguje, musí pomoct jiný admin
 ```
+
+## 20. PROCVIČENÍ: CELÝ PŘÍKLAD KROK ZA KROKEM
+
+**Co tu je:** jeden celý příklad od začátku do konce. Vytvoříš skupiny a uživatele, dáš je do skupiny, nastavíš složku a práva a vyzkoušíš, kdo kam smí. Přesně takové úlohy bývají v testu.
+
+Všechno píše admin (se sudo), dokud není napsáno „jako student1“ nebo „jako student2“. Jména tym_alfa, student1, robot jsou jen příklad.
+
+**A) Skupiny**
+
+```bash
+sudo groupadd tym_alfa     # vytvoří skupinu tym_alfa
+sudo groupadd tym_beta     # druhá skupina (na vyzkoušení mazání)
+grep tym_ /etc/group       # ukáže jen řádky skupin, které začínají tym_. Jde i cat /etc/group, ale to vypíše celý dlouhý soubor a skupinu v něm musíš hledat (bývá na konci)
+sudo groupdel tym_beta     # smaže skupinu tym_beta
+grep tym_beta /etc/group   # nevypíše nic = skupina už neexistuje (to je správně)
+```
+
+**Jak číst řádek z /etc/group: tym_alfa:x:1007:student1,student2 (4 části oddělené dvojtečkou)**
+
+| kus | znamená |
+|---|---|
+| `tym_alfa` | jméno skupiny |
+| `x` | heslo skupiny. x znamená „heslo tady není“ (skupiny heslo skoro nikdy nemají) |
+| `1007` | GID = číslo skupiny. Je to JEDNO číslo, nerozděluje se na 1000 a 7. Počítač pracuje s čísly, jméno je pro lidi. Skupiny, které vytvoříš ty, dostávají čísla od 1000 výš |
+| `student1,student2` | členové skupiny (doplňkoví), oddělení čárkou. Hned po vytvoření tu nic není, proto řádek tym_alfa:x:1007: končí dvojtečkou |
+
+**B) Uživatelé a hesla**
+
+```bash
+sudo adduser student1                   # „chytrý“ nástroj: sám se zeptá na heslo (napíšeš ho 2×) a další údaje (Enter = přeskočit), založí domovskou složku /home/student1 a dá shell bash. Heslo už pak nemusíš nastavovat přes passwd
+ls -ld /home/student1                   # ověří, že domovská složka vznikla (a ukáže jejího majitele)
+sudo useradd -m -s /bin/bash student2   # „nízkoúrovňový“ nástroj: udělá jen to, co mu napíšeš. -m = vytvoř domovskou složku, -s /bin/bash = shell bash. Heslo NEnastaví
+sudo grep student2 /etc/shadow          # ukáže řádek s heslem. /etc/shadow smí číst jen admin, proto sudo patří na začátek (ne cat sudo /etc/shadow)
+```
+
+**Co je za první dvojtečkou v /etc/shadow (např. student2:!:20422:0:99999:7:::)**
+
+| kus | znamená |
+|---|---|
+| `!` | heslo není nastavené, přihlásit se heslem nejde (účet je zamčený). Tak to vypadá hned po useradd |
+| `$6$… (dlouhý text)` | heslo je nastavené. Neuvidíš ho, je uložené zašifrované |
+| `!$6$…` | heslo existuje, ale účet je zamčený (sudo passwd -l jmeno). Odemkne sudo passwd -u jmeno |
+| `prázdno (student2::…)` | heslo není potřeba – přihlásí se bez hesla (po passwd -d) |
+
+```bash
+sudo passwd student2                 # nastaví heslo (třeba Heslo123). Napíšeš ho 2×, při psaní se nic neukazuje – to je normální
+sudo useradd -m -s /bin/bash robot   # další uživatel s domovskou složkou a bashem (jde i sudo adduser robot)
+sudo passwd -d robot                 # smaže heslo: účet zůstane aktivní a přihlásí se bez hesla. Jen na zkoušku, na skutečném počítači je to nebezpečné
+```
+
+**C) Členství ve skupině**
+
+```bash
+sudo usermod -aG tym_alfa student1   # přidá student1 do tym_alfa. -a = přidej, -G = doplňková skupina. Bez -a by student1 vypadl ze všech ostatních doplňkových skupin!
+sudo usermod -aG tym_alfa student2   # totéž pro student2 (jde i sudo gpasswd -a student2 tym_alfa)
+id student1                          # vypíše třeba uid=1008(student1) gid=1008(student1) groups=1008(student1),100(users),1007(tym_alfa). uid = číslo uživatele, gid = jeho primární skupina, groups = všechny jeho skupiny
+sudo gpasswd -d student2 tym_alfa    # odebere student2 ze skupiny tym_alfa (ostatní skupiny mu zůstanou)
+groups student2                      # vypíše student2 : student2 – tym_alfa už tam není
+```
+
+**D) Jakou skupinu dostane nový soubor**
+
+```bash
+sudo su - student1                      # teď jsi student1 (pomlčka = jako by se právě přihlásil, skončíš v jeho domovské složce)
+touch /home/student1/test_skupina.txt   # jako student1: vytvoří prázdný soubor
+ls -l test_skupina.txt                  # jako student1: -rw-rw-r-- 1 student1 student1 0 … test_skupina.txt. Skupina je student1 (primární), NE tym_alfa: nový soubor dostane vždy primární skupinu toho, kdo ho vytvořil. Doplňková skupina se použije jen ve složce s dvojkou na začátku práv (2770, kapitola 11) nebo po chgrp. Pozor na překlep: musí to být stejné jméno jako u touch (test, ne text), jinak přijde No such file or directory
+exit                                    # zpátky do adminova terminálu
+```
+
+**E) Složka /opt/projekty a vlastník**
+
+```bash
+sudo mkdir -p /opt/projekty                             # vytvoří složku. Do /opt smí psát jen admin, proto sudo
+sudo touch /opt/projekty/zadani.txt                     # vytvoří soubor. Pozor: mkdir -p /opt/projekty/zadani.txt by udělal SLOŽKU jménem zadani.txt, ne soubor
+sudo chown student1:tym_alfa /opt/projekty              # majitel student1 a skupina tym_alfa najednou (dvojtečka mezi nimi). Jde i zvlášť: sudo chown student1 /opt/projekty a sudo chgrp tym_alfa /opt/projekty. Vždy celá cesta – chown student1 opt by hledal složku opt tam, kde právě jsi
+sudo chown student1:tym_alfa /opt/projekty/zadani.txt   # totéž pro soubor uvnitř (nebo sudo chown -R student1:tym_alfa /opt/projekty = složka i všechno v ní)
+ls -ld /opt/projekty                                    # drwxr-xr-x 2 student1 tym_alfa 4096 … /opt/projekty. -d = ukaž složku samotnou, ne co je v ní
+```
+
+**F) Práva číslem a písmeny**
+
+```bash
+sudo chmod 770 /opt/projekty                       # číslem: majitel rwx (7), skupina rwx (7), ostatní nic (0)
+ls -ld /opt/projekty                               # drwxrwx--- 2 student1 tym_alfa 4096 … /opt/projekty
+sudo chmod u=rw,g=rw,o= /opt/projekty/zadani.txt   # písmeny (symbolicky): majitel čte a píše, skupina čte a píše, ostatní nic (o= bez písmen = žádná práva). Nikdo nemá x, takže ho nikdo nespustí. Číslem je to 660
+ls -l /opt/projekty/zadani.txt                     # -rw-rw---- 1 student1 tym_alfa 0 … zadani.txt
+```
+
+**G) Sdílená složka u student1 doma a průchod (x)**
+
+```bash
+sudo mkdir /home/student1/tym_sdilene                     # vytvoří složku u student1 doma
+sudo chown student1:tym_alfa /home/student1/tym_sdilene   # majitel student1, skupina tym_alfa
+sudo chmod 770 /home/student1/tym_sdilene                 # skupina tym_alfa smí všechno, ostatní nic
+sudo su - student2                                        # teď jsi student2, který NENÍ v tym_alfa (odebrali jsme ho v části C)
+cd /home/student1/tym_sdilene                             # jako student2: -bash: cd: /home/student1/tym_sdilene: Permission denied (česky Přístup odmítnut). Proč: student2 není ve skupině tym_alfa a ostatní mají 0 = nic
+exit                                                      # zpátky na admina
+sudo usermod -aG tym_alfa student2                        # přidá student2 zpátky do tym_alfa. Platí až pro nové přihlášení – proto znovu sudo su - student2
+cd /home/student1/tym_sdilene                             # jako student2: pořád Permission denied! Proč: na Ubuntu má /home/student1 práva 750 a skupinu student1. student2 v ní není, takže nesmí projít (chybí mu x) domovskou složkou student1 – a do tym_sdilene se přes ni nedostane, i když na ni práva má. Zjistíš to přes ls -ld /home/student1 → drwxr-x--- … student1 student1
+exit                                                      # zpátky na admina
+sudo chgrp tym_alfa /home/student1                        # řešení: domovská složka bude patřit skupině tym_alfa…
+sudo chmod 710 /home/student1                             # …a skupina smí jen projít (x), ne vidět, co tam student1 má. Jednodušší, ale horší: sudo chmod o+x /home/student1 – průchod pro úplně všechny (viz kapitola 19)
+```
+
+**H) Ověření jako student2**
+
+```bash
+sudo su - student2                                       # znovu jako student2
+cd /home/student1/tym_sdilene                            # teď projde
+touch /home/student1/tym_sdilene/vysledek_student2.txt   # vytvoří soubor – povede se
+ls -la /home/student1/tym_sdilene                        # řádek souboru: -rw-rw-r-- 1 student2 student2 0 … vysledek_student2.txt – majitel i skupina student2 (jeho primární skupina, viz D). Kdyby složka měla 2770 místo 770, skupina by byla tym_alfa
+exit                                                     # odhlásí z relace student2
+```
