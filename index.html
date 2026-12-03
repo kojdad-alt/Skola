@@ -3,49 +3,131 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Škola</title>
+  <title>Tahákárna – nechápeme, chceme pomoc</title>
+  <meta name="description" content="Školní taháky a projekty na jednom místě: příkazy Ubuntu, počítačové sítě, rozbory knih a weby.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tahákárna">
+  <meta property="og:description" content="Nechápeme. Chceme pomoc. Školní taháky: Ubuntu, počítačové sítě, rozbory knih a weby.">
+  <meta property="og:url" content="https://kojdad-alt.github.io/Skola/">
+  <meta property="og:image" content="https://kojdad-alt.github.io/Skola/vzhled/banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="vzhled/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="vzhled/apple-touch-icon.png">
   <style>
-    :root { --pozadi: #eef1f4; --karta: #ffffff; --text: #16191d; --popis: #2f3740; --cara: #e2e6eb; --akcent: #e95420; --akcent-text: #b13d10; }
+    :root { --pozadi: #eef1f4; --karta: #ffffff; --text: #16191d; --popis: #2f3740; --cara: #e2e6eb; --kod: #f3f5f8; --akcent: #e95420; --akcent-text: #b13d10; --vysv: #fff6ef; --zelena: #0f8f7e; --mrizka: rgba(22, 25, 29, .05); }
+    :root[data-theme="dark"] { --zelena: #2bb3a0; --mrizka: rgba(255, 255, 255, .045); }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--pozadi); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Ubuntu, sans-serif; font-size: 18px; line-height: 1.5; }
-    main { max-width: 1000px; margin: 0 auto; padding: 32px 16px 56px; }
-    h1 { font-size: 1.9rem; margin: 0 0 24px; }
-    section { background: var(--karta); border-radius: 10px; padding: 18px 22px 12px; margin: 0 0 18px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-    h2 { font-size: 1.2rem; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 3px solid var(--akcent); display: inline-block; }
-    ul { list-style: none; margin: 0; padding: 0; }
-    li { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 4px 24px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--cara); }
-    li:first-child { border-top: 0; }
-    a { color: var(--akcent-text); font-weight: 700; }
-    .popis { color: var(--popis); }
+    main { max-width: 1000px; margin: 0 auto; padding: 28px 16px 48px; }
+
+    .hero { display: flex; align-items: center; gap: 28px; padding: 36px 32px; margin: 0 0 30px; border-radius: 18px; border: 1px solid var(--cara);
+      background: radial-gradient(ellipse 55% 90% at 12% 30%, rgba(233, 84, 32, .16), transparent 70%),
+                  linear-gradient(var(--mrizka) 1px, transparent 1px) 0 0 / 26px 26px,
+                  linear-gradient(90deg, var(--mrizka) 1px, transparent 1px) 0 0 / 26px 26px,
+                  var(--karta); }
+    .hero img { width: 104px; height: 104px; flex: none; transform: rotate(-4deg); filter: drop-shadow(0 8px 18px rgba(233, 84, 32, .35)); }
+    .hero h1 { font-size: 3.4rem; line-height: 1; margin: 0; letter-spacing: -.03em; }
+    .heslo { margin: 10px 0 6px; font-size: 1.45rem; font-weight: 700; color: var(--akcent-text); }
+    .pod { margin: 0; color: var(--popis); }
+    kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85em; padding: 1px 7px; border: 1px solid var(--cara); border-bottom-width: 2px; border-radius: 5px; background: var(--kod); }
+
+    h2 { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; margin: 30px 0 12px; }
+    h2::after { content: ""; flex: 1; height: 2px; background: var(--cara); }
+    .karty { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .karta { display: grid; grid-template-columns: 48px 1fr; gap: 4px 14px; align-content: start; padding: 18px; border-radius: 14px; background: var(--karta); border: 1px solid var(--cara); color: inherit; text-decoration: none; transition: transform .15s, border-color .15s, box-shadow .15s; }
+    .karta:hover, .karta:focus-visible { transform: translateY(-2px); border-color: var(--akcent); box-shadow: 0 8px 22px rgba(0, 0, 0, .10); outline: none; }
+    .ikona { grid-row: span 3; width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: var(--akcent); color: #fff; font: 700 .95rem/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: -.03em; }
+    .klasicka .ikona { background: var(--zelena); }
+    .ikona.cerna { background: #2b2f36; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
+    .nazev { font-weight: 700; font-size: 1.08rem; line-height: 1.3; }
+    .popis { color: var(--popis); font-size: .95rem; line-height: 1.45; }
+    .stitky { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .stitky span { font-size: .75rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--kod); border: 1px solid var(--cara); color: var(--popis); }
+
+    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--cara); color: var(--popis); font-size: .9rem; display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between; }
+    footer a { color: var(--akcent-text); font-weight: 600; }
+
     @media (max-width: 700px) {
       body { font-size: 17px; }
-      li { grid-template-columns: 1fr; }
-      section { padding: 14px 14px 8px; }
+      .hero { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px 20px; }
+      .hero img { width: 76px; height: 76px; }
+      .hero h1 { font-size: 2.5rem; }
+      .heslo { font-size: 1.2rem; }
     }
   </style>
-  <script src="menu.js" defer></script>
+  <script src="menu.js"></script>
 </head>
 <body>
 <main>
-  <h1>ŠKOLA</h1>
-  <section>
-    <h2>IT</h2>
-    <ul>
-      <li><a href="IT/ubuntu-prikazy/">Základní příkazy Ubuntu</a><span class="popis">terminál, uživatelé, skupiny a práva</span></li>
-      <li><a href="IT/pocitacove-site/">Počítačové sítě</a><span class="popis">sítě od nuly: maturita, CCNA 1–3, Packet Tracer, testy</span></li>
-      <li><a href="IT/toulky-svetem/">Toulky světem</a><span class="popis">cestovní kancelář s komponentami Bootstrapu</span></li>
-      <li><a href="IT/skladacka/">Skládačka webu</a><span class="popis">hlavičky, obsah a patičky, které jdou libovolně poskládat</span></li>
-      <li><a href="IT/jednoduchy-web/">Jednoduchý web</a><span class="popis">jedna hlavička, jeden obsah a jedna patička ze skládačky</span></li>
-      <li><a href="IT/jednoduchy-web-cerny/">Jednoduchý web – černý</a><span class="popis">tmavá stránka z jiných dílků skládačky</span></li>
-    </ul>
+  <section class="hero">
+    <img src="vzhled/favicon.svg" alt="">
+    <div>
+      <h1>Tahákárna</h1>
+      <p class="heslo">Nechápeme. Chceme pomoc.</p>
+      <p class="pod">Taháky a školní projekty na jednom místě. Hledej nahoře (stačí zmáčknout <kbd>/</kbd>), nebo si vyber předmět.</p>
+    </div>
   </section>
-  <section>
-    <h2>KLASICKÁ</h2>
-    <ul>
-      <li><a href="Klasicka/literatura/">Rozbory knih</a><span class="popis">Na západní frontě klid, Stařec a moře</span></li>
-      <li><a href="Klasicka/absolutni-nula/">Absolutní nula</a><span class="popis">prezentace z fyziky</span></li>
-    </ul>
-  </section>
+
+  <h2>IT</h2>
+  <div class="karty">
+    <a class="karta" href="IT/ubuntu-prikazy/">
+      <span class="ikona">$_</span>
+      <span class="nazev">Základní příkazy Ubuntu</span>
+      <span class="popis">Terminál, soubory, uživatelé, skupiny a práva. Vysvětlené tak, aby to pochopil každý.</span>
+      <span class="stitky"><span>tahák</span><span>Linux</span><span>20 kapitol</span></span>
+    </a>
+    <a class="karta" href="IT/pocitacove-site/">
+      <span class="ikona">IP</span>
+      <span class="nazev">Počítačové sítě</span>
+      <span class="popis">Sítě od nuly: IP, maska, switch, router, Cisco a Packet Tracer. Testy, kartičky a maturitní simulace.</span>
+      <span class="stitky"><span>maturita</span><span>CCNA 1–3</span><span>testy</span></span>
+    </a>
+    <a class="karta" href="IT/toulky-svetem/">
+      <span class="ikona">BS</span>
+      <span class="nazev">Toulky světem</span>
+      <span class="popis">Cestovní kancelář s komponentami Bootstrapu: carousel, karty a accordion.</span>
+      <span class="stitky"><span>úkol</span><span>Bootstrap</span></span>
+    </a>
+    <a class="karta" href="IT/skladacka/">
+      <span class="ikona">{ }</span>
+      <span class="nazev">Skládačka webu</span>
+      <span class="popis">Hlavičky, obsah a patičky, které jdou libovolně poskládat do jedné stránky.</span>
+      <span class="stitky"><span>HTML</span><span>CSS</span></span>
+    </a>
+    <a class="karta" href="IT/jednoduchy-web/">
+      <span class="ikona">&lt;/&gt;</span>
+      <span class="nazev">Jednoduchý web</span>
+      <span class="popis">Jedna hlavička, jeden obsah a jedna patička ze skládačky.</span>
+      <span class="stitky"><span>úkol</span><span>HTML</span></span>
+    </a>
+    <a class="karta" href="IT/jednoduchy-web-cerny/">
+      <span class="ikona cerna">&lt;/&gt;</span>
+      <span class="nazev">Jednoduchý web – černý</span>
+      <span class="popis">Tmavá stránka z jiných dílků skládačky.</span>
+      <span class="stitky"><span>úkol</span><span>HTML</span></span>
+    </a>
+  </div>
+
+  <h2>Klasická</h2>
+  <div class="karty klasicka">
+    <a class="karta" href="Klasicka/literatura/">
+      <span class="ikona">Aa</span>
+      <span class="nazev">Rozbory knih</span>
+      <span class="popis">Na západní frontě klid a Stařec a moře: autor, období, žánr, směr, děj a postavy.</span>
+      <span class="stitky"><span>čeština</span><span>na test</span></span>
+    </a>
+    <a class="karta" href="Klasicka/absolutni-nula/">
+      <span class="ikona">0 K</span>
+      <span class="nazev">Absolutní nula</span>
+      <span class="popis">Interaktivní prezentace: co je absolutní nula a proč jí nejde dosáhnout.</span>
+      <span class="stitky"><span>fyzika</span><span>prezentace</span></span>
+    </a>
+  </div>
+
+  <footer>
+    <span>Tahákárna · učení na poslední chvíli</span>
+    <a href="https://github.com/kojdad-alt/Skola">Kód na GitHubu</a>
+  </footer>
 </main>
 </body>
 </html>

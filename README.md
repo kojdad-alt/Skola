@@ -1,8 +1,14 @@
-# Škola
+<p align="center">
+  <a href="https://kojdad-alt.github.io/Skola/"><img src="vzhled/banner.png" alt="Tahákárna – Nechápeme. Chceme pomoc." width="100%"></a>
+</p>
 
-Školní projekty a učební materiály, rozdělené na **IT** a **Klasická**.
-Všechno jde otevřít jako webová stránka: **https://kojdad-alt.github.io/Skola/**
-Nahoře na stránce je menu a vyhledávač, který hledá v příkazech Ubuntu, rozborech knih i kapitolách sítí.
+<p align="center">
+  <a href="https://kojdad-alt.github.io/Skola/"><img alt="Otevřít Tahákárnu" src="https://img.shields.io/badge/web-otev%C5%99%C3%ADt%20Tah%C3%A1k%C3%A1rnu-e95420?style=for-the-badge"></a>
+  <img alt="Jazyk čeština" src="https://img.shields.io/badge/jazyk-%C4%8De%C5%A1tina-2b2f36?style=for-the-badge">
+  <img alt="Černý režim" src="https://img.shields.io/badge/%C4%8Dern%C3%BD%20re%C5%BEim-ano-2b2f36?style=for-the-badge">
+</p>
+
+**Tahákárna** jsou školní taháky a projekty na jednom místě. Všechno jde otevřít jako webová stránka na **https://kojdad-alt.github.io/Skola/**. Nahoře je vyhledávač, menu a přepínač černého režimu.
 
 ## IT
 
@@ -21,3 +27,21 @@ Nahoře na stránce je menu a vyhledávač, který hledá v příkazech Ubuntu, 
 |---|---|---|
 | [Rozbory knih](https://kojdad-alt.github.io/Skola/Klasicka/literatura/) | *Na západní frontě klid* (Remarque) a *Stařec a moře* (Hemingway): autor, období, žánr, směr, děj, postavy | [Klasicka/literatura](Klasicka/literatura/) |
 | [Absolutní nula](https://kojdad-alt.github.io/Skola/Klasicka/absolutni-nula/) | prezentace z fyziky | [Klasicka/absolutni-nula](Klasicka/absolutni-nula/) |
+
+## Jak hledat
+
+1. Na stránce zmáčkni `/`, nebo klikni do pole **Hledat**.
+2. Napiš slovo, třeba `chmod`, `maska` nebo `Manolin`. Háčky a čárky psát nemusíš.
+3. Klikni na výsledek a stránka skočí přímo na řádek, kde to slovo je.
+
+Hledá se v příkazech Ubuntu, v rozborech knih a ve všech kapitolách Počítačových sítí.
+
+## Co je kde
+
+```text
+IT/         počítačové předměty: Ubuntu, sítě, weby
+Klasicka/   ostatní předměty: čeština, fyzika
+vzhled/     logo, favicona a obrázek nahoře
+menu.js     horní lišta: menu, vyhledávač a černý režim
+index.html  úvodní stránka Tahákárny
+```
