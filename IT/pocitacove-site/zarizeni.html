@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PC, switch, router · Počítačové sítě</title>
+  <meta name="description" content="Rozdíl mezi switchem, routerem, přístupovým bodem a modemem. Aktivní a pasivní prvky sítě.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("psi-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+    <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+<body>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <article>
+      <p class="here" aria-label="Pořadí kapitoly"></p>
+      <p class="back"><a href="index.html">Rozcestník</a></p>
+      <p class="kicker">Zařízení</p>
+      <h1>Každá krabička dělá jednu práci.</h1>
+      <p class="lede">Lidi tomu říkají „router“, i když je to krabice od poskytovatele, ve které je modem, router, switch i wifi najednou. Pro školu je musíš umět rozdělit.</p>
+
+      <figure class="scene">
+        <img src="img/ucebna.svg" alt="Počítače vedou do switche a switch do routeru.">
+        <figcaption>V jedné místnosti rozhoduje switch. Mezi místnostmi a ven ze školy rozhoduje router.</figcaption>
+      </figure>
+      <div class="topo" aria-hidden="true">
+        <div class="lan">
+          <span class="node">PC</span>
+          <span class="node">PC</span>
+          <span class="node">Tiskárna</span>
+          <span class="dev">Switch</span>
+        </div>
+        <span class="dev router">Router</span>
+        <div class="lan">
+          <span class="dev">Switch</span>
+          <span class="node">PC</span>
+          <span class="node">Wi-Fi AP</span>
+        </div>
+      </div>
+
+      <h2>Koncové zařízení</h2>
+      <p>Počítač, telefon, tiskárna, kamera, server. Má adresu a buď data vyrábí, nebo je spotřebovává. Samo o sobě cizí provoz nepřeposílá dál. V Ciscu se jim říká hostitelé, anglicky hosts.</p>
+
+      <h2>Switch, česky přepínač</h2>
+      <p>Spojuje zařízení v jedné síti. Dostane ethernetový rámec, podívá se na cílovou MAC adresu a pošle ho jen tím portem, kde ten počítač sedí. IP adresu k rozhodnutí nepotřebuje. Základní switch je vrstva 2.</p>
+      <p>Když MAC ještě nezná, pošle rámec na všechny porty kromě toho, odkud přišel. Říká se tomu záplava, flooding. Z odpovědi se naučí, kdo kde je. Tu tabulku uvidíš příkazem <code>show mac address-table</code>.</p>
+      <p>Domácí „switch o čtyřech dírkách“ na zadní straně krabice od operátora je pořád switch. Jen je slepený s ostatními funkcemi.</p>
+
+      <h2>Router, česky směrovač</h2>
+      <p>Spojuje různé sítě. Podívá se na cílovou IP adresu, sáhne do směrovací tabulky a vybere, kudy dál. Každý jeho port je v jiné síti a má vlastní IP.</p>
+      <p>Router nepřeposílá broadcast. Křik „kdo má tuhle IP?“ zůstane v učebně a nevyvalí se na celý internet. To je důvod, proč se sítě vůbec dělí.</p>
+      <p>Výchozí brána na počítači je IP adresa routeru v tvé síti. Není to „internet“. Je to soused, který ví, kam s tím dál.</p>
+
+      <h2>Přístupový bod, modem, firewall</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Zařízení</th><th>Dělá</th><th>Nedělá</th></tr></thead>
+          <tbody>
+            <tr><td>Access point (AP)</td><td>Převádí Wi-Fi na kabel. Rádio na jedné straně, Ethernet na druhé.</td><td>Sám od sebe není router. Když má jen tuhle práci, IP mezi sítěmi nerozhoduje.</td></tr>
+            <tr><td>Modem</td><td>Převádí signál poskytovatele (optika, kabel, DSL, mobil) na Ethernet.</td><td>Není to „ta věc, co rozdává wifi“. To je až router a AP za ním, i když to bývá jedna krabice.</td></tr>
+            <tr><td>Firewall</td><td>Rozhoduje, který provoz pustit a který zahodit. Bývá v routeru, v samostatné krabici i v počítači.</td><td>Není totéž co antivir. Antivir kouká na soubory v počítači. Firewall kouká na provoz.</td></tr>
+            <tr><td>Hub, rozbočovač</td><td>Historická hloupá krabička. Co přiletí, pošle na všechny porty.</td><td>Dneska ho neuvidíš. V Packet Traceru je schovaný mezi staršími zařízeními, ať vidíš, proč switch vyhrál.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Aktivní a pasivní</h2>
+      <p>Tohle je oblíbená otázka, protože zní chytře a je jednoduchá.</p>
+      <ul>
+        <li><strong>Pasivní</strong> prvek provoz neupravuje a nepotřebuje rozhodovat. Kabel, zásuvka, patch panel v rozvaděči, rack jako nábytek.</li>
+        <li><strong>Aktivní</strong> prvek s provozem něco dělá a potřebuje napájení. Switch, router, AP, firewall, síťová karta.</li>
+      </ul>
+
+      <h2>Kolizní a broadcast doména</h2>
+      <p>Dvě věty, které se učí nazpaměť. Ať víš, co znamenají.</p>
+      <p><strong>Kolizní doména</strong> je kus sítě, kde se vysílání může srazit, protože zařízení sdílejí jedno médium. Hub má jednu kolizní doménu na všechny porty. Switch má kolizní doménu na každém portu zvlášť. Při plném duplexu (mluví se oběma směry najednou, což switch umí) ke srážce na tom portu prakticky nedochází.</p>
+      <p><strong>Broadcast doména</strong> je kus sítě, kam dojde broadcast, tedy zpráva „všem tady“. Switch broadcast přeposílá, takže celá VLAN je jedna broadcast doména. Router broadcast nepřeposílá, takže každý jeho interface je hranice.</p>
+      <aside class="note exam">
+        <strong>Věta k tabuli</strong>
+        <p>Switch rozděluje kolizní domény a broadcast nechává projít. Router rozděluje broadcast domény. Hub nedělí nic.</p>
+      </aside>
+
+      <h2>Vyzkoušej si, kdo rozhoduje</h2>
+      <p>Počítač se dívá jen na svou adresu, svou masku a cílovou IP. Stejná síť znamená switch a ARP. Jiná síť znamená bránu, tedy router.</p>
+      <form class="tool" data-tool="who">
+        <label>IP počítače<input name="src" value="192.168.1.10" inputmode="decimal" autocomplete="off"></label>
+        <label>Prefix<input name="prefix" type="number" min="0" max="32" value="24"></label>
+        <button type="submit">Kam to jde?</button>
+        <label class="tool-help">Cílová IP<input name="dst" value="8.8.8.8" inputmode="decimal" autocomplete="off"></label>
+        <div class="tool-out" role="status"></div>
+      </form>
+      <p>Zkus cíl <code>192.168.1.50</code> a pak <code>192.168.2.50</code>. Maska je pořád /24, tedy <code>255.255.255.0</code>. Mění se jen to, jestli se shodují první tři čísla.</p>
+
+      <aside class="note remember">
+        <strong>Zapamatuj si</strong>
+        <p>Switch je chodba v jednom baráku: zná MAC adresy a posílá rámec správným dveřím. Router je pošta mezi baráky: zná IP sítě a posílá paket do správné sítě. Brána je adresa té pošty ve tvém baráku.</p>
+      </aside>
+    </article>
+  </main>
+  <script src="js/ipmath.js"></script>
+  <script src="js/site.js?v=9"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

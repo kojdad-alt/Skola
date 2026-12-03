@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TCP, UDP, DHCP, DNS, NAT · Počítačové sítě</title>
+  <meta name="description" content="Porty, rozdíl TCP a UDP, DHCP, DNS a NAT. Protokoly, které chce slyšet maturita.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("psi-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+    <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+<body>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <article>
+      <p class="here" aria-label="Pořadí kapitoly"></p>
+      <p class="back"><a href="index.html">Rozcestník</a></p>
+      <p class="kicker">Protokoly</p>
+      <h1>IP najde počítač. Port najde program v něm.</h1>
+      <p class="lede">Na jednom počítači běží prohlížeč, hra i stahování. Všechno má stejnou IP. Port je číslo 0 až 65535, podle kterého systém pozná, komu ten segment patří.</p>
+
+      <h2>TCP a UDP</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>TCP</th><th>UDP</th></tr></thead>
+          <tbody>
+            <tr><td>Spojení</td><td>Nejdřív ho naváže. Třícestný stisk: SYN, SYN-ACK, ACK.</td><td>Nenavazuje. Pošle datagram a hotovo.</td></tr>
+            <tr><td>Spolehlivost</td><td>Hlídá pořadí, ztráty a posílá znovu.</td><td>Nehlídá. Co se ztratí, to se ztratí.</td></tr>
+            <tr><td>Kdy se hodí</td><td>Web, poštu, soubory, SSH. Záleží na každém bajtu.</td><td>Hlas, video, hry, DNS, DHCP. Zpožděný paket je k ničemu, lepší je další.</td></tr>
+            <tr><td>Ukončení</td><td>FIN z obou stran, slušně se rozloučí.</td><td>Není co ukončovat.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>TCP není „rychlejší“ ani „lepší“. Je opatrnější. UDP není rozbité TCP. Je to schválně tenké, když si spolehlivost řeší aplikace sama, nebo když už je pozdě.</p>
+
+      <h2>Porty, které se objevují v testu</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Port</th><th>Protokol</th><th>K čemu</th></tr></thead>
+          <tbody>
+            <tr><td>20, 21</td><td>FTP</td><td>přenos souborů, starší a v čistém textu</td></tr>
+            <tr><td>22</td><td>SSH</td><td>vzdálená správa, šifrovaně</td></tr>
+            <tr><td>23</td><td>Telnet</td><td>vzdálená správa, čistý text, v síti ho nechceme</td></tr>
+            <tr><td>25</td><td>SMTP</td><td>odeslání pošty</td></tr>
+            <tr><td>53</td><td>DNS</td><td>jméno na IP, většinou UDP, u velkých odpovědí TCP</td></tr>
+            <tr><td>67, 68</td><td>DHCP</td><td>rozdávání adres, UDP</td></tr>
+            <tr><td>80</td><td>HTTP</td><td>web bez šifrování</td></tr>
+            <tr><td>443</td><td>HTTPS</td><td>web přes TLS</td></tr>
+            <tr><td>3389</td><td>RDP</td><td>vzdálená plocha Windows</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Porty do 1023 jsou dobře známé služby. Od 1024 výš si klient obvykle vymyslí zdrojový port náhodně. Proto má požadavek na web cílový port 443 a zdrojový třeba 51782. Odpověď ty porty prohodí.</p>
+
+      <h2>DHCP: adresa, aniž bys ji psal</h2>
+      <p>Počítač po startu adresu nemá. Nemůže si psát s konkrétním serverem, tak křičí broadcastem. Čtyři kroky se učí jako DORA:</p>
+      <ol>
+        <li><strong>Discover.</strong> Klient, zdrojová IP <code>0.0.0.0</code>, broadcast: je tu někdo, kdo rozdává adresy?</li>
+        <li><strong>Offer.</strong> Server nabídne adresu, masku, bránu, DNS a na jak dlouho.</li>
+        <li><strong>Request.</strong> Klient si o tu nabídku řekne, ať o ni nepřijde, když serverů slyšel víc.</li>
+        <li><strong>Ack.</strong> Server potvrdí. Od teď má klient adresu.</li>
+      </ol>
+      <p>Když potvrzení nepřijde, Windows si vymyslí <code>169.254.x.x</code>. Internet z toho nebude. Na routeru nebo serveru se dá nastavit, z jakého rozsahu adresy jdou, třeba <code>192.168.1.100</code> až <code>.200</code>, a brána se do nabídky vloží ručně. Samo se to neuhádne.</p>
+
+      <h2>DNS: jméno na číslo</h2>
+      <p>Počítač se zeptá svého DNS serveru. Ten buď odpověď ví, nebo se zeptá dál, od kořenových serverů přes <code>.cz</code> až k autoritativnímu serveru té domény. Tobě vrátí IP. Záznam A je IPv4, AAAA je IPv6, MX je poštovní server, CNAME je přezdívka na jiné jméno.</p>
+      <p>Na Windows: <code>nslookup seznam.cz</code>. Když vrátí adresu a prohlížeč stejně nejde, DNS za to nemůže. Když nevrátí nic, nejdřív ping na IP DNS serveru. Často je špatně brána a k DNS se vůbec nedostaneš.</p>
+
+      <h2>NAT: soukromá adresa ven nevyjde</h2>
+      <p>Internet nedoručuje na <code>192.168.1.10</code>. Těch je plná planeta. Domácí i školní router dělá NAT. U sebe má tabulku: tenhle vnitřní počítač a jeho port odpovídá mé veřejné adrese a jinému portu.</p>
+      <p>Přesněji se tomu říká PAT nebo NAT overload, protože jedna veřejná adresa obslouží spoustu vnitřních počítačů, rozlišených portem. Na CCNA 3 to vypadá takhle:</p>
+      <div class="code">
+        <div class="code-bar"><span>vnitřní port Gi0/0/1, vnější Gi0/0/0</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>access-list 1 permit 192.168.1.0 0.0.0.255
+interface GigabitEthernet0/0/1
+ ip nat inside
+interface GigabitEthernet0/0/0
+ ip nat outside
+ip nat inside source list 1 interface GigabitEthernet0/0/0 overload</code></pre>
+      </div>
+      <p><code>inside</code> je tvoje učebna. <code>outside</code> je internet. Seznam 1 povolí celou soukromou síť. <code>overload</code> znamená PAT. Bez něj by jedna vnitřní adresa sežrala celou veřejnou a druhý počítač by už ven nešel.</p>
+      <p>Důsledek, který lidi mate: z venku se na tvůj počítač nikdo sám nepřipojí, protože venku tvoje soukromá adresa neexistuje. Připojení začínáš ty zevnitř. Výjimka je ruční přesměrování portu, to se ve škole dělá schválně a opatrně.</p>
+
+      <h2>ICMP, tedy ping</h2>
+      <p>Ping není TCP ani UDP a nemá port. Je to ICMP, protokol síťové vrstvy, typ Echo Request a Echo Reply. Když píšeš <code>ping 192.168.1.1</code>, ptáš se: jsi tam a umíš mi odpovědět? Neptáš se, jestli funguje web.</p>
+      <p><code>tracert</code> na Windows a <code>traceroute</code> na Ciscu posílá pakety s rostoucím TTL. První router je zahodí a ozve se, druhý taky, a ty vidíš kudy to šlo. Když některý řádek mlčí, ten hop jen nechce odpovídat. Trasa může jet dál.</p>
+
+      <aside class="note remember">
+        <strong>Zapamatuj si</strong>
+        <p>TCP je spojované a hlídá doručení, UDP ne. Port 53 je DNS, 67 a 68 DHCP, 80 HTTP, 443 HTTPS, 22 SSH. DHCP je DORA a jde broadcastem. NAT přepíše soukromou adresu na veřejnou. Ping je ICMP, ne port.</p>
+      </aside>
+    </article>
+  </main>
+  <script src="js/ipmath.js"></script>
+  <script src="js/site.js?v=9"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

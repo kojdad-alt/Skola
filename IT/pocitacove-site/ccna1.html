@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CCNA 1, modul po modulu · Počítačové sítě</title>
+  <meta name="description" content="CCNA 1 Introduction to Networks: všech 17 modulů, co v nich je a co z nich umět.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("psi-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+    <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+<body>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <article>
+      <p class="here" aria-label="Pořadí kapitoly"></p>
+      <p class="back"><a href="index.html">Rozcestník</a></p>
+      <p class="kicker">CCNA 1 · Introduction to Networks</p>
+      <h1>Celá jednička, v pořadí, v jakém ji Cisco učí.</h1>
+      <p class="lede">NetAcad má v CCNA 1 sedmnáct modulů. Tady jsou všechny. Kde už na webu je delší vysvětlení, odkážu na něj a doplním to, co v krátké kapitole chybělo. Kvízové otázky z jejich systému sem nepatří, ty se mění a jsou jejich.</p>
+
+      <h2>1. Networking Today</h2>
+      <p>Síť je zařízení, která si posílají data. Hostitel je konec (PC, tiskárna, telefon). Síťová zařízení jsou switch, router, AP, firewall. Internet je síť sítí, které se domluvily na IP.</p>
+      <p>Velikost: LAN v budově, WAN přes poskytovatele, MAN přes město. Intranet je soukromá síť firmy ve stylu internetových protokolů. Extranet je kus intranetu otevřený partnerům, třeba dodavateli.</p>
+      <p>Spolehlivost sítě Cisco shrnuje čtyřmi slovy: fault tolerance (výpadek jedné cesty síť přežije), scalability (jde zvětšit), quality of service (důležitý provoz má přednost), security. Základy a topologie jsou v kapitole <a href="zaklady.html">co je síť</a>.</p>
+
+      <h2>2. Basic Switch and End Device Configuration</h2>
+      <p>Na PC se adresa píše ručně, nebo přijde z DHCP. Na Windows ji ukáže <code>ipconfig /all</code>. Na switchi a routeru se mluví IOSem. Úplný začátek, včetně toho, že se na průvodce odpovídá <code>no</code>, je v kapitolách <a href="cisco.html">Cisco</a> a <a href="packet-tracer.html">Packet Tracer</a>.</p>
+      <p>Z tohohle modulu si odnes navíc: popis portu <code>description</code>, aby za měsíc bylo vidět, co v něm vězí, a <code>show running-config</code> jako jediný způsob, jak zkontrolovat, žes to opravdu zapsal.</p>
+
+      <h2>3. Protocols and Models</h2>
+      <p>Protokol je dohodnutá pravidla. Model je mapa, kdo kterou práci dělá. OSI má 7 vrstev, TCP/IP 4. PDU: data, segment, paket, rámec, bity. Celé je to v <a href="modely.html">OSI a TCP/IP</a>.</p>
+      <p>K modelu ještě patří slovo segmentace: data se dělí na kousky, každý kousek má pořadové číslo, a když jeden chybí, posílá se znovu jen on. Multiplexing znamená, že víc programů sdílí jednu síť a rozliší je port.</p>
+
+      <h2>4. Physical Layer</h2>
+      <p>Vrstva 1 jsou bity na médiu. Tři média: měď, optika, vzduch.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Médium</th><th>Co si pamatovat</th></tr></thead>
+          <tbody>
+            <tr><td>UTP měď</td><td>Kroucená dvoulinka, ve škole skoro všechno. Cat5e utáhne 1 Gb/s, Cat6 je přísnější na rušení. Praktický limit jednoho kabelu je 100 metrů. Konektor je RJ-45.</td></tr>
+            <tr><td>STP</td><td>Stejný kabel, jen se stíněním. Do rušných hal, ne do učebny.</td></tr>
+            <tr><td>Koaxiál</td><td>Starý Ethernet a rozvody kabelové televize. V PT ho potkáš u cable modemu.</td></tr>
+            <tr><td>Multimode vlákno</td><td>Víc paprsků, kratší vzdálenost, levnější, uvnitř budovy a kampusu. Oranžový nebo tyrkysový kabel.</td></tr>
+            <tr><td>Single-mode vlákno</td><td>Jeden paprsek, laser, kilometry. Mezi budovami a městy. Žlutý kabel.</td></tr>
+            <tr><td>Wi-Fi</td><td>Rádiové vlny. Sdílené médium, dosah a rušení. Detail je v <a href="wifi.html">Wi-Fi</a>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Tři nepřátelé mědi: útlum (signál slábne délkou), přeslech (páry se ruší navzájem, proto jsou kroucené) a elektromagnetické rušení od motorů a zářivek. Vlákno elektřinu nevede, takže ho rušení z motorů nezajímá a dá se táhnout dál.</p>
+      <p>Tři různá slova o rychlosti, už jednou řečená a tady znova, protože modul 4 se na ně ptá: šířka pásma je kapacita, propustnost je co reálně proteče, goodput je z toho jen užitečná data bez hlaviček. Zpoždění je doba cesty. Na mědi se bity kódují elektricky, na vlákně světlem, ve vzduchu rádiem. Kódování samotné (Manchester a spol.) na maturitu nepitvej, stačí že vrstva 1 z bitů dělá signál.</p>
+      <p>Přímý a křížený kabel, auto-MDIX a barvy v Packet Traceru jsou v <a href="ethernet.html">Ethernetu a kabelech</a>.</p>
+
+      <h2>5. Number Systems</h2>
+      <p>IPv4 je 32 bitů, IPv6 je 128 bitů v šestnáctkové soustavě, MAC je 48 bitů v šestnáctkové. Proto Cisco nutí převody.</p>
+      <p>Bajt zleva: 128, 64, 32, 16, 8, 4, 2, 1. Chceš-li 192, sečteš 128 a 64, tedy <code>11000000</code>. Chceš-li z dvojkové do desítkové, sečteš váhy jedniček. Kalkulačka, na které se ty váhy dají klikat, je v <a href="ip.html">kapitole o IP</a>.</p>
+      <p>Šestnáctková soustava má cifry 0–9 a pak A=10, B=11, C=12, D=13, E=14, F=15. Jedna hex cifra jsou přesně 4 bity. <code>1100</code> je 12, tedy C. Proto je 192 v hexu <code>C0</code>: <code>1100 0000</code>. IPv6 a MAC se čtou po takových čtveřicích. Když se v adrese objeví písmeno, není to chyba.</p>
+      <p>Bitové AND je násobení bit po bitu: jednička zůstane jen tam, kde jsou jedničky v obou číslech. Tím se z IP a masky počítá adresa sítě. OR by jedničku nechalo, když je aspoň v jednom. NOT všechno otočí. Na písemku potřebuješ AND.</p>
+
+      <h2>6. Data Link Layer</h2>
+      <p>Vrstva 2 se v OSI dělí na dvě půlky. Horní, LLC, říká, jaký protokol veze rámec (třeba IPv4). Dolní, MAC, řeší adresy na médiu a přístup k němu. U Ethernetu to v praxi splývá do jedné hlavičky, ale větu „LLC a MAC“ zkouška občas chce.</p>
+      <p>Ethernetový rámec nese cílovou MAC, zdrojovou MAC, typ (co je uvnitř) a data. Před tím na drátě ještě jede preambule, kterou si karty srovnají hodiny, a na konci je FCS, kontrolní součet. Když nesedí, rámec se zahodí a Ethernet o nové poslání nežádá. O spolehlivost se stará až TCP, když vůbec.</p>
+      <p>Fyzická topologie je, jak leží kabely. Logická topologie je, jak rámy opravdu tečou. Hvězda z kabelů může logicky pořád být „všichni slyší všechny“, když uprostřed sedí hub. Se switchem už ne.</p>
+
+      <h2>7. Ethernet Switching</h2>
+      <p>Switch se učí zdrojové MAC, posílá podle cílových, neznámé a broadcast pouští na ostatní porty ve VLAN. Store-and-forward počká na celý rámec a zkontroluje FCS. Cut-through začne posílat, jakmile zná cílovou MAC, a je rychlejší za cenu toho, že pošle i poškozený rámec. Dnešní switche ve škole jsou skoro vždy store-and-forward.</p>
+      <p>MAC tabulka není navěky. Cisco maže záznam po 300 sekundách ticha. Kolizní a broadcast domény jsou v <a href="zarizeni.html">zařízeních</a>, učení MAC v <a href="ethernet.html">Ethernetu</a> a <a href="switching.html">switchi</a>.</p>
+
+      <h2>8. Network Layer</h2>
+      <p>IP má tři vlastnosti, které se učí nazpaměť. Je bez spojení: nevolá si dopředu, jestli příjemce žije. Je best effort: o doručení se nestará, to je práce TCP. Je nezávislé na médiu: stejný paket jde po mědi, vláknu i vzduchu, mění se jen rámec kolem něj.</p>
+      <p>V hlavičce IPv4 tě zajímají čtyři pole. Verze (4), TTL (každý router ubere 1), protokol (číslo, které říká, jestli je uvnitř TCP, UDP nebo ICMP) a zdrojová a cílová adresa. Router se rozhoduje jen podle cílové adresy a směrovací tabulky. Detail cest je v <a href="routing.html">routeru</a> a v <a href="paket.html">cestě paketu</a>.</p>
+
+      <h2>9. Address Resolution</h2>
+      <p>ARP přeloží IPv4 na MAC, ale jen v tvé síti. Dotaz je broadcast, odpověď unicast. Záznam se uloží do ARP tabulky a po čase zmizí. Na Windows je to <code>arp -a</code>, na routeru <code>show arp</code>. Cizí síť se ARPem neptáš, ptáš se na MAC své brány. Celý příběh je v <a href="ethernet.html">Ethernetu</a>.</p>
+      <p>IPv6 ARP nemá. Místo něj je Neighbor Discovery, součást ICMPv6. Stejná práce, jiné jméno: „kdo má tuhle adresu na tomhle drátě?“</p>
+
+      <h2>10. Basic Router Configuration</h2>
+      <p>Hostname, hesla, SSH, IP na rozhraní, <code>no shutdown</code>, uložení. Šablona je v <a href="cisco.html">Ciscu</a>. Z modulu 10 si navíc pamatuj ověření: <code>show ip interface brief</code> musí říct up/up a <code>show ip route</code> musí ukázat přímo připojenou síť s písmenem C. Ping nejdřív na vlastní port routeru, pak na PC.</p>
+      <p>Výchozí cesta pro „všechno, co neznám“:</p>
+      <div class="code">
+        <div class="code-bar"><span>výchozí cesta</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>ip route 0.0.0.0 0.0.0.0 203.0.113.1</code></pre>
+      </div>
+
+      <h2>11. IPv4 Addressing</h2>
+      <p>Struktura, maska, soukromé rozsahy, třídy a CIDR jsou v <a href="ip.html">IP</a>. Počítání stejně velkých podsítí je v <a href="subnetting.html">subnettingu</a>. Tady zbývá VLSM: podsítě v jednom bloku nemusí být stejně velké. Nejdřív ukrojíš tu největší, ať ti malé kousky nerozbijí souvislé místo.</p>
+      <p>Příklad. Máš <code>192.168.1.0/24</code>. Učebna chce 100 adres, dílna 50, kancelář 20 a spoj mezi routery 2.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kdo</th><th>Potřeba</th><th>Bere</th><th>Síť</th></tr></thead>
+          <tbody>
+            <tr><td>Učebna</td><td>100</td><td>/25, 126 adres</td><td>192.168.1.0/25</td></tr>
+            <tr><td>Dílna</td><td>50</td><td>/26, 62 adres</td><td>192.168.1.128/26</td></tr>
+            <tr><td>Kancelář</td><td>20</td><td>/27, 30 adres</td><td>192.168.1.192/27</td></tr>
+            <tr><td>Spoj routerů</td><td>2</td><td>/30, 2 adresy</td><td>192.168.1.224/30</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Kdybys začal /30 od nuly, další velká síť by se do díry mezi kousky nevešla. Proto se VLSM kreslí od největšího požadavku.</p>
+      <p>Ještě tři broadcasty, ať se nepletou. Omezený broadcast <code>255.255.255.255</code> zůstane v lokální síti, router ho nepustí dál. Směrovaný broadcast je poslední adresa konkrétní podsítě, třeba <code>192.168.1.255</code>. Adresa sítě, ta první v bloku, se na zařízení nedává.</p>
+
+      <h2>12. IPv6 Addressing</h2>
+      <p>128 bitů, osm skupin po čtyřech hex cifrách. Jednou v adrese smíš nahradit souvislou řadu nul zápisem <code>::</code>. Vedoucí nuly ve skupině se vynechávají. <code>2001:0db8:0000:0000:0000:0000:0000:0001</code> je <code>2001:db8::1</code>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Druh</th><th>Jak vypadá</th><th>K čemu</th></tr></thead>
+          <tbody>
+            <tr><td>Global unicast</td><td>dnes <code>2000::/3</code>, v příkladech <code>2001:db8::/32</code></td><td>adresa do internetu, jako veřejná IPv4</td></tr>
+            <tr><td>Link-local</td><td><code>fe80::/10</code></td><td>jen na tom jednom spoji. Má ji každé rozhraní samo. Brána v IPv6 bývá právě tahle, ne globální adresa.</td></tr>
+            <tr><td>Unique local</td><td><code>fc00::/7</code>, prakticky <code>fd</code></td><td>soukromá adresa, obdoba 192.168</td></tr>
+            <tr><td>Multicast</td><td><code>ff00::/8</code></td><td>skupina. <code>ff02::1</code> jsou všichni na spoji, <code>ff02::2</code> jsou routery na spoji.</td></tr>
+            <tr><td>Loopback</td><td><code>::1</code></td><td>já sám, jako 127.0.0.1</td></tr>
+            <tr><td>Neurčená</td><td><code>::</code></td><td>„ještě žádnou nemám“, jako 0.0.0.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Na lokální síti je prefix skoro vždy /64. Zbylých 64 bitů je identifikátor rozhraní. Dá se vymyslet ručně (<code>::1</code> na routeru), náhodně, nebo z MAC metodou EUI-64: doprostřed MAC se vloží <code>FFFE</code> a otočí se bit, který říká, že adresa je místní. Z MAC <code>00:1A:2B:3C:4D:5E</code> vznikne <code>021a:2bff:fe3c:4d5e</code>. První bajt <code>00</code> se změnil na <code>02</code>.</p>
+      <p>Router IPv6 nepřeposílá, dokud nezapneš směrování. Statická adresa vypadá takhle:</p>
+      <div class="code">
+        <div class="code-bar"><span>IPv6 na rozhraní</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>ipv6 unicast-routing
+interface GigabitEthernet0/0/0
+ ipv6 address 2001:db8:1::1/64
+ ipv6 address fe80::1 link-local
+ no shutdown</code></pre>
+      </div>
+      <p>Kontrola je <code>show ipv6 interface brief</code> a <code>ping 2001:db8:1::1</code>. SLAAC, tedy že si počítač adresu složí sám z ohlášení routeru, je rozebrané v <a href="ccna2.html">CCNA 2</a>, protože tam teprve přichází DHCP pro IPv6.</p>
+
+      <h2>13. ICMP</h2>
+      <p>ICMP je služební protokol IP. Není to TCP a nemá port. Ping je zpráva Echo Request (typ 8) a Echo Reply (typ 0). U IPv6 jsou to typy 128 a 129.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Zpráva</th><th>Kdy přijde</th></tr></thead>
+          <tbody>
+            <tr><td>Destination unreachable</td><td>router nebo počítač neví, kam to dát, nebo port nikdo neposlouchá. V hlášce bývá net, host, nebo port unreachable.</td></tr>
+            <tr><td>Time exceeded</td><td>TTL došlo na nulu. Z toho žije traceroute: posílá pakety s TTL 1, pak 2, pak 3, a každý router po cestě se ozve.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Ping, který projde, říká jen „síťová vrstva tam dojde a ICMP není zakázané“. Neříká, že jede web. Někdo ICMP schválně zahazuje a ping mlčí, i když TCP na 443 funguje.</p>
+
+      <h2>14. Transport Layer</h2>
+      <p>TCP navazuje spojení třemi kroky (SYN, SYN-ACK, ACK), čísluje bajty, posílá znovu co chybí a loučí se přes FIN. Ukončit natvrdo umí i RST. UDP nemá spojení, pořadí ani opravu. Port rozliší program. Dobře známé porty jsou 0–1023, registrované zhruba do 49151, výš si klient losuje zdrojový port.</p>
+      <p>TCP se hodí na web, soubory, poštu a SSH. UDP na DNS, DHCP, hlas, video a hry. Tabulka portů je v <a href="protokoly.html">protokolech</a>. Navíc k ní: 110 POP3, 143 IMAP, 69 TFTP, 123 NTP.</p>
+
+      <h2>15. Application Layer</h2>
+      <p>Aplikační protokol je to, čemu rozumí program. HTTP vozí web, DNS jména, DHCP adresy, SMTP posílá poštu, POP3 a IMAP poštu stahují, FTP přenáší soubory, TFTP je ořezané FTP přes UDP a v síti se jím často tahá konfigurace nebo IOS, SSH je šifrovaná vzdálená správa.</p>
+      <p>DNS záznamy: A je IPv4, AAAA je IPv6, CNAME je přezdívka na jiné jméno, MX je poštovní server, NS je nameserver domény, PTR je opačný překlad z IP na jméno. Dotaz jde většinou na UDP 53. Když je odpověď moc velká, přejde se na TCP 53.</p>
+      <p>HTTP požadavek začíná metodou. GET chce stránku, POST posílá data. Odpověď má číslo: 200 v pořádku, 301 přesunuto, 404 není, 500 chyba serveru. HTTPS je stejné HTTP zabalené v TLS na portu 443.</p>
+      <p>FTP používá dva kanály. Příkazy jedou na 21. Data tradičně na 20, a server se připojuje k klientovi, čemuž firewall často brání. Pasivní režim to otočí: i pro data se připojuje klient k serveru. TFTP je port 69 a nemá přihlášení. Do školy na sdílení úkolů nepatří.</p>
+
+      <h2>16. Network Security Fundamentals</h2>
+      <p>Tři cíle, zkratka CIA. Confidentiality: cizí to nepřečte. Integrity: cestou se to nezmění. Availability: služba jede, když má. Proti každému cíli stojí jiná hrozba a jiná obrana.</p>
+      <p>Hrozby, které stačí pojmenovat: malware je program, který dělá něco, cos nechtěl (vir, červ, trojan). Phishing je podvodná zpráva, která z tebe tahá heslo. Odposlech na sdíleném médiu, hlavně na otevřené wifi. Zahlcení služby, kdy požadavků přijde tolik, že na poctivé nezbude kapacita. Podvržený DHCP nebo ARP, kdy se někdo vydává za bránu. Obrana není jeden vypínač. Je v <a href="bezpecnost.html">zabezpečení</a>: hesla, SSH, VLAN, port security, ACL, firewall, WPA3, HTTPS, zamčený rack.</p>
+
+      <h2>17. Build a Small Network</h2>
+      <p>Poslední modul je praxe. Malá síť má pár VLAN nebo jednu LAN, router ven, DHCP, DNS a zálohu konfigurace. Když něco nejde, jde se od vrstvy 1 nahoru. Světlo, kabel, up/up, IP a maska, ping na bránu, ping dál, až potom jméno.</p>
+      <p>Příkazy, které v tomhle modulu chce Cisco vidět za sebou: <code>show ip interface brief</code>, <code>show ip route</code>, <code>show running-config</code>, <code>ping</code>, <code>traceroute</code>. Na PC <code>ipconfig</code>, <code>ping</code>, <code>tracert</code>, <code>nslookup</code>. Hotová malá síť je <a href="packet-tracer.html">lab 2</a>.</p>
+      <aside class="note remember">
+        <strong>Zapamatuj si z celé jedničky</strong>
+        <p>Vrstvy a PDU. Maska a AND. Soukromé rozsahy. ARP jen ve své síti. TCP versus UDP. IPv6 má /64 a fe80 je link-local. Ping je ICMP, ne důkaz, že jede web. Diagnostika od kabelu nahoru.</p>
+      </aside>
+    </article>
+  </main>
+  <script src="js/ipmath.js"></script>
+  <script src="js/site.js?v=9"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

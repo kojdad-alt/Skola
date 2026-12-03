@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapa CCNA 1, 2 a 3 · Počítačové sítě</title>
+  <meta name="description" content="Co je v kurzech Cisco CCNA 1, 2 a 3 a která kapitola na tomhle webu k tomu patří.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("psi-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+    <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+<body>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <article>
+      <p class="here" aria-label="Pořadí kapitoly"></p>
+      <p class="back"><a href="index.html">Rozcestník</a></p>
+      <p class="kicker">NetAcad</p>
+      <h1>Tři kurzy, jedna maturita, jeden web.</h1>
+      <p class="lede">Ve škole máte Networking Academy: CCNA 1, CCNA 2 a CCNA 3. Certifikace, kterou Cisco prodává dospělým, je jedna zkouška 200-301. Maturita není ani jedno z toho, ale ptá se na stejné jádro. Krátké kapitoly vlevo vysvětlují myšlenku. Celý kurz, téma po tématu, je ve třech stránkách pod tím.</p>
+      <div class="path">
+        <a href="ccna1.html"><strong>CCNA 1</strong><span>17 modulů, od kabelu po IPv6.</span></a>
+        <a href="ccna2.html"><strong>CCNA 2</strong><span>VLAN, STP, DHCP, wifi, statické cesty.</span></a>
+        <a href="ccna3.html"><strong>CCNA 3</strong><span>OSPF, ACL, NAT, WAN, správa sítě.</span></a>
+        <a href="pt-zarizeni.html"><strong>Packet Tracer</strong><span>Kterou krabičku vzít a jak se jmenují porty.</span></a>
+      </div>
+      <aside class="note">
+        <strong>Jak to používat s NetAcadem</strong>
+        <p>Nejdřív si přečti krátkou kapitolu tady, ať víš, o co jde. Pak teprve klikaj ten jejich text. Jejich kvízy stejně musíš udělat u nich, tady nejsou odpovědi na jejich otázky a schválně nebudou. Když kvíz spadne, vrať se k větě „zapamatuj si“ a řekni ji vlastními slovy. Když ji říct neumíš, v kurzu jsi jen odklikal stránky.</p>
+      </aside>
+
+      <h2>CCNA 1 · Introduction to Networks</h2>
+      <p>Úplný začátek. Když ti nedává smysl CCNA 1, nedávej se do dvojky silou. Dvojka předpokládá, že maska a brána už jsou tvoje.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>V kurzu</th><th>Tady</th></tr></thead>
+          <tbody>
+            <tr><td>Networking today, topologie, LAN a WAN</td><td><a href="zaklady.html">Co je vůbec síť</a></td></tr>
+            <tr><td>Zařízení, média, kolizní a broadcast doména</td><td><a href="zarizeni.html">PC, switch, router</a></td></tr>
+            <tr><td>Protokoly a modely OSI, TCP/IP</td><td><a href="modely.html">OSI a TCP/IP</a></td></tr>
+            <tr><td>Fyzická vrstva, číselné soustavy</td><td><a href="ip.html">IP, kalkulačka bitů</a> a <a href="ethernet.html">kabely</a></td></tr>
+            <tr><td>Ethernet, MAC, switch</td><td><a href="ethernet.html">Ethernet a MAC</a></td></tr>
+            <tr><td>IP adresace, soukromé rozsahy, ICMP</td><td><a href="ip.html">IP adresa</a> a <a href="protokoly.html">ping</a></td></tr>
+            <tr><td>ARP</td><td><a href="ethernet.html">ARP</a> a <a href="paket.html">cesta paketu</a></td></tr>
+            <tr><td>Základní konfigurace routeru</td><td><a href="cisco.html">IOS</a> a <a href="packet-tracer.html">lab 2</a></td></tr>
+            <tr><td>Transportní vrstva, aplikace, DHCP, DNS</td><td><a href="protokoly.html">protokoly</a></td></tr>
+            <tr><td>Úvod do bezpečnosti</td><td><a href="bezpecnost.html">zabezpečení</a></td></tr>
+            <tr><td>Malá síť v Packet Traceru</td><td><a href="packet-tracer.html">oba laby</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>CCNA 2 · Switching, Routing, and Wireless Essentials</h2>
+      <p>Pořád ta stejná škola, jen už jich je víc a jsou oddělené. VLAN, statické cesty, wifi. Nové není „úplně jiné sítě“. Nové je, že jedna krabice vozí víc sítí najednou.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>V kurzu</th><th>Tady</th></tr></thead>
+          <tbody>
+            <tr><td>VLAN, trunk, access</td><td><a href="switching.html">Switch a VLAN</a></td></tr>
+            <tr><td>Inter-VLAN, router na hůlce</td><td><a href="switching.html">když mají VLAN spolu mluvit</a> a <a href="cisco.html">příkazy</a></td></tr>
+            <tr><td>STP, EtherChannel</td><td><a href="switching.html">smyčka a Spanning Tree</a>. EtherChannel je svazek víc kabelů mezi switchi, aby se chovaly jako jeden. Na maturitu: záloha i rychlost, a STP pořád hlídá, ať to není smyčka.</td></tr>
+            <tr><td>DHCPv4, SLAAC, DHCPv6</td><td><a href="protokoly.html">DHCP</a> a <a href="ip.html">odstavec o IPv6</a></td></tr>
+            <tr><td>FHRP, HSRP</td><td><a href="routing.html">když brána chcípne</a></td></tr>
+            <tr><td>Bezpečnost LAN, port security</td><td><a href="bezpecnost.html">port security</a></td></tr>
+            <tr><td>WLAN</td><td><a href="wifi.html">Wi-Fi</a></td></tr>
+            <tr><td>Statické a výchozí cesty</td><td><a href="routing.html">router a cesty</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>CCNA 3 · Enterprise Networking, Security, and Automation</h2>
+      <p>Větší síť. Routery si cesty říkají samy, na hranici sedí NAT a ACL, a někdo to celé chce spravovat, ne jen jednou naklikat. Na střední škole z toho na maturitu většinou proteče princip, ne celá syntaxe.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>V kurzu</th><th>Co z toho umět říct</th></tr></thead>
+          <tbody>
+            <tr><td>OSPF v jedné oblasti</td><td><a href="routing.html">routery si řeknou sítě a spočítají nejkratší cestu</a>. Wildcard je obrácená maska. Oblast 0 je páteř.</td></tr>
+            <tr><td>ACL</td><td><a href="bezpecnost.html">seznam shora dolů, na konci tiché zahodit vše</a></td></tr>
+            <tr><td>NAT</td><td><a href="protokoly.html">soukromá adresa se na hranici přepíše</a></td></tr>
+            <tr><td>WAN, VPN, IPsec</td><td>WAN je síť přes cizí infrastrukturu. VPN je šifrovaný tunel přes ni. IPsec je způsob, jakým se tunel staví.</td></tr>
+            <tr><td>QoS</td><td>když je linka plná, hlas a řízení dostanou přednost před stahováním. Nezrychlí to linku, jen rozhodne, co počká.</td></tr>
+            <tr><td>Návrh, troubleshooting, virtualizace</td><td>pořád stejná diagnostika od kabelu nahoru, z <a href="modely.html">kapitoly o modelech</a>. Virtuální stroj je počítač v počítači, pro síť je to další hostitel s vlastní IP.</td></tr>
+            <tr><td>Automatizace</td><td>místo opisování příkazů do deseti routerů se konfigurace generuje skriptem nebo nástrojem. Princip: jedno pravdivé nastavení, míň lidských překlepů. Syntaxi Pythonu po tobě maturita chtít nebude.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Když jsi ztracený a zítra je to</h2>
+      <ol>
+        <li><a href="ip.html">IP, maska, brána</a>, i kdybys nestihl nic jiného.</li>
+        <li><a href="paket.html">Cesta paketu</a>, ať máš jeden příběh, do kterého všechno zasadíš.</li>
+        <li><a href="modely.html">OSI</a> odříkat s příkladem u každé vrstvy.</li>
+        <li><a href="subnetting.html">Jedna tabulka bloků</a> a školní příklad se čtyřmi učebnami.</li>
+        <li><a href="cisco.html">Čtyři výzvy a no shutdown</a>.</li>
+        <li><a href="tahak.html">Tahák</a> si vytiskni.</li>
+      </ol>
+    </article>
+  </main>
+  <script src="js/ipmath.js"></script>
+  <script src="js/site.js?v=9"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

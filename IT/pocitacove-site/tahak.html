@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jedna stránka příkazů · Počítačové sítě</title>
+  <meta name="description" content="Tahák: masky, soukromé rozsahy, porty a příkazy Windows i Cisco IOS.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("psi-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+    <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+<body>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <article>
+      <p class="here" aria-label="Pořadí kapitoly"></p>
+      <p class="back"><a href="index.html">Rozcestník</a></p>
+      <p class="kicker">Tahák</p>
+      <h1>Jedna stránka, když už se neučí, jen opakuje.</h1>
+      <p>Vytiskni to. Delší vysvětlení je v kapitolách, tady jsou jen vztahy. Co který řádek z ping nebo z <code>show</code> znamená, je v <a href="prikazy.html">příkazech a programech</a>, klikací.</p>
+
+      <h2>Masky, které se počítají pořád</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Prefix</th><th>Maska</th><th>Blok</th><th>Použitelných</th></tr></thead>
+          <tbody>
+            <tr><td>/24</td><td>255.255.255.0</td><td>256</td><td>254</td></tr>
+            <tr><td>/25</td><td>255.255.255.128</td><td>128</td><td>126</td></tr>
+            <tr><td>/26</td><td>255.255.255.192</td><td>64</td><td>62</td></tr>
+            <tr><td>/27</td><td>255.255.255.224</td><td>32</td><td>30</td></tr>
+            <tr><td>/28</td><td>255.255.255.240</td><td>16</td><td>14</td></tr>
+            <tr><td>/29</td><td>255.255.255.248</td><td>8</td><td>6</td></tr>
+            <tr><td>/30</td><td>255.255.255.252</td><td>4</td><td>2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Síť = první adresa bloku. Broadcast = poslední. Brána = některá použitelná, často první. Wildcard = obrácená maska, u /24 je to <code>0.0.0.255</code>.</p>
+
+      <h2>Adresy, které mají jméno</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Adresa</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>10.0.0.0/8</td><td>soukromá</td></tr>
+            <tr><td>172.16.0.0 až 172.31.255.255</td><td>soukromá, prefix /12</td></tr>
+            <tr><td>192.168.0.0/16</td><td>soukromá</td></tr>
+            <tr><td>127.0.0.1</td><td>já sám, loopback</td></tr>
+            <tr><td>169.254.0.0/16</td><td>DHCP selhalo</td></tr>
+            <tr><td>255.255.255.255</td><td>broadcast na lokální síť</td></tr>
+            <tr><td>0.0.0.0/0</td><td>výchozí cesta, „všechno ostatní“</td></tr>
+            <tr><td>FF:FF:FF:FF:FF:FF</td><td>broadcast MAC</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Porty</h2>
+      <p>22 SSH, 23 Telnet, 53 DNS, 67/68 DHCP, 80 HTTP, 443 HTTPS, 25 SMTP, 3389 RDP. Ping port nemá, je to ICMP.</p>
+
+      <h2>Windows a Cisco, stejná otázka</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Chci vědět</th><th>Windows</th><th>Cisco</th></tr></thead>
+          <tbody>
+            <tr><td>jakou mám adresu</td><td><code>ipconfig /all</code></td><td><code>show ip interface brief</code></td></tr>
+            <tr><td>jestli je soused naživu</td><td><code>ping 192.168.1.1</code></td><td><code>ping 192.168.1.1</code></td></tr>
+            <tr><td>kudy to jde</td><td><code>tracert 8.8.8.8</code></td><td><code>traceroute 8.8.8.8</code></td></tr>
+            <tr><td>jaká IP patří jménu</td><td><code>nslookup seznam.cz</code></td><td>z PC, ne z routeru</td></tr>
+            <tr><td>MAC sousedů</td><td><code>arp -a</code></td><td><code>show arp</code> a na switchi <code>show mac address-table</code></td></tr>
+            <tr><td>kam routuju</td><td><code>route print</code></td><td><code>show ip route</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>IOS, minimum</h2>
+      <div class="code">
+        <div class="code-bar"><span>od nuly k uložení</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>enable
+configure terminal
+hostname R1
+no ip domain-lookup
+interface GigabitEthernet0/0/0
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+end
+copy running-config startup-config</code></pre>
+      </div>
+      <p><code>&gt;</code> uživatel, <code>#</code> enable, <code>(config)#</code> celá krabice, <code>(config-if)#</code> jeden port. <code>no shutdown</code> znamená zapnout. <code>exit</code> o patro výš, <code>end</code> až na <code>#</code>.</p>
+
+      <h2>Pořadí, když nic nejde</h2>
+      <ol>
+        <li>Kabel a světýlko. V PT zelená.</li>
+        <li>IP, maska, brána. Ne 169.254.</li>
+        <li>Ping na svou bránu.</li>
+        <li>Ping na IP venku, třeba 8.8.8.8.</li>
+        <li>Až potom jméno, DNS, prohlížeč, heslo k wifi.</li>
+      </ol>
+    </article>
+  </main>
+  <script src="js/ipmath.js"></script>
+  <script src="js/site.js?v=9"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

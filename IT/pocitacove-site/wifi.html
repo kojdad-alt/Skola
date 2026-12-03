@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wi-Fi · Počítačové sítě</title>
+  <meta name="description" content="Wi-Fi pro maturitu a CCNA: SSID, 2,4 a 5 GHz, WPA2 a WPA3, přístupový bod versus router.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("psi-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+    <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+<body>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <article>
+      <p class="here" aria-label="Pořadí kapitoly"></p>
+      <p class="back"><a href="index.html">Rozcestník</a></p>
+      <p class="kicker">Bez drátu</p>
+      <h1>Wi-Fi je sdílený vzduch, ne kratší kabel.</h1>
+      <p class="lede">Přístupový bod převádí rádiový rámec na Ethernet. Z pohledu IP je telefon ve stejné síti jako počítač na kabelu, pokud je AP jen most a nechává adresy na starost routeru.</p>
+
+      <h2>Jména, která se pletou</h2>
+      <ul>
+        <li><strong>SSID</strong> je jméno sítě, které vidíš v seznamu. Není to heslo a není to adresa. Schovat SSID není zabezpečení, síť je pořád slyšet.</li>
+        <li><strong>BSSID</strong> je MAC adresa konkrétního přístupového bodu. Stejné SSID může hlásit víc AP, třeba na chodbě a v učebně.</li>
+        <li><strong>AP</strong> je vysílač a most do kabelu. <strong>Router</strong> směruje mezi sítěmi. Domácí krabice je obojí plus switch plus modem. Ve škole to bývá rozdělené: AP na chodbě, router ve skříni.</li>
+      </ul>
+
+      <h2>2,4 GHz, 5 GHz, 6 GHz</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pásmo</th><th>Chová se</th></tr></thead>
+          <tbody>
+            <tr><td>2,4 GHz</td><td>Dál dosáhne a líp projde zdí. Pomalejší a přecpané. Kanály se překrývají, rozumně se vedle sebe snesou 1, 6 a 11.</td></tr>
+            <tr><td>5 GHz</td><td>Větší rychlost, kratší dosah, víc kanálů, které se tolik neperou. Učebna vedle učebny by měla být tady.</td></tr>
+            <tr><td>6 GHz</td><td>Ještě víc místa, ještě kratší dosah. Novější zařízení. Na maturitu stačí vědět, že existuje a není to totéž co 5.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Standardy uslyšíš jako Wi-Fi 4, 5, 6, nebo po staru 802.11n, ac, ax. Vyšší číslo umí víc bitů za stejný čas. Na zkoušku nepotřebuješ tabulku rychlostí. Potřebuješ vědět, že se domluví na tom, co umí horší z dvojice. Nový telefon na starém AP nepojede rychlostí z krabice.</p>
+
+      <h2>Proč je kabel pořád jistější</h2>
+      <p>Na kabelu máš svůj spoj ke switchi. Ve vzduchu mluví všichni do jednoho média. Když mluví soused, ty čekáš. Cizí síť na stejném kanálu tě brzdí, i když na ni nemáš heslo. Proto ve škole wifi „jde“ a přesto se při písemce z deseti notebooků rozpadne. Není rozbitá brána. Je plný vzduch.</p>
+      <p>Signál taky nejde jen do učebny. Jde na chodbu a na ulici. Heslo není ozdoba.</p>
+
+      <h2>Heslo a šifrování</h2>
+      <ul>
+        <li><strong>Otevřená síť</strong> je bez hesla. Provoz jde vzduchem čitelně. Na školní síť nepatří.</li>
+        <li><strong>WEP</strong> je mrtvé a rozbité. Když ho někde uvidíš, je to špatně.</li>
+        <li><strong>WPA2-Personal</strong> je společné heslo, PSK. Pořád běžné a při slušném heslu v pohodě.</li>
+        <li><strong>WPA3</strong> je novější. Heslo se po drátě (tedy vzduchem) neověřuje způsobem, který WPA2 používal, a lépe snáší, když je heslo krátké. Na nové síti ber tohle, když zařízení umí.</li>
+        <li><strong>Enterprise</strong>, 802.1X, nedává všem jedno heslo. Každý se hlásí účtem do školy. AP se zeptá serveru RADIUS. Tohle je způsob, jakým má vypadat školní síť, a na CCNA 2 to je téma WLAN konfigurace.</li>
+      </ul>
+      <p>Šifrování wifi chrání vzduch mezi tebou a AP. Dál, na kabelu ve škole, už ten provoz wifi šifra nechrání. Web je v bezpečí až díky HTTPS. Jedno nenahrazuje druhé.</p>
+
+      <h2>Kontrolér, jedno slovo z CCNA 2</h2>
+      <p>Když má škola dvacet AP, nenastavuješ je po jednom. Kontrolér (WLC) jim rozdá SSID, kanály, hesla i výkon, ať se navzájem neničí. AP je pak jen prodloužená ruka. V Packet Traceru takový lab je, princip je pořád: rádio, SSID, zabezpečení, a za tím obyčejná IP síť s DHCP a bránou.</p>
+
+      <aside class="note remember">
+        <strong>Zapamatuj si</strong>
+        <p>SSID je jméno, ne heslo. 2,4 GHz dosáhne dál a je plné, 5 GHz je rychlejší a kratší. WPA2 nebo WPA3, nikdy WEP a nikdy otevřená školní síť. AP není router. Vzduch je sdílený, proto wifi padá dřív než kabel.</p>
+      </aside>
+    </article>
+  </main>
+  <script src="js/ipmath.js"></script>
+  <script src="js/site.js?v=9"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

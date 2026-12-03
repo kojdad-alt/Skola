@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slovník · Počítačové sítě</title>
+  <meta name="description" content="Krátký slovník pojmů z počítačových sítí, CCNA a maturity. Česky, bez omáčky.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("psi-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+    <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+<body>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <article>
+      <p class="here" aria-label="Pořadí kapitoly"></p>
+      <p class="back"><a href="index.html">Rozcestník</a></p>
+      <p class="kicker">Pojmy</p>
+      <h1>Slovník, když v hodině padne slovo.</h1>
+      <div class="glossary-wrap">
+        <label>Hledej<input id="glossary-q" type="search" placeholder="třeba trunk, NAT, brána" autocomplete="off"></label>
+        <p class="glossary-empty" hidden>Nic takového tu není. Zkus kratší slovo, nebo se podívej do rozcestníku.</p>
+        <ul class="glossary">
+          <li><strong>ACL</strong><p>Access Control List. Seznam pravidel, co router nebo switch pustí a co zahodí. Čte se shora, první sedící pravidlo platí, na konci je tiché „zahodit zbytek“.</p></li>
+          <li><strong>AP</strong><p>Access point, přístupový bod. Převádí Wi-Fi na kabel. Sám o sobě není router.</p></li>
+          <li><strong>APIPA</strong><p>Adresa 169.254.x.x, kterou si Windows vymyslí, když nepřijde DHCP. Internet z toho nebude.</p></li>
+          <li><strong>ARP</strong><p>Dotaz ve tvé síti: znám IP, potřebuju MAC. Přes router nejezdí.</p></li>
+          <li><strong>Broadcast</strong><p>Zpráva všem v dané doméně. IP broadcast je poslední adresa sítě, MAC broadcast je samá FF.</p></li>
+          <li><strong>Brána</strong><p>IP adresa routeru ve tvé síti. Na ni posíláš všechno, co není ve tvé podsíti. Anglicky default gateway.</p></li>
+          <li><strong>CIDR</strong><p>Způsob, jak psát masku prefixem, třeba /26, a krájet sítě bez ohledu na staré třídy A, B, C.</p></li>
+          <li><strong>DHCP</strong><p>Protokol, který ti půjčí IP, masku, bránu a DNS. Čtyři kroky: Discover, Offer, Request, Ack.</p></li>
+          <li><strong>DNS</strong><p>Překlad jména na IP. Není to brána. Port 53.</p></li>
+          <li><strong>Doména, broadcast</strong><p>Kus sítě, kam dojde broadcast. Switch ji nechá celou, router ji utne na svých portech.</p></li>
+          <li><strong>Doména, kolizní</strong><p>Kus sítě, kde se vysílání může srazit. Switch má takový kus na každém portu, hub jeden na všechny.</p></li>
+          <li><strong>Duplex</strong><p>Plný: obě strany mluví zároveň. Poloviční: buď mluvíš, nebo posloucháš. Switch umí plný.</p></li>
+          <li><strong>Ethernet</strong><p>Technologie lokální sítě na kabelu. Rámce, MAC adresy, switch.</p></li>
+          <li><strong>Firewall</strong><p>Zařízení nebo program, který rozhoduje, jaký provoz pustit. Není to antivir.</p></li>
+          <li><strong>HSRP</strong><p>Dva routery, jedna virtuální IP jako brána. Když aktivní spadne, druhý ji převezme.</p></li>
+          <li><strong>Hub</strong><p>Rozbočovač. Co přijde, pošle na všechny porty. Dneska muzejní exponát, v PT schovaný mezi starými zařízeními.</p></li>
+          <li><strong>ICMP</strong><p>Služební protokol IP. Ping je ICMP Echo. Nemá port.</p></li>
+          <li><strong>IOS</strong><p>Operační systém routerů a switchů Cisco. Ta příkazová řádka.</p></li>
+          <li><strong>IP adresa</strong><p>Číslo rozhraní v síti. IPv4 má 32 bitů a píše se jako čtyři bajty. Není to číslo člověka.</p></li>
+          <li><strong>LAN</strong><p>Síť na jednom místě. Učebna, budova.</p></li>
+          <li><strong>MAC</strong><p>Adresa síťové karty, 48 bitů. Platí na jeden skok k sousedovi nebo k bráně. Switch podle ní přepíná.</p></li>
+          <li><strong>Maska</strong><p>Říká, které bity adresy jsou síť. 255.255.255.0 je /24.</p></li>
+          <li><strong>NAT</strong><p>Přepis soukromé adresy na veřejnou na hranici sítě. PAT navíc rozlišuje počítače podle portu, a tomu se v Ciscu říká overload.</p></li>
+          <li><strong>OSI</strong><p>Učební model sedmi vrstev. Není to protokol, který bys zapnul.</p></li>
+          <li><strong>OSPF</strong><p>Protokol, kterým si routery samy řeknou, jaké sítě znají, a spočítají nejkratší cesty. V tabulce má písmeno O.</p></li>
+          <li><strong>Paket</strong><p>Kousek dat na síťové vrstvě, s IP adresami. Lidi tím slovem občas myslí cokoliv, co letí po síti.</p></li>
+          <li><strong>Port, číslo</strong><p>Číslo programu na počítači, 0 až 65535. 443 je HTTPS. Není to díra na switchi.</p></li>
+          <li><strong>Port, fyzický</strong><p>Díra nebo rádiové rozhraní na zařízení. V IOSu se jí říká interface.</p></li>
+          <li><strong>Prefix</strong><p>Počet jedničkových bitů masky. /24 znamená 24 bitů sítě.</p></li>
+          <li><strong>Rámec</strong><p>Obálka na spojové vrstvě. Nese MAC adresy a uvnitř paket.</p></li>
+          <li><strong>Router</strong><p>Směrovač. Spojuje různé IP sítě, broadcast nepřeposílá, rozhoduje podle směrovací tabulky.</p></li>
+          <li><strong>Running-config</strong><p>Konfigurace, která právě běží. Po restartu zmizí, dokud ji nezkopíruješ do startup-config.</p></li>
+          <li><strong>SSID</strong><p>Jméno wifi sítě. Není to heslo.</p></li>
+          <li><strong>STP</strong><p>Spanning Tree. Vypne jednu z cest ve smyčce mezi switchi, ať se broadcast netočí dokola.</p></li>
+          <li><strong>Startup-config</strong><p>Soubor, který se načte při zapnutí. Uložíš ho příkazem copy running-config startup-config.</p></li>
+          <li><strong>Switch</strong><p>Přepínač. V jedné síti posílá rámec jen na port, kde sedí cílová MAC.</p></li>
+          <li><strong>TCP</strong><p>Transport, který nejdřív naváže spojení a hlídá, že data došla a ve správném pořadí.</p></li>
+          <li><strong>Trunk</strong><p>Spoj, po kterém jede víc VLAN najednou, se značkou 802.1Q. Mezi switchi, nebo ze switche do routeru.</p></li>
+          <li><strong>TTL</strong><p>Počet skoků, které paket ještě smí udělat. Každý router ubere jedničku. Na nule paket skončí.</p></li>
+          <li><strong>UDP</strong><p>Transport bez spojení a bez hlídání doručení. DNS, DHCP, hlas, hry.</p></li>
+          <li><strong>VLAN</strong><p>Rozdělení jednoho switche na víc oddělených sítí. Mezi nimi je potřeba směrování.</p></li>
+          <li><strong>VPN</strong><p>Šifrovaný tunel přes cizí síť. Z domu můžeš vypadat, že jsi ve škole.</p></li>
+          <li><strong>WAN</strong><p>Síť přes města a poskytovatele. Internet je z nich poskládaný.</p></li>
+          <li><strong>Wildcard</strong><p>Obrácená maska. Nula znamená „bit musí sedět“, jednička „je jedno“. U /24 je wildcard 0.0.0.255. Chce ji OSPF a ACL.</p></li>
+        </ul>
+      </div>
+    </article>
+  </main>
+  <script src="js/ipmath.js"></script>
+  <script src="js/site.js?v=9"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

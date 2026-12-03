@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Packet Tracer od nuly · Počítačové sítě</title>
+  <meta name="description" content="Návod na Cisco Packet Tracer 9: první síť se switchem a druhá síť s routerem. Ping musí projít.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("psi-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+    <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+<body>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <article>
+      <p class="here" aria-label="Pořadí kapitoly"></p>
+      <p class="back"><a href="index.html">Rozcestník</a></p>
+      <p class="kicker">Lab</p>
+      <h1>Packet Tracer je sešit, ve kterém síť fakt běží.</h1>
+      <p class="lede">Není to hra a není to opravdová učebna. Je to simulátor, kde switch, router i počítač poslouchají stejné příkazy jako ve škole. Tady postavíš dvě sítě. Až obě pingnou, CCNA 1 přestane být abstrakce.</p>
+      <p>Program máš jako Cisco Packet Tracer 9. Nabídka je anglicky, to je v pořádku, v návodu jsou anglické názvy klikátek. Školní úkoly z NetAcadu jsou často soubory <code>.pka</code>: mají zadání v okně vpravo a procenta splnění. Tohle jsou prázdné sítě, soubor <code>.pkt</code>, žádná procenta, jen ping. Až budeš potřebovat jiný router, sériový modul nebo server, je to sepsané v kapitole <a href="pt-zarizeni.html">všechna zařízení</a>.</p>
+
+      <h2>Co je na obrazovce</h2>
+      <ul>
+        <li><strong>Bílá plocha</strong> je logická síť. Záložka Physical vedle ní řeší rack a místnost, tu teď nepotřebuješ.</li>
+        <li><strong>Dole vlevo</strong> jsou kategorie: Network Devices, End Devices, Connections. Rozklikni kategorii, vyber zařízení, klikni do plochy. Jedním vybraným zařízením pokládáš pořád dokola, dokud neklikneš na šipku výběru, nebo nestiskneš Esc.</li>
+        <li><strong>Connections</strong> jsou kabely. První ikona, blesk, je Automatically Choose Connection Type. Ber ji, dokud se neučíš kabely schválně.</li>
+        <li><strong>Klik na zařízení</strong> otevře jeho okno. U PC je záložka Desktop. U routeru a switche je CLI. Záložka Config je klikací obdoba příkazů, na učení IOSu ji nepoužívej, jinak se příkazy nenaučíš.</li>
+        <li><strong>Vpravo nahoře</strong> se přepíná Realtime a Simulation. Nejdřív pracuj v Realtime. Simulation je zpomalená stopa jednoho paketu.</li>
+        <li><strong>File, Save</strong> po každém úspěchu. Packet Tracer se umí složit a neuložený lab je pryč.</li>
+      </ul>
+      <aside class="note warn">
+        <strong>Přihlášení</strong>
+        <p>Packet Tracer chce účet z netacad.com, ten školní. Heslo sem nikam nepiš a do repozitáře ho nedávej. Když tě pustí jen jako guest a nejdou ti zařízení, jsi odhlášený. Zavři PT, přihlas se na netacad.com v prohlížeči a znovu otevři PT.</p>
+      </aside>
+
+      <h2>Lab 1. Dva počítače a switch</h2>
+      <p>Cíl: <code>192.168.1.10</code> pingne na <code>192.168.1.11</code>. Router v tom není, bránu nepotřebuješ, protože oba jsou ve stejné síti. Odškrtávej, ať víš, kde jsi skončil. Seznam si prohlížeč pamatuje.</p>
+      <ol class="lab" data-tool="lab" data-lab="pt-switch">
+        <li><label><input type="checkbox"> Nový soubor: File, New. Ulož ho jako <code>lab1-switch.pkt</code>.</label></li>
+        <li><label><input type="checkbox"> Dole Network Devices, Switches, přetáhni <strong>2960</strong> (stačí 2960-24TT).</label></li>
+        <li><label><input type="checkbox"> End Devices, dvakrát <strong>PC-PT</strong>. Pojmenuj je kliknutím na popisek: PC-A a PC-B.</label></li>
+        <li><label><input type="checkbox"> Connections, blesk. Klikni PC-A, vyber FastEthernet0, klikni switch, vyber FastEthernet0/1. To samé PC-B do FastEthernet0/2.</label></li>
+        <li><label><input type="checkbox"> Trojúhelníky na kabelech jsou zelené. Oranžová chvíli po zapojení je Spanning Tree, počkej. Červená znamená špatný port nebo špatný kabel, smaž kabel a zkus blesk znova.</label></li>
+        <li><label><input type="checkbox"> Klik na PC-A, Desktop, IP Configuration. Static. Adresa <code>192.168.1.10</code>, maska <code>255.255.255.0</code>, bránu nech prázdnou.</label></li>
+        <li><label><input type="checkbox"> PC-B stejně: <code>192.168.1.11</code>, maska <code>255.255.255.0</code>.</label></li>
+        <li><label><input type="checkbox"> Na PC-A otevři Desktop, Command Prompt a napiš <code>ping 192.168.1.11</code>. Čtyři odpovědi, na konci <code>0% loss</code>.</label></li>
+      </ol>
+      <p>První ping občas ztratí jeden paket, protože ARP ještě nezná MAC. Další už mají být v pořádku. Když jsou čtyři tečky a timeout:</p>
+      <ul>
+        <li>podívej se, jestli nemáš na jednom PC masku <code>255.255.0.0</code> a na druhém <code>255.255.255.0</code>,</li>
+        <li>jestli obě IP fakt začínají <code>192.168.1</code>,</li>
+        <li>jestli kabel nesvítí červeně,</li>
+        <li>jestli nepíšeš ping na svou vlastní adresu a nedivíš se, že „to jde“, i když je kabel venku. To by jelo i bez switche.</li>
+      </ul>
+
+      <h2>Lab 2. Ping přes router</h2>
+      <p>Cíl: počítač v síti <code>192.168.1.0/24</code> pingne počítač v síti <code>192.168.2.0/24</code>. Mezi nimi je router. Bez brány to nejde, i když kabely svítí zeleně. Nový soubor, ať se ti to neplete s labem 1.</p>
+      <div class="topo" aria-label="PC v síti 192.168.1.0, router, PC v síti 192.168.2.0">
+        <div class="lan">
+          <span class="node">PC-A<br>192.168.1.10</span>
+          <span>brána 192.168.1.1</span>
+        </div>
+        <span class="dev router">R1<br>Gi0/0/0 a Gi0/0/1</span>
+        <div class="lan">
+          <span class="node">PC-B<br>192.168.2.10</span>
+          <span>brána 192.168.2.1</span>
+        </div>
+      </div>
+      <ol class="lab" data-tool="lab" data-lab="pt-router">
+        <li><label><input type="checkbox"> File, New. Ulož jako <code>lab2-router.pkt</code>.</label></li>
+        <li><label><input type="checkbox"> Network Devices, Routers, polož <strong>4331</strong>. End Devices, dva PC-PT: PC-A a PC-B.</label></li>
+        <li><label><input type="checkbox"> Kabelem s bleskem spoj PC-A s routerem na <strong>GigabitEthernet0/0/0</strong> a PC-B na <strong>GigabitEthernet0/0/1</strong>. Když blesk nabídne jen jiné jméno, jsi na jiném modelu routeru. Nepiš dál naslepo, otevři CLI a jména si přečti.</label></li>
+        <li><label><input type="checkbox"> PC-A: adresa <code>192.168.1.10</code>, maska <code>255.255.255.0</code>, brána <code>192.168.1.1</code>.</label></li>
+        <li><label><input type="checkbox"> PC-B: adresa <code>192.168.2.10</code>, maska <code>255.255.255.0</code>, brána <code>192.168.2.1</code>.</label></li>
+        <li><label><input type="checkbox"> Na routeru záložka CLI. Na otázku průvodce napiš <code>no</code> a Enter, dokud neuvidíš <code>Router&gt;</code>.</label></li>
+        <li><label><input type="checkbox"> Opiš konfiguraci níž. Když interface nejde, porovnej jméno s tím, co vidíš v <code>show ip interface brief</code>.</label></li>
+        <li><label><input type="checkbox"> Z routeru <code>ping 192.168.1.10</code> a <code>ping 192.168.2.10</code>. Obojí musí žít, jinak nemá smysl pingat z počítače na počítač.</label></li>
+        <li><label><input type="checkbox"> Z PC-A nejdřív <code>ping 192.168.1.1</code> (brána), potom <code>ping 192.168.2.10</code>. Ulož soubor.</label></li>
+      </ol>
+      <div class="code">
+        <div class="code-bar"><span>CLI routeru 4331</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>enable
+configure terminal
+hostname R1
+no ip domain-lookup
+interface GigabitEthernet0/0/0
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+interface GigabitEthernet0/0/1
+ ip address 192.168.2.1 255.255.255.0
+ no shutdown
+end
+show ip interface brief
+copy running-config startup-config</code></pre>
+      </div>
+      <p>V tabulce po <code>show ip interface brief</code> musí být u obou GigabitEthernet řádek <code>up</code> a <code>up</code>. IP musí sedět s bránami na počítačích. <code>show ip route</code> ukáže dvě sítě s písmenem <code>C</code>. Statickou cestu tu nepíšeš: obě sítě jsou na routeru přímo, on je má connected. Výchozí cestu bys psal až ve chvíli, kdy by existovala třetí síť, internet, kterou na portu nemá.</p>
+
+      <h2>Když to nejde, jdi odspoda</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Příznak</th><th>Co je špatně</th></tr></thead>
+          <tbody>
+            <tr><td>Červený trojúhelník</td><td>špatný kabel, prázdný port, nebo jsi kabel zapíchl do konzole. Smaž ho. Mezi PC a switchem použij blesk. Mezi PC a routerem, když blesk nestačí, vezmi v Connections čárkovanou měď, to je křížený kabel.</td></tr>
+            <tr><td>Oranžová a nejde to minutu</td><td>na switchi STP. U samotného routeru s PC by oranžová být neměla. Počkej, a když zůstane, port je vypnutý.</td></tr>
+            <tr><td><code>administratively down</code></td><td>chybí <code>no shutdown</code> na tom interface.</td></tr>
+            <tr><td>Ping na bránu nejde</td><td>špatná IP na PC, špatná IP na routeru, nebo jiná maska. Brána musí být ve stejné síti jako PC.</td></tr>
+            <tr><td>Brána jde, druhý PC ne</td><td>druhá strana. Zopakuj kontrolu na PC-B a na Gi0/0/1. Časté je, že brána na PC-B ukazuje pořád na 192.168.1.1.</td></tr>
+            <tr><td>Router ztuhl po překlepu</td><td>zkouší to přeložit jako jméno. Ctrl+C, nebo v PT chvíli počkej, a doplň <code>no ip domain-lookup</code>.</td></tr>
+            <tr><td>Z PC jde ping a po zavření a otevření ne</td><td>neuložil jsi <code>copy running-config startup-config</code> a taky File, Save. Jsou to dvě různá uložení. Jedno je paměť routeru, druhé je soubor na disku.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Simulation, ať vidíš ten paket</h2>
+      <ol>
+        <li>Přepni vpravo nahoře na <strong>Simulation</strong>.</li>
+        <li>Edit Filters, nech zapnuté jen ICMP, ať tě DHCP a STP nerozptylují. V labu 1 klidně nech i ARP, ať vidíš otázku „kdo má tuhle IP“.</li>
+        <li>Na PC zadej ping. Na ploše se objeví obálka.</li>
+        <li>Tlačítkem <strong>Capture / Forward</strong> posouvej o jeden skok.</li>
+        <li>Klikni na obálku. Uvidíš vrstvy OSI a jestli zařízení paket poslalo dál, nebo zahodilo a proč.</li>
+      </ol>
+      <p>V labu 2 máš vidět tohle pořadí: PC-A pošle rámec na MAC routeru, ne na MAC druhého počítače. Router ho přijme, sundá rámec, podívá se do směrovací tabulky a udělá nový rámec směrem na PC-B. Zpět jede odpověď. Když obálka u routeru zčervená a v detailu je „no route“ nebo „failed“, IP na portech nesedí s tím, co máš na PC.</p>
+
+
+      <h2>.pka orientace a vyhledávání</h2>
+      <p>Když otevřeš školní <code>.pka</code>, bývá tam spousta textu. Nehledej všechno ručně očima, napiš do pole slovo z problému a nech si vyfiltrovat nejčastější závady.</p>
+      <div class="tool" data-tool="pktfilter">
+        <label>Hledám problém<input name="q" placeholder="třeba no shutdown, gateway, procenta, save" autocomplete="off"></label>
+        <div class="tool-out">
+          <ul class="checks" data-list>
+            <li data-k="procenta pka instruction posledni veta save startup running"><strong>Procenta stojí a ping jede.</strong> Přečti poslední větu zadání. Často chybí jen <code>hostname</code>, <code>description</code> nebo <code>copy running-config startup-config</code>.</li>
+            <li data-k="administratively down no shutdown port interface"> <strong>Port je administratively down.</strong> Vlez do správného interface a dej <code>no shutdown</code>.</li>
+            <li data-k="gateway default brana nejde ping"> <strong>Ping na bránu nejde.</strong> Na PC zkontroluj IP, masku a Default Gateway. Brána musí být ve stejné síti jako PC.</li>
+            <li data-k="vlan trunk access switch"> <strong>VLAN lab nechodí.</strong> PC porty musí být access ve správné VLAN. Link mezi switchi nebo ke směrovači musí být trunk.</li>
+            <li data-k="serial dce clock rate"> <strong>Sériová linka svítí a nejde.</strong> Na DCE straně chybí <code>clock rate</code> nebo je jiné encapsulation.</li>
+            <li data-k="dns jmeno nslookup"> <strong>IP jde, jméno ne.</strong> Přidej správný DNS server na klienta nebo oprav DNS záznam na Server-PT.</li>
+            <li data-k="save file"> <strong>Po zavření je všechno pryč.</strong> Ulož dvakrát: v routeru <code>copy running-config startup-config</code> a nahoře File, Save.</li>
+          </ul>
+          <p class="muted" data-empty hidden>Nenašlo to nic. Zkus kratší slovo, třeba „vlan“, „save“ nebo „gateway“.</p>
+        </div>
+      </div>
+
+      <h2>Co s úkoly z NetAcadu</h2>
+      <p>Otevřeš <code>.pka</code> a vpravo je zadání. Procenta dole nejsou známka z pochopení, je to kontrola, jestli sedí adresy a pár příkazů, které autor úkolu hlídá. Postup je pořád stejný jako tady: nejdřív obrázek, kdo je v jaké síti, pak kabely do zelena, pak IP na PC, pak CLI, pak ping na bránu, pak ping dál. Když procenta nelezou a ping jde, často chybí jen <code>hostname</code>, popis portu, nebo uložení, které zadání výslovně chce. Čti poslední větu zadání, bývá tam.</p>
+      <p>Hotový <code>.pkt</code> se školním řešením do veřejného repozitáře nedávej. Cisco ty activity soubory nerozdává volně a spolužákům stačí tenhle postup.</p>
+
+      <aside class="note remember">
+        <strong>Zapamatuj si</strong>
+        <p>Zelený kabel, stejná síť a maska, ping na souseda. Přes router navíc brána na obou PC, <code>no shutdown</code> na obou portech a <code>up/up</code> v show ip interface brief. Nejdřív ping na bránu, potom až na druhou síť. Ulož CLI i soubor.</p>
+      </aside>
+    </article>
+  </main>
+  <script src="js/ipmath.js"></script>
+  <script src="js/site.js?v=9"></script>
+  <script src="js/tools.js"></script>
+  <script src="js/interact.js"></script>
+</body>
+</html>

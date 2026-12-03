@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini lab přes router · Počítačové sítě</title>
+  <meta name="description" content="Mini lab s routerem: dvě sítě, výchozí brána a ping přes router - krok za krokem.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("psi-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+    <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+<body>
+<button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+<aside id="sidebar"></aside>
+<main id="main">
+  <article>
+    <p class="here" aria-label="Pořadí kapitoly"></p>
+    <p class="back"><a href="index.html">Rozcestník</a></p>
+    <p class="kicker">Packet Tracer lab</p>
+    <h1>Mini lab přes router: dvě sítě + brána.</h1>
+    <p class="lede">Teď už nejde jen o ping ve stejné síti. PC0 a PC1 jsou v jiných sítích, takže musí jít přes router. Tohle přesně chtějí u maturity.</p>
+
+    <figure>
+      <img src="img/lab-router.svg" alt="Schéma: PC0 a SW0 v síti 192.168.1.0, router uprostřed, SW1 a PC1 v síti 192.168.2.0" style="width:100%;border-radius:12px;border:1px solid var(--line);">
+      <figcaption>Celý obrázek labu. Bez routeru by PC0 a PC1 spolu nemluvily, protože mají jiné síťové číslo.</figcaption>
+    </figure>
+
+    <h2>1) Co stavíš</h2>
+    <ul>
+      <li>PC0 — síť A</li>
+      <li>SW0 — switch sítě A</li>
+      <li>R1 — router (dveře mezi sítěmi)</li>
+      <li>SW1 — switch sítě B</li>
+      <li>PC1 — síť B</li>
+    </ul>
+
+    <h2>2) Kabely</h2>
+    <ol>
+      <li>PC0 → SW0 (auto kabel)</li>
+      <li>SW0 → R1 GigabitEthernet0/0</li>
+      <li>PC1 → SW1</li>
+      <li>SW1 → R1 GigabitEthernet0/1</li>
+    </ol>
+    <p>Když je kabel červený, zkus jiný port na routeru / switche. Až je zelený, pokračuj.</p>
+
+    <h2>3) Adresy (opsat 1:1)</h2>
+    <pre><code>PC0:
+  IP      192.168.1.10
+  Mask    255.255.255.0
+  Gateway 192.168.1.1
+
+PC1:
+  IP      192.168.2.20
+  Mask    255.255.255.0
+  Gateway 192.168.2.1
+
+R1 G0/0:
+  IP      192.168.1.1
+  Mask    255.255.255.0
+  no shutdown
+
+R1 G0/1:
+  IP      192.168.2.1
+  Mask    255.255.255.0
+  no shutdown</code></pre>
+
+    <h2>4) IP na PC (skutečný screenshot)</h2>
+    <figure>
+      <img src="img/lab-ip-gateway.webp" alt="IP Configuration PC0 s adresou, maskou a výchozí bránou" style="width:100%;border-radius:12px;border:1px solid var(--line);">
+      <figcaption>Na PC0 musíš vyplnit i Default Gateway. Bez brány ping do druhé sítě neprojde.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/lab-desktop.webp" alt="Desktop nástroje PC v Packet Traceru" style="width:100%;border-radius:12px;border:1px solid var(--line);">
+      <figcaption>Desktop → IP Configuration. Pak stejné na PC1, jen s čísly sítě 192.168.2.x.</figcaption>
+    </figure>
+
+    <h2>5) CLI na routeru (opsat)</h2>
+    <pre><code>enable
+configure terminal
+hostname R1
+
+interface GigabitEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+
+interface GigabitEthernet0/1
+ ip address 192.168.2.1 255.255.255.0
+ no shutdown
+
+end
+show ip interface brief</code></pre>
+    <p>Chceš vidět <code>up</code> a <code>up</code> u obou portů. Když je <code>administratively down</code>, chybí <code>no shutdown</code>.</p>
+
+    <h2>6) Command Prompt vypadá takhle</h2>
+    <figure>
+      <img src="img/lab-cmd.webp" alt="Command Prompt na PC0 v Packet Traceru" style="width:100%;border-radius:12px;border:1px solid var(--line);">
+      <figcaption>Desktop → Command Prompt. Sem píšeš ping a ipconfig.</figcaption>
+    </figure>
+
+    <h2>7) Testování (pořadí, ať neblbneš)</h2>
+    <ol>
+      <li>Na PC0: <code>ping 192.168.1.1</code> (brána)</li>
+      <li>Na PC1: <code>ping 192.168.2.1</code> (brána)</li>
+      <li>Na PC0: <code>ping 192.168.2.20</code> (druhý PC přes router)</li>
+    </ol>
+
+    <div class="note">
+      <strong>Proč tohle umět</strong>
+      <p>U maturity často chtějí: „Jak se dostane paket z jedné sítě do druhé?“ Odpověď: přes výchozí bránu na router. Tohle je ten obrázek v hlavě.</p>
+    </div>
+
+    <p>Když to nejde, otevři <a href="diagnostika.html">diagnostiku</a> nebo <a href="chyby.html">typické chyby</a>.</p>
+  </article>
+</main>
+<script src="js/ipmath.js"></script>
+<script src="js/site.js?v=9"></script>
+<script src="js/tools.js"></script>
+<script src="js/interact.js"></script>
+</body>
+</html>
