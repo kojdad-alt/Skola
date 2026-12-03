@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stránka nenalezena</title>
+  <script>
+    // Staré adresy z doby před rozdělením na IT a Klasicka přesměruje na nové.
+    (function () {
+      var m = location.pathname.match(/^\/Skola\/(ubuntu-prikazy|skladacka|jednoduchy-web-cerny|jednoduchy-web|obrazky|absolutni-nula|prd\.html)(\/.*)?$/);
+      if (!m) return;
+      var nove = { "absolutni-nula": "Klasicka/absolutni-nula", "prd.html": "IT/toulky-svetem/prd.html" }[m[1]] || "IT/" + m[1];
+      location.replace("/Skola/" + nove + (m[2] || "") + location.search + location.hash);
+    })();
+  </script>
+  <style>
+    body { margin: 0; background: #eef1f4; color: #16191d; font-family: system-ui, -apple-system, "Segoe UI", Ubuntu, sans-serif; font-size: 18px; line-height: 1.5; }
+    main { max-width: 1000px; margin: 0 auto; padding: 32px 16px; }
+    a { color: #b13d10; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Tahle stránka tu není</h1>
+  <p><a href="/Skola/">Zpět na všechny školní projekty</a></p>
+</main>
+</body>
+</html>
