@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Srovnání a maturita – angličtina</title>
+  <script src="../../../menu.js?v=4"></script>
+  <style>
+    :root { --pozadi: #eef1f4; --karta: #ffffff; --text: #16191d; --popis: #2f3740; --cara: #e2e6eb; --kod: #f3f5f8; --akcent: #e95420; --akcent-text: #b13d10; --vysv: #fff6ef; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--pozadi); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Ubuntu, sans-serif; font-size: 18px; line-height: 1.5; }
+    main { max-width: 1000px; margin: 0 auto; padding: 26px 16px 56px; }
+    h1 { font-size: 1.9rem; margin: 0 0 12px; }
+    .uvod { margin: 0 0 26px; font-size: 1.05rem; color: var(--popis); }
+    section { background: var(--karta); border-radius: 12px; padding: 18px 22px 14px; margin: 0 0 18px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    h2 { font-size: 1.2rem; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 3px solid var(--akcent); display: inline-block; }
+    h2 small { font-size: .75rem; font-weight: 600; color: var(--popis); margin-left: 6px; }
+    .vysvetleni { background: var(--vysv); border-left: 4px solid var(--akcent); border-radius: 6px; padding: 10px 14px; margin: 0 0 10px; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 4px 24px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--cara); }
+    li:first-child { border-top: 0; }
+    .pojem { justify-self: start; }
+    .popis { color: var(--popis); }
+    .pozor { background: #fdecea; border-left: 4px solid #c62828; border-radius: 6px; padding: 8px 12px; margin: 8px 0; }
+    .tab-obal { max-width: 100%; overflow-x: auto; }
+    table { border-collapse: collapse; margin: 6px 0 12px; width: 100%; }
+    th, td { text-align: left; padding: 7px 14px 7px 0; border-bottom: 1px solid var(--cara); vertical-align: baseline; }
+    th { font-size: .9rem; color: var(--popis); font-weight: 600; }
+    td:first-child { font-weight: 700; white-space: nowrap; }
+
+    .vlajka { display: block; aspect-ratio: 2 / 1; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 24px rgba(0,0,0,.22), 0 0 0 1px rgba(0,0,0,.08); background: #fff; }
+    .vlajka img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .vlajka-maturita { display: grid; place-items: center; text-align: center; color: #fff; background: radial-gradient(ellipse 70% 90% at 30% 20%, rgba(233,84,32,.55), transparent 70%), #1d2633; }
+    .vlajka-maturita b { display: block; font-size: 1.9em; letter-spacing: -.02em; line-height: 1; }
+    .vlajka-maturita span { font-size: .8em; font-weight: 700; letter-spacing: .18em; opacity: .85; }
+    .police { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px 24px; }
+    .zeme { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+    .zeme .vlajka { transition: transform .2s ease; font-size: 16px; }
+    .zeme:hover .vlajka, .zeme:focus-visible .vlajka { transform: translateY(-4px) rotate(-1deg); }
+    .zeme:focus-visible { outline: none; }
+    .zeme .nazev { margin-top: 14px; font-weight: 700; font-size: 1.08rem; line-height: 1.25; }
+    .zeme .kdo { color: var(--popis); font-size: .92rem; }
+
+    .zpet { display: inline-block; margin: 0 0 14px; color: var(--akcent-text); font-weight: 600; text-decoration: none; }
+    .zpet:hover { text-decoration: underline; }
+    .hlava { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 26px; align-items: center; background: var(--karta); border: 1px solid var(--cara); border-radius: 14px; padding: 24px; margin: 0 0 14px; }
+    .hlava .vlajka { font-size: 14px; }
+    .nadtitul { margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .1em; color: var(--akcent-text); }
+    .hlava h1 { font-size: 2.2rem; line-height: 1.1; margin: 4px 0 4px; }
+    .hlava .kdo { margin: 0 0 10px; font-size: 1.05rem; color: var(--popis); }
+    .hlava .vysvetleni { margin: 12px 0 0; }
+    .stitky { display: flex; flex-wrap: wrap; gap: 6px; }
+    .stitky span { font-size: .78rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--kod); border: 1px solid var(--cara); color: var(--popis); }
+    .kapitoly { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+    .kapitoly a { font-size: .9rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: var(--karta); border: 1px solid var(--cara); color: inherit; text-decoration: none; }
+    .kapitoly a:hover { border-color: var(--akcent); color: var(--akcent-text); }
+    .dalsi { display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: space-between; margin: 22px 0 0; }
+    .dalsi a { color: var(--akcent-text); font-weight: 700; text-decoration: none; }
+    .zdroj { margin: 18px 0 0; font-size: .8rem; color: var(--popis); }
+
+    .qa { padding: 10px 0; border-top: 1px solid var(--cara); }
+    .qa:first-of-type { border-top: 0; }
+    .otazka { margin: 0 0 3px; font-weight: 700; }
+    .odpoved { margin: 0; color: var(--popis); }
+    .zkousej { font: inherit; font-size: .9rem; font-weight: 700; margin: 0 0 6px 12px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--akcent); background: var(--vysv); color: var(--akcent-text); cursor: pointer; vertical-align: middle; }
+    .schovane .odpoved:not(.odkryta) { filter: blur(8px); opacity: .55; cursor: pointer; user-select: none; }
+    .doplnovacka .odpoved b { color: var(--akcent-text); }
+    @media (max-width: 700px) {
+      body { font-size: 17px; }
+      li { grid-template-columns: 1fr; }
+      section { padding: 14px 14px 10px; }
+      table { font-size: .85rem; }
+      td:first-child { white-space: normal; }
+      .police { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
+      .hlava { grid-template-columns: 1fr; padding: 18px; gap: 16px; }
+      .hlava .vlajka { width: 200px; }
+      .hlava h1 { font-size: 1.8rem; }
+      .zkousej { display: block; margin: 4px 0 8px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <a class="zpet" href="../">← Všechny země</a>
+  <header class="hlava">
+    <span class="vlajka vlajka-maturita"><span><b>Maturita</b><span>UK · USA · CANADA</span></span></span>
+    <div>
+      <p class="nadtitul">ANGLICKY MLUVÍCÍ ZEMĚ</p>
+      <h1>Srovnání a maturita</h1>
+      <p class="kdo">UK, USA a Kanada vedle sebe, jak o zemi mluvit a na co si dát pozor</p>
+      <div class="stitky"><span>maturita</span><span>ústní zkouška</span><span>tabulka</span></div>
+    </div>
+  </header>
+  <nav class="kapitoly"><a href="#srovnani">Comparison</a><a href="#osnova">How to talk</a><a href="#fraze">Phrases</a><a href="#dalsi-zeme">Other countries</a><a href="#pozor">Watch out</a></nav>
+  <section id="srovnani">
+    <h2>COMPARISON<small>srovnání</small></h2>
+    <div class="tab-obal"><table><tr><th></th><th>United Kingdom</th><th>United States of America</th><th>Canada</th></tr><tr><td>capital</td><td>London</td><td>Washington, D.C.</td><td>Ottawa</td></tr><tr><td>largest city</td><td>London</td><td>New York</td><td>Toronto</td></tr><tr><td>population</td><td>about 69 million</td><td>about 340 million</td><td>about 41 million</td></tr><tr><td>area</td><td>about 244,000 km²</td><td>about 9.8 million km²</td><td>about 10 million km²</td></tr><tr><td>language</td><td>English</td><td>English</td><td>English and French</td></tr><tr><td>currency</td><td>pound sterling (£)</td><td>US dollar ($)</td><td>Canadian dollar</td></tr><tr><td>government</td><td>constitutional monarchy</td><td>presidential republic</td><td>constitutional monarchy</td></tr><tr><td>head of state</td><td>King Charles III</td><td>the President</td><td>King Charles III</td></tr><tr><td>national day</td><td>none (St George's Day in England)</td><td>4 July</td><td>1 July</td></tr><tr><td>highest mountain</td><td>Ben Nevis, 1,345 m</td><td>Denali, 6,190 m</td><td>Mount Logan, 5,959 m</td></tr><tr><td>flag</td><td>Union Jack</td><td>Stars and Stripes</td><td>Maple Leaf</td></tr><tr><td>most popular sport</td><td>football</td><td>American football</td><td>ice hockey</td></tr><tr><td>drive on the</td><td>left</td><td>right</td><td>right</td></tr></table></div>
+  </section>
+  <section id="osnova">
+    <h2>HOW TO TALK ABOUT A COUNTRY<small>osnova na maturitu</small></h2>
+    <p class="vysvetleni">Mluv v tomhle pořadí a za každý bod řekni 2–3 věty. Vyjde to asi na 3 minuty. Za tečky doplň údaje ze stránky země.</p>
+    <div class="qa"><p class="otazka">1. Introduction</p><p class="odpoved">Today I'm going to talk about …</p></div>
+    <div class="qa"><p class="otazka">2. Location</p><p class="odpoved">It is situated in … It borders … It is surrounded by the … Ocean.</p></div>
+    <div class="qa"><p class="otazka">3. Basic facts</p><p class="odpoved">The capital is … It has a population of about … The official language is … The currency is …</p></div>
+    <div class="qa"><p class="otazka">4. Government</p><p class="odpoved">It is a constitutional monarchy / a republic. The head of state is …</p></div>
+    <div class="qa"><p class="otazka">5. Geography</p><p class="odpoved">The highest mountain is … The longest river is … The climate is …</p></div>
+    <div class="qa"><p class="otazka">6. Cities and sights</p><p class="odpoved">The most interesting cities are … You can see … It is famous for …</p></div>
+    <div class="qa"><p class="otazka">7. History</p><p class="odpoved">In … (year) …</p></div>
+    <div class="qa"><p class="otazka">8. People and culture</p><p class="odpoved">Famous people are … Typical food is … The most popular sport is …</p></div>
+    <div class="qa"><p class="otazka">9. My opinion</p><p class="odpoved">I have never been there, but I would like to visit … because …</p></div>
+  </section>
+  <section id="fraze">
+    <h2>USEFUL PHRASES<small>užitečné fráze</small></h2>
+    <ul>
+      <li><b class="pojem">is situated in / is located in</b><span class="popis">leží v</span></li>
+      <li><b class="pojem">it borders …</b><span class="popis">hraničí s …</span></li>
+      <li><b class="pojem">it is surrounded by</b><span class="popis">je obklopen(a)</span></li>
+      <li><b class="pojem">has a population of</b><span class="popis">má … obyvatel</span></li>
+      <li><b class="pojem">is famous for / is well known for</b><span class="popis">je slavný(á) tím</span></li>
+      <li><b class="pojem">the official language is</b><span class="popis">úředním jazykem je</span></li>
+      <li><b class="pojem">the head of state is</b><span class="popis">hlavou státu je</span></li>
+      <li><b class="pojem">in the north / south / east / west of</b><span class="popis">na severu / jihu / východě / západě</span></li>
+      <li><b class="pojem">on the coast</b><span class="popis">na pobřeží</span></li>
+      <li><b class="pojem">I have never been there</b><span class="popis">nikdy jsem tam nebyl(a)</span></li>
+      <li><b class="pojem">I would like to visit</b><span class="popis">rád(a) bych navštívil(a)</span></li>
+    </ul>
+  </section>
+  <section id="dalsi-zeme">
+    <h2>OTHER ENGLISH-SPEAKING COUNTRIES<small>další anglicky mluvící země</small></h2>
+    <ul>
+      <li><b class="pojem">Australia</b><span class="popis">Canberra (ne Sydney), kangaroos, the Great Barrier Reef, Uluru</span></li>
+      <li><b class="pojem">New Zealand</b><span class="popis">Wellington, the Maori, kiwi, <i>The Lord of the Rings</i> was filmed there</span></li>
+      <li><b class="pojem">Ireland</b><span class="popis">Dublin, St Patrick's Day (17 March), the shamrock, Irish and English</span></li>
+    </ul>
+  </section>
+  <section id="pozor">
+    <h2>WATCH OUT<small>časté chyby</small></h2>
+    <p class="pozor"><b>the</b> se píše u <i>the UK</i>, <i>the USA</i>, <i>the Czech Republic</i>, ne u <i>Canada</i>, <i>Britain</i>, <i>England</i>.</p>
+    <p class="pozor">Čísla: <i>41 <b>million</b> people</i> (bez -s). <i>Millions of people</i> jen když není číslo.</p>
+    <p class="pozor">Národnosti se píšou s velkým písmenem: <i>British, American, Canadian, English, French</i>.</p>
+    <p class="pozor">Odpovídej celou větou a použij slova z otázky: <i>What is the capital…? – <b>The capital is</b> Ottawa.</i></p>
+  </section>
+  <p class="dalsi"><a href="../">← Všechny země</a><a href="../velka-britanie/">The United Kingdom →</a></p>
+</main>
+
+</body>
+</html>

@@ -26,6 +26,7 @@
 | Stránka | Co to je | Složka |
 |---|---|---|
 | [Rozbory knih](https://kojdad-alt.github.io/Skola/Klasicka/literatura/) | *Na západní frontě klid* (Remarque) a *Stařec a moře* (Hemingway): autor, období, žánr, směr, děj, postavy | [Klasicka/literatura](Klasicka/literatura/) |
+| [Angličtina](https://kojdad-alt.github.io/Skola/Klasicka/anglictina/) | anglicky mluvící země: UK, USA, Kanada – reálie a typické otázky k maturitě | [Klasicka/anglictina](Klasicka/anglictina/) |
 | [Absolutní nula](https://kojdad-alt.github.io/Skola/Klasicka/absolutni-nula/) | prezentace z fyziky | [Klasicka/absolutni-nula](Klasicka/absolutni-nula/) |
 
 ## Jak hledat
@@ -34,13 +35,13 @@
 2. Napiš slovo, třeba `chmod`, `maska` nebo `Manolin`. Háčky a čárky psát nemusíš.
 3. Klikni na výsledek a stránka skočí přímo na řádek, kde to slovo je.
 
-Hledá se v příkazech Ubuntu, v rozborech knih a ve všech kapitolách Počítačových sítí.
+Hledá se v příkazech Ubuntu, v rozborech knih, v angličtině a ve všech kapitolách Počítačových sítí.
 
 ## Co je kde
 
 ```text
 IT/         počítačové předměty: Ubuntu, sítě, weby
-Klasicka/   ostatní předměty: čeština, fyzika
+Klasicka/   ostatní předměty: čeština, angličtina, fyzika
 vzhled/     logo, favicona a obrázek nahoře
 menu.js     horní lišta: menu, vyhledávač a černý režim
 index.html  úvodní stránka Tahákárny

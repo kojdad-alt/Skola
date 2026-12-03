@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Angličtina – anglicky mluvící země</title>
+  <script src="../../menu.js?v=4"></script>
+  <style>
+    :root { --pozadi: #eef1f4; --karta: #ffffff; --text: #16191d; --popis: #2f3740; --cara: #e2e6eb; --kod: #f3f5f8; --akcent: #e95420; --akcent-text: #b13d10; --vysv: #fff6ef; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--pozadi); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Ubuntu, sans-serif; font-size: 18px; line-height: 1.5; }
+    main { max-width: 1000px; margin: 0 auto; padding: 26px 16px 56px; }
+    h1 { font-size: 1.9rem; margin: 0 0 12px; }
+    .uvod { margin: 0 0 26px; font-size: 1.05rem; color: var(--popis); }
+    section { background: var(--karta); border-radius: 12px; padding: 18px 22px 14px; margin: 0 0 18px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    h2 { font-size: 1.2rem; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 3px solid var(--akcent); display: inline-block; }
+    h2 small { font-size: .75rem; font-weight: 600; color: var(--popis); margin-left: 6px; }
+    .vysvetleni { background: var(--vysv); border-left: 4px solid var(--akcent); border-radius: 6px; padding: 10px 14px; margin: 0 0 10px; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 4px 24px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--cara); }
+    li:first-child { border-top: 0; }
+    .pojem { justify-self: start; }
+    .popis { color: var(--popis); }
+    .pozor { background: #fdecea; border-left: 4px solid #c62828; border-radius: 6px; padding: 8px 12px; margin: 8px 0; }
+    .tab-obal { max-width: 100%; overflow-x: auto; }
+    table { border-collapse: collapse; margin: 6px 0 12px; width: 100%; }
+    th, td { text-align: left; padding: 7px 14px 7px 0; border-bottom: 1px solid var(--cara); vertical-align: baseline; }
+    th { font-size: .9rem; color: var(--popis); font-weight: 600; }
+    td:first-child { font-weight: 700; white-space: nowrap; }
+
+    .vlajka { display: block; aspect-ratio: 2 / 1; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 24px rgba(0,0,0,.22), 0 0 0 1px rgba(0,0,0,.08); background: #fff; }
+    .vlajka img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .vlajka-maturita { display: grid; place-items: center; text-align: center; color: #fff; background: radial-gradient(ellipse 70% 90% at 30% 20%, rgba(233,84,32,.55), transparent 70%), #1d2633; }
+    .vlajka-maturita b { display: block; font-size: 1.9em; letter-spacing: -.02em; line-height: 1; }
+    .vlajka-maturita span { font-size: .8em; font-weight: 700; letter-spacing: .18em; opacity: .85; }
+    .police { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px 24px; }
+    .zeme { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+    .zeme .vlajka { transition: transform .2s ease; font-size: 16px; }
+    .zeme:hover .vlajka, .zeme:focus-visible .vlajka { transform: translateY(-4px) rotate(-1deg); }
+    .zeme:focus-visible { outline: none; }
+    .zeme .nazev { margin-top: 14px; font-weight: 700; font-size: 1.08rem; line-height: 1.25; }
+    .zeme .kdo { color: var(--popis); font-size: .92rem; }
+
+    .zpet { display: inline-block; margin: 0 0 14px; color: var(--akcent-text); font-weight: 600; text-decoration: none; }
+    .zpet:hover { text-decoration: underline; }
+    .hlava { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 26px; align-items: center; background: var(--karta); border: 1px solid var(--cara); border-radius: 14px; padding: 24px; margin: 0 0 14px; }
+    .hlava .vlajka { font-size: 14px; }
+    .nadtitul { margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .1em; color: var(--akcent-text); }
+    .hlava h1 { font-size: 2.2rem; line-height: 1.1; margin: 4px 0 4px; }
+    .hlava .kdo { margin: 0 0 10px; font-size: 1.05rem; color: var(--popis); }
+    .hlava .vysvetleni { margin: 12px 0 0; }
+    .stitky { display: flex; flex-wrap: wrap; gap: 6px; }
+    .stitky span { font-size: .78rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--kod); border: 1px solid var(--cara); color: var(--popis); }
+    .kapitoly { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+    .kapitoly a { font-size: .9rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: var(--karta); border: 1px solid var(--cara); color: inherit; text-decoration: none; }
+    .kapitoly a:hover { border-color: var(--akcent); color: var(--akcent-text); }
+    .dalsi { display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: space-between; margin: 22px 0 0; }
+    .dalsi a { color: var(--akcent-text); font-weight: 700; text-decoration: none; }
+    .zdroj { margin: 18px 0 0; font-size: .8rem; color: var(--popis); }
+
+    .qa { padding: 10px 0; border-top: 1px solid var(--cara); }
+    .qa:first-of-type { border-top: 0; }
+    .otazka { margin: 0 0 3px; font-weight: 700; }
+    .odpoved { margin: 0; color: var(--popis); }
+    .zkousej { font: inherit; font-size: .9rem; font-weight: 700; margin: 0 0 6px 12px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--akcent); background: var(--vysv); color: var(--akcent-text); cursor: pointer; vertical-align: middle; }
+    .schovane .odpoved:not(.odkryta) { filter: blur(8px); opacity: .55; cursor: pointer; user-select: none; }
+    .doplnovacka .odpoved b { color: var(--akcent-text); }
+    @media (max-width: 700px) {
+      body { font-size: 17px; }
+      li { grid-template-columns: 1fr; }
+      section { padding: 14px 14px 10px; }
+      table { font-size: .85rem; }
+      td:first-child { white-space: normal; }
+      .police { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
+      .hlava { grid-template-columns: 1fr; padding: 18px; gap: 16px; }
+      .hlava .vlajka { width: 200px; }
+      .hlava h1 { font-size: 1.8rem; }
+      .zkousej { display: block; margin: 4px 0 8px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>ANGLIČTINA</h1>
+  <p class="uvod">Anglicky mluvící země – reálie k testům a maturitě. Klikni na vlajku: základní údaje, hory, řeky, města, zajímavá místa, slavní lidé, historie a typické otázky s odpověďmi. Všechno je anglicky, jak se to říká u zkoušky, těžší slova jsou ve slovíčkách.</p>
+  <div class="police">
+    <a class="zeme" href="velka-britanie/"><span class="vlajka"><img src="vlajky/velka-britanie.svg" alt=""></span><span class="nazev">The United Kingdom</span><span class="kdo">Spojené království (Velká Británie)</span></a>
+    <a class="zeme" href="usa/"><span class="vlajka"><img src="vlajky/usa.svg" alt=""></span><span class="nazev">The United States of America</span><span class="kdo">Spojené státy americké</span></a>
+    <a class="zeme" href="kanada/"><span class="vlajka"><img src="vlajky/kanada.svg" alt=""></span><span class="nazev">Canada</span><span class="kdo">Kanada</span></a>
+    <a class="zeme" href="maturita/"><span class="vlajka vlajka-maturita"><span><b>Maturita</b><span>UK · USA · CANADA</span></span></span><span class="nazev">Srovnání a maturita</span><span class="kdo">tabulka zemí, jak mluvit, časté chyby</span></a>
+  </div>
+</main>
+
+</body>
+</html>

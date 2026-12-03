@@ -1,5 +1,5 @@
 // Tahákárna (https://kojdad-alt.github.io/Skola/): horní lišta s menu, vyhledávačem a černým režimem.
-// Na stránku se přidá jedním řádkem na konec <head> (bez defer, ať černý režim neprobliká):  <script src="…/menu.js?v=3"></script>
+// Na stránku se přidá jedním řádkem na konec <head> (bez defer, ať černý režim neprobliká):  <script src="…/menu.js?v=4"></script>
 // Po změně menu.js zvýšit ?v= na všech stránkách, jinak prohlížeče až 10 minut drží starou verzi.
 // Černý režim: data-theme="dark" na <html>, uložený v localStorage pod „psi-theme“ (stejně jako Počítačové sítě).
 // Vyhledávač si při prvním kliknutí do pole stáhne stránky označené „hledat“ a hledá v jejich textu
@@ -31,6 +31,8 @@
       { t: "Rozbory knih", u: "Klasicka/literatura/", hledat: [
         ["na-zapadni-fronte-klid/", "Na západní frontě klid"], ["starec-a-more/", "Stařec a moře"],
         ["srovnani/", "Srovnání"], ["slovnicek/", "Slovníček"]] },
+      { t: "Angličtina", u: "Klasicka/anglictina/", hledat: [
+        ["velka-britanie/", "United Kingdom"], ["usa/", "USA"], ["kanada/", "Canada"], ["maturita/", "Srovnání a maturita"]] },
       { t: "Absolutní nula", u: "Klasicka/absolutni-nula/" }
     ] }
   ];
