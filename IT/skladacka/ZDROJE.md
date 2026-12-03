@@ -5,7 +5,7 @@ Všechny dílky jsou upravené veřejné peny z [CodePenu](https://codepen.io), 
 Veřejné peny jsou na CodePenu pod licencí MIT ([dokumentace CodePenu](https://blog.codepen.io/documentation/licensing/)),
 takže je smíš používat a upravovat, když zůstane uvedený autor a text licence níže.
 
-Co se v kterém dílku změnilo, je v jeho souboru `ZDROJ.md`. Fotky v `../obrazky/` jsou z Pixabay (viz README v kořeni repa).
+Co se v kterém dílku změnilo, je v jeho souboru `ZDROJ.md`. Fotky v `../obrazky/` jsou z Pixabay (viz `../toulky-svetem/README.md`).
 
 ## Hlavičky
 

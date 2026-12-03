@@ -107,7 +107,7 @@ def skladacka(vse):
             styly.append(f"/* ===== {d['slozka']} ===== */\n{css.strip()}\n")
             zaskrtnuto = " checked" if i == 0 else ""
             polozky.append(f'<label><input type="radio" name="{slozka}" id="v-{klic}"{zaskrtnuto}> {d["id"]} {html.escape(d["nazev"])}</label>')
-            # Dílky odkazují na fotky v kořeni repa (../../../obrazky), skládačka leží o dvě složky výš.
+            # Dílky odkazují na fotky ve složce IT/obrazky (../../../obrazky), skládačka leží o dvě složky výš.
             cast = d["cast"].replace("../../../obrazky/", "../obrazky/")
             dily.append(f'<div class="dil dil-{klic}">\n{cast}\n</div>')
             pravidla.append(f"body:has(#v-{klic}:checked) .dil-{klic}")
@@ -169,7 +169,7 @@ Všechny dílky jsou upravené veřejné peny z [CodePenu](https://codepen.io), 
 Veřejné peny jsou na CodePenu pod licencí MIT ([dokumentace CodePenu](https://blog.codepen.io/documentation/licensing/)),
 takže je smíš používat a upravovat, když zůstane uvedený autor a text licence níže.
 
-Co se v kterém dílku změnilo, je v jeho souboru `ZDROJ.md`. Fotky v `../obrazky/` jsou z Pixabay (viz README v kořeni repa).
+Co se v kterém dílku změnilo, je v jeho souboru `ZDROJ.md`. Fotky v `../obrazky/` jsou z Pixabay (viz `../toulky-svetem/README.md`).
 {chr(10).join(radky)}
 
 ## Licence MIT (původní kód)
