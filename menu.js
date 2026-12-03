@@ -30,8 +30,14 @@
   function bezIndexu(p) { return p.replace(/index\.html$/, ""); }
   function radekLi(el) { return el.tagName === "LI" && !!el.querySelector(":scope > .popis"); }
   function cist(el) {
-    // Řádek tahu „příkaz | popis“ má dvě části bez mezery – při čtení je oddělit.
-    var t = radekLi(el) ? Array.prototype.map.call(el.childNodes, function (n) { return n.textContent; }).join(" ") : el.textContent;
+    // Části řádku v různých prvcích („pwd“ + „vypíše…“) jsou v HTML bez mezery – kde by se slepila slova, mezeru přidat.
+    var w = el.ownerDocument.createTreeWalker(el, NodeFilter.SHOW_TEXT), t = "", rodic = null, n;
+    while ((n = w.nextNode())) {
+      var s = n.textContent;
+      if (t && n.parentNode !== rodic && /[\p{L}\p{N})\].:;,!?]$/u.test(t) && /^[\p{L}\p{N}(]/u.test(s)) t += " ";
+      t += s;
+      rodic = n.parentNode;
+    }
     return t.replace(/\s+/g, " ").trim();
   }
 
@@ -95,6 +101,7 @@
       if (!slova.every(function (w) { return v.n.indexOf(w) >= 0; })) return;
       var skore = v.hl ? 1 : 2;
       if (v.n.indexOf(slova[0]) === 0) skore -= 0.5;
+      if (v.el.tagName === "TD" || v.el.tagName === "TH") skore += 0.6;   // tabulky (klávesnice ap.) až za řádky textu
       vys.push({ skore: skore, v: v });
     });
     vys.sort(function (a, b) { return a.skore - b.skore; });
