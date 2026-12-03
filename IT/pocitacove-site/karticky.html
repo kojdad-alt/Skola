@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karty na biflování · Počítačové sítě</title>
+  <meta name="description" content="Interaktivní kartičky na učení sítí: otočíš a vidíš odpověď.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("psi-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+    <link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body>
+<button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+<aside id="sidebar"></aside>
+<main id="main">
+  <article>
+    <p class="here" aria-label="Pořadí kapitoly"></p>
+    <p class="back"><a href="index.html">Rozcestník</a></p>
+    <p class="kicker">Procvičování</p>
+    <h1>Kartičky na biflování.</h1>
+    <p class="lede">Klikni na kartu, otočí se. Ideální 10 minut před hodinou.</p>
+
+    <div class="tool" data-tool="flashcards">
+      <p>Zbývá: <span data-left>0</span> · Umím: <span data-know>0</span></p>
+      <button type="button" class="flash" data-card aria-live="polite">Načítám…</button>
+      <div class="chips">
+        <button type="button" data-flip>Otočit</button>
+        <button type="button" data-again>Ještě jednou</button>
+        <button type="button" data-ok>Umím</button>
+      </div>
+    </div>
+  </article>
+</main>
+<script src="js/ipmath.js"></script>
+<script src="js/site.js?v=8"></script>
+<script src="js/tools.js"></script>
+<script src="js/interact.js"></script>
+</body>
+</html>

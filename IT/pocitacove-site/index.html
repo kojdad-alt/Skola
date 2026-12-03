@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Počítačové sítě od nuly</title>
+  <meta name="description" content="Sítě vysvětlené od nuly pro maturitu a CCNA 1, 2 a 3. IP, router, switch, Cisco IOS a Packet Tracer.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem("psi-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <article>
+      <p class="here" aria-label="Pořadí kapitoly"></p>
+      <p class="kicker">Začni krokem 1</p>
+      <h1>Jedna cesta. Nic jiného teď neřeš.</h1>
+      <p class="lede">Klikni na jedničku. Až ji dočteš, stránka tě pošle na dvojku. Kabely, MAC, IPv4 a IPv6 jsou hned na začátku, ne schované v tabulce.</p>
+
+      <figure class="scene">
+        <img src="img/ucebna.svg" alt="Tři počítače kabelem ve switchi, switch v routeru, router vede do internetu.">
+        <figcaption>Síť ve škole. Počítače jsou v jedné místnosti na switchi. Router je dveře ven.</figcaption>
+      </figure>
+
+      <ol class="trail">
+        <li><a class="start" href="zaklady.html"><span class="n">1</span><span><strong>Co je síť</strong>Počítače, které si posílají data. Tady začni.</span></a></li>
+        <li><a href="ethernet.html#kabely"><span class="n">2</span><span><strong>Druhy drátů</strong>Přímý, křížený, konzole, sériový, optika. S fotkou z Packet Traceru.</span></a></li>
+        <li><a href="ethernet.html#mac"><span class="n">3</span><span><strong>MAC adresa</strong>Adresa karty na jeden skok po drátě. Není to IP.</span></a></li>
+        <li><a href="zarizeni.html"><span class="n">4</span><span><strong>PC, switch, router</strong>Kdo čte MAC a kdo čte IP.</span></a></li>
+        <li><a href="ip.html#ipv4"><span class="n">5</span><span><strong>IPv4</strong>Čtyři čísla od 0 do 255, maska a brána.</span></a></li>
+        <li><a href="ip.html#ipv6"><span class="n">6</span><span><strong>IPv6</strong>Delší adresa, protože čtyř čísel je málo.</span></a></li>
+        <li><a href="paket.html"><span class="n">7</span><span><strong>Cesta jednoho paketu</strong>Co se stane, když klikneš na web.</span></a></li>
+        <li><a href="modely.html"><span class="n">8</span><span><strong>OSI a TCP/IP</strong>Až když víš, co je MAC a co je IP.</span></a></li>
+        <li><a href="mini-lab.html"><span class="n">9</span><span><strong>První lab</strong>Dva počítače, switch, kabel, IP a ping.</span></a></li>
+      </ol>
+
+      <h2>Až tohle umíš</h2>
+      <ol class="trail" start="10">
+        <li><a href="subnetting.html"><span class="n">10</span><span><strong>Subnetting</strong>Rozkrájení jedné sítě na víc menších.</span></a></li>
+        <li><a href="switching.html"><span class="n">11</span><span><strong>Switch a VLAN</strong>Jedna krabice, víc oddělených sítí.</span></a></li>
+        <li><a href="routing.html"><span class="n">12</span><span><strong>Router a cesty</strong>Jak paket najde cizí síť.</span></a></li>
+        <li><a href="mini-lab-router.html"><span class="n">13</span><span><strong>Lab přes router</strong>Dvě sítě a brána. Tohle chtějí u maturity.</span></a></li>
+        <li><a href="ccna1.html"><span class="n">14</span><span><strong>Celá CCNA 1</strong>Modul po modulu, až když sedí základy.</span></a></li>
+        <li><a href="ccna2.html"><span class="n">15</span><span><strong>Celá CCNA 2</strong>VLAN, DHCP, Wi-Fi, statické cesty.</span></a></li>
+        <li><a href="ccna3.html"><span class="n">16</span><span><strong>Celá CCNA 3</strong>OSPF, ACL, NAT. Na maturitu hlavně princip.</span></a></li>
+      </ol>
+      <p class="back">Když už nemáš čas číst: <a href="tahak.html">tahák</a>, <a href="karticky.html">kartičky</a>, <a href="test.html">test</a>.</p>
+    </article>
+  </main>
+  <script src="js/ipmath.js"></script>
+  <script src="js/site.js?v=8"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

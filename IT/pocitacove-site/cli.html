@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CLI trenažér · Počítačové sítě</title>
+  <meta name="description" content="Živý Cisco CLI trenažér v prohlížeči: ping, show příkazy, no shutdown.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("psi-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+    <link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body>
+<button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+<aside id="sidebar"></aside>
+<main id="main">
+  <article>
+    <p class="here" aria-label="Pořadí kapitoly"></p>
+    <p class="back"><a href="index.html">Rozcestník</a></p>
+    <p class="kicker">Cisco a lab</p>
+    <h1>CLI trenažér: piš příkazy jako na routeru.</h1>
+    <p class="lede">Tohle je falešný router v prohlížeči. Nic nerozbiješ. Napiš příkaz a uvidíš výstup + lidské vysvětlení.</p>
+
+    <div class="note">
+      <strong>Topologie uvnitř</strong>
+      <p>R1 má G0/0 = 192.168.1.1/24 a G0/1 = 192.168.2.1/24. PC0 je 192.168.1.10, PC1 je 192.168.2.20. Stejné jako v mini labu přes router.</p>
+    </div>
+
+    <div class="tool" data-tool="cli">
+      <div class="cli-shell" aria-label="Cisco CLI">
+        <pre class="cli-log" data-log></pre>
+        <form class="cli-form" autocomplete="off">
+          <label class="visually-hidden" for="cli-in">Příkaz</label>
+          <span data-prompt>R1&gt;</span>
+          <input id="cli-in" name="cmd" type="text" spellcheck="false" placeholder="napiš help">
+          <button type="submit">Enter</button>
+        </form>
+      </div>
+      <div class="studio-help" data-help>
+        <strong>Tip</strong>
+        <p>Začni příkazem <code>help</code>. Pak zkus <code>enable</code> a <code>show ip interface brief</code>.</p>
+      </div>
+      <div class="chips">
+        <button type="button" data-fill="help">help</button>
+        <button type="button" data-fill="enable">enable</button>
+        <button type="button" data-fill="show ip interface brief">show ip int br</button>
+        <button type="button" data-fill="show ip route">show ip route</button>
+        <button type="button" data-fill="ping 192.168.2.20">ping PC1</button>
+        <button type="button" data-fill="configure terminal">conf t</button>
+        <button type="button" data-fill="no shutdown">no shutdown</button>
+      </div>
+    </div>
+
+    <p>Až to zvládneš tady, otevři stejné příkazy v Packet Traceru: <a href="mini-lab-router.html">mini lab přes router</a>.</p>
+  </article>
+</main>
+<script src="js/ipmath.js"></script>
+<script src="js/site.js?v=8"></script>
+<script src="js/tools.js"></script>
+<script src="js/interact.js"></script>
+</body>
+</html>

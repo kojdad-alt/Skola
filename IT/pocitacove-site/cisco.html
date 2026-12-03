@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Co je v tom Ciscu · Počítačové sítě</title>
+  <meta name="description" content="Cisco IOS lidsky: módy, nápověda, no shutdown a šablona konfigurace routeru a switche.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("psi-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+    <link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <article>
+      <p class="here" aria-label="Pořadí kapitoly"></p>
+      <p class="back"><a href="index.html">Rozcestník</a></p>
+      <p class="kicker">Cisco IOS</p>
+      <h1>Cisco je router nebo switch s příkazovou řádkou.</h1>
+      <p class="lede">IOS je operační systém té krabičky. Nemá okna. Má výzvu, která se mění podle toho, jak hluboko v konfiguraci jsi. Když se naučíš čtyři úrovně, přestane tě děsit cokoliv z NetAcadu.</p>
+
+      <h2>Čtyři úrovně, poznej je podle výzvy</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Výzva</th><th>Jméno</th><th>Co tu smíš</th><th>Jak se sem dostat</th></tr></thead>
+          <tbody>
+            <tr><td><code>Router&gt;</code></td><td>uživatelský EXEC</td><td>koukat, pingnout, skoro nic nerozbít</td><td>po startu, nebo <code>disable</code></td></tr>
+            <tr><td><code>Router#</code></td><td>privilegovaný EXEC</td><td><code>show running-config</code>, ukládání, restart</td><td><code>enable</code></td></tr>
+            <tr><td><code>Router(config)#</code></td><td>globální konfigurace</td><td>hostname, hesla, cesty, celé zařízení</td><td><code>configure terminal</code></td></tr>
+            <tr><td><code>Router(config-if)#</code></td><td>konfigurace portu</td><td>IP adresa, <code>no shutdown</code>, popis</td><td><code>interface GigabitEthernet0/0/0</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Ještě potkáš <code>(config-line)#</code> u konzole a vzdáleného přístupu a na switchi <code>(config-vlan)#</code>. Pořád platí totéž: <code>exit</code> jde o patro výš, <code>end</code> nebo Ctrl+Z skočí rovnou na <code>#</code>.</p>
+      <aside class="note warn">
+        <strong>První otázka po zapnutí</strong>
+        <p>Když se router zeptá <code>Would you like to enter the initial configuration dialog? [yes/no]:</code>, napiš <code>no</code> a odentruj. Ano tě strčí do průvodce, ve kterém se ztratí i lidi, co IOS umí. Pak ještě jednou Enter, a jsi na <code>Router&gt;</code>.</p>
+      </aside>
+
+      <h2>Jak se s tím mluví</h2>
+      <ul>
+        <li><code>?</code> ukáže, co smíš napsat teď. <code>show ?</code> ukáže, co smí následovat po show. Nic tím nerozbiješ.</li>
+        <li>Tabulátor doplní zbytek slova, když už je jednoznačné.</li>
+        <li>Zkratky fungují. <code>en</code> je enable, <code>conf t</code> je configure terminal, <code>sh ip int br</code> je show ip interface brief. V písemce piš celé, v labu si ulev.</li>
+        <li><code>no</code> před příkazem ho smaže. <code>no ip address</code> adresu sundá. Výjimka, kterou si zapamatuj zvlášť, je shutdown.</li>
+        <li>Překlep router na chvíli považuje za jméno, které chce přeložit v DNS, a ztuhne. Zachrání tě <code>no ip domain-lookup</code> v globální konfiguraci. Piš ho do každého labu hned po hostname.</li>
+        <li>V konfiguračním režimu nejde jen tak <code>show</code>. Buď vyskoč přes <code>end</code>, nebo napiš <code>do show ip interface brief</code>.</li>
+      </ul>
+
+      <h2>no shutdown, přečti to dvakrát</h2>
+      <p>Port routeru je po startu vypnutý schválně. V konfiguraci má řádek <code>shutdown</code>. Zapneš ho příkazem <code>no shutdown</code>, tedy „smaž vypnutí“. Není to vypnutí. Je to zapnutí. Na switchi jsou porty k počítačům zapnuté samy, na routeru ne.</p>
+      <p>Když v <code>show ip interface brief</code> vidíš <code>administratively down</code>, chybí <code>no shutdown</code>. Když vidíš <code>down/down</code>, port je zapnutý v konfiguraci, ale na druhém konci kabelu nikdo není, nebo je špatný kabel. <code>up/up</code> je výhra. První up je vrstva 1, druhé up je vrstva 2.</p>
+
+      <h2>Šablona malého routeru</h2>
+      <p>Jména portů si nejdřív ověř. U ISR4331 v Packet Traceru 9 jsou to <code>GigabitEthernet0/0/0</code> a <code>GigabitEthernet0/0/1</code>. U staršího 2911 je to <code>GigabitEthernet0/0</code> a <code>GigabitEthernet0/1</code>. Příkaz je stejný, liší se jen název. Hesla <code>class</code> a <code>cisco</code> jsou zvyk ze školních labů. Ve škole naživo ať jsou jiná.</p>
+      <div class="code">
+        <div class="code-bar"><span>R1, dvě sítě a cesta ven</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>enable
+configure terminal
+hostname R1
+enable secret class
+no ip domain-lookup
+line console 0
+ password cisco
+ login
+ logging synchronous
+exit
+line vty 0 4
+ password cisco
+ login
+exit
+interface GigabitEthernet0/0/0
+ description Ucebna
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+interface GigabitEthernet0/0/1
+ description Dílna
+ ip address 192.168.2.1 255.255.255.0
+ no shutdown
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+end
+copy running-config startup-config</code></pre>
+      </div>
+      <p><code>logging synchronous</code> zabrání tomu, aby ti systémová hláška rozsekla rozepsaný příkaz. Vzdálený přístup přes SSH doplň až potom, co základní ping funguje. SSH potřebuje doménu, uživatele a klíč. Klíč se generuje pár sekund a Packet Tracer u toho polyká další vkládané řádky, proto je to zvlášť a ne v jednom bloku s adresami.</p>
+      <div class="code">
+        <div class="code-bar"><span>SSH, až budeš chtít dovnitř z jiného PC</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>configure terminal
+ip domain-name skola.local
+username admin secret class
+crypto key generate rsa modulus 1024
+line vty 0 4
+ transport input ssh
+ login local
+end</code></pre>
+      </div>
+      <p><code>running-config</code> je to, co právě běží, a po restartu zmizí. <code>startup-config</code> je soubor, který se načte při startu. <code>copy running-config startup-config</code> (zkratka <code>wr</code>) je uložení. Kdo to neudělá, po restartu lab začíná znova a nadává na učitele.</p>
+
+      <h2>Příkazy, kterými se kouká, ne které mění</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Příkaz</th><th>K čemu</th></tr></thead>
+          <tbody>
+            <tr><td><code>show ip interface brief</code></td><td>všechny porty, jejich IP a jestli jsou up. První věc při každé závadě.</td></tr>
+            <tr><td><code>show running-config</code></td><td>celá běžící konfigurace. Dlouhá. V PT ji čti po částech.</td></tr>
+            <tr><td><code>show ip route</code></td><td>směrovací tabulka. <code>C</code> connected, <code>S</code> static, <code>O</code> OSPF.</td></tr>
+            <tr><td><code>show vlan brief</code></td><td>na switchi, které VLAN existují a které porty v nich jsou.</td></tr>
+            <tr><td><code>show mac address-table</code></td><td>na switchi, za kterým portem sedí která MAC.</td></tr>
+            <tr><td><code>show interfaces status</code></td><td>na switchi, rychlost, duplex, vypnutý port.</td></tr>
+            <tr><td><code>ping</code> a <code>traceroute</code></td><td>z routeru i z PC. Nejdřív brána, pak něco za ní.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Router na hůlce, když už máš VLAN</h2>
+      <p>Jeden kabel do switche je trunk. Na routeru nejsou dva kabely, jsou dvě podrozhraní. Číslo za tečkou si zvolíš, značka <code>encapsulation dot1Q</code> musí sedět na číslo VLAN. Fyzický port zapni taky, i když IP dostanou až podrozhraní.</p>
+      <div class="code">
+        <div class="code-bar"><span>VLAN 10 a 20 na jednom portu</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>interface GigabitEthernet0/0/0
+ no shutdown
+interface GigabitEthernet0/0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+interface GigabitEthernet0/0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0</code></pre>
+      </div>
+      <p>Počítače ve VLAN 10 mají bránu <code>192.168.10.1</code>. Počítače ve VLAN 20 mají <code>192.168.20.1</code>. Switchport k routeru je <code>switchport mode trunk</code>. Access porty k počítačům jsou ve své VLAN. Když ping mezi VLAN nejde, nejdřív <code>show vlan brief</code> a až potom nadávej na router.</p>
+
+      <h2>Co ta hláška znamená</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Hláška</th><th>Pravda</th></tr></thead>
+          <tbody>
+            <tr><td><code>% Invalid input detected at '^'</code></td><td>překlep, nebo jsi v režimu, kde ten příkaz neexistuje. <code>show</code> v <code>(config)#</code> bez <code>do</code> je klasik.</td></tr>
+            <tr><td><code>% Incomplete command.</code></td><td>chybí parametr. Dopiš <code>?</code>.</td></tr>
+            <tr><td><code>% Ambiguous command</code></td><td>zkratka není jednoznačná. <code>c?</code> a uvidíš, co všechno na c začíná.</td></tr>
+            <tr><td>ping <code>.....</code></td><td>pět teček je pět nezodpovězených pokusů. Není cesta, je špatná maska, vypnutý port, nebo chybí cesta zpátky.</td></tr>
+            <tr><td><code>Destination host unreachable</code></td><td>někdo po cestě, často tvůj vlastní počítač, ví, že neví kam. Zkontroluj bránu a jestli brána žije.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <aside class="note remember">
+        <strong>Zapamatuj si</strong>
+        <p><code>&gt;</code> jen kouká, <code>#</code> je enable, <code>(config)#</code> je configure terminal, <code>(config-if)#</code> je jeden port. <code>no shutdown</code> port zapíná. <code>copy running-config startup-config</code> ukládá. <code>show ip interface brief</code> je první diagnostika. Na začátku vždycky <code>no</code> na průvodce i na domain-lookup.</p>
+      </aside>
+    </article>
+  </main>
+  <script src="js/ipmath.js"></script>
+  <script src="js/site.js?v=8"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IP, maska, brána, DNS · Počítačové sítě</title>
+  <meta name="description" content="IPv4 lidsky: čtyři čísla, maska, prefix, výchozí brána, DNS, soukromé a veřejné adresy. Kalkulačka sítě.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("psi-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+    <link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <article>
+      <p class="here" aria-label="Pořadí kapitoly"></p>
+      <p class="back"><a href="index.html">Rozcestník</a></p>
+      <p class="kicker">Adresy</p>
+      <h1>IP adresa je číslo rozhraní v síti.</h1>
+      <p class="lede">Není to číslo člověka ani číslo „internetu“. Je to číslo jedné síťové karty, jednoho portu routeru, jednoho wifi připojení. Jeden počítač jich může mít víc.</p>
+
+      <h2 id="ipv4">IPv4, čtyři čísla</h2>
+      <p>IPv4 je 32 bitů. Aby se to dalo vyslovit, píše se jako čtyři bajty oddělené tečkou. Každý bajt je 0 až 255. <code>192.168.1.10</code> je tedy čtyři bajty, ne čtyři náhodná čísla, která smíš libovolně nafouknout.</p>
+      <p>Bajt je 8 bitů. Bit je nula nebo jednička. Hodnoty bitů v bajtu jsou pořád stejné, zleva doprava:</p>
+      <div class="tool" data-tool="bits">
+        <div class="bitbox tool-out">
+          <button type="button" data-value="128" aria-pressed="true">128</button>
+          <button type="button" data-value="64" aria-pressed="true">64</button>
+          <button type="button" data-value="32" aria-pressed="false">32</button>
+          <button type="button" data-value="16" aria-pressed="false">16</button>
+          <button type="button" data-value="8" aria-pressed="false">8</button>
+          <button type="button" data-value="4" aria-pressed="false">4</button>
+          <button type="button" data-value="2" aria-pressed="false">2</button>
+          <button type="button" data-value="1" aria-pressed="false">1</button>
+          <output>192</output>
+        </div>
+      </div>
+      <p>Klikáním skládáš jeden bajt. 192 je <code>128+64</code>, tedy <code>11000000</code>. 168 je <code>10101000</code>. Až budeš počítat masku, budeš sčítat přesně takhle. Nic jiného v subnettingu není.</p>
+
+      <h2>Síť a hostitel</h2>
+      <p>Adresa má dvě části. Levá říká, v jaké jsi síti. Pravá říká, které jsi v ní zařízení. Kde je řez, říká maska.</p>
+      <p>Maska <code>255.255.255.0</code> znamená: první tři bajty jsou síť, poslední je zařízení. Proto <code>192.168.1.10</code> a <code>192.168.1.11</code> jsou sousedi a <code>192.168.2.10</code> už je jiná síť. Liší se ve třetím čísle, a to ještě patří do sítě.</p>
+      <p>Stejná maska se píše i jako prefix <code>/24</code>. Číslo za lomítkem je počet jedničkových bitů masky zleva. 24 jedniček = tři plné bajty = <code>255.255.255.0</code>. <code>/16</code> je <code>255.255.0.0</code>. <code>/8</code> je <code>255.0.0.0</code>.</p>
+
+      <h2>Jak počítač pozná „jsme ve stejné síti“</h2>
+      <p>Vezme svou IP, vezme masku a udělá bitové AND. Tam, kde má maska 1, bit adresy zůstane. Tam, kde má maska 0, vznikne 0. Výsledek je adresa sítě.</p>
+      <p>U <code>/24</code> je to vidět i bez jedniček a nul. Poslední číslo vynuluješ. <code>192.168.1.10</code> AND <code>255.255.255.0</code> je <code>192.168.1.0</code>. To je adresa sítě, ne počítač. Na zařízení se nepřiděluje.</p>
+      <p>Úplně poslední adresa v síti je broadcast, zpráva všem v té síti. U <code>/24</code> je to <code>192.168.1.255</code>. Taky se nepřiděluje počítači. Mezi tím, <code>.1</code> až <code>.254</code>, jsou použitelné adresy. Je jich 254, ne 256. Dvě sežrala síť a broadcast.</p>
+      <aside class="note warn">
+        <strong>Konvence, ne zákon</strong>
+        <p>Bráně se často dává první použitelná adresa, u nás <code>192.168.1.1</code>. Může to být klidně <code>.254</code>. Rozhoduje to, co je napsané v konfiguraci, ne učebnice. Všechna zařízení v jedné síti musí mít stejnou masku a bránu, která v té síti opravdu je.</p>
+      </aside>
+
+      <h2>Kalkulačka</h2>
+      <p>Napiš adresu a prefix. Uvidíš síť, broadcast, rozsah a jestli je adresa soukromá. Binární řádek má síťové bity zeleně a hostitelské okrově.</p>
+      <form class="tool" data-tool="ip">
+        <label>IP adresa<input name="ip" value="192.168.1.10" inputmode="decimal" autocomplete="off"></label>
+        <label>Prefix<input name="prefix" type="number" min="0" max="32" value="24"></label>
+        <button type="submit">Spočítat</button>
+        <div class="tool-out" role="status"></div>
+      </form>
+      <p>Až budeš v kapitole o subnettingu, vrať se sem a zkus <code>192.168.10.77/26</code>. Síť vyjde <code>192.168.10.64</code>. To je celý trik těch písemek.</p>
+
+      <h2>Brána a DNS jsou dvě různé otázky</h2>
+      <p>Počítač potřebuje od sítě obvykle čtyři věci. Dostane je ručně, nebo z DHCP:</p>
+      <ol>
+        <li>svoji IP,</li>
+        <li>masku,</li>
+        <li>výchozí bránu,</li>
+        <li>adresu DNS serveru.</li>
+      </ol>
+      <p><strong>Brána</strong> řeší, kam poslat paket, který není v tvé síti. Je to IP routeru.</p>
+      <p><strong>DNS</strong> řeší, jaká IP patří ke jménu <code>seznam.cz</code>. Bez DNS bys musel znát čísla nazpaměť. DNS paket taky někam posíláš, takže když nemáš bránu a DNS je mimo tvou síť, nepřeložíš ani jméno.</p>
+      <p>Na Windows to ukáže <code>ipconfig /all</code>. Hledej IPv4 Address, Subnet Mask, Default Gateway a DNS Servers. Na Ciscu je protějšek <code>show ip interface brief</code> plus <code>show ip route</code>.</p>
+
+      <h2>Soukromé, veřejné a divné adresy</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rozsah</th><th>K čemu je</th></tr></thead>
+          <tbody>
+            <tr><td><code>10.0.0.0/8</code></td><td>Soukromá. Ve škole, ve firmě, doma. Na internetu se nesměruje.</td></tr>
+            <tr><td><code>172.16.0.0/12</code></td><td>Soukromá. Pozor, je to 172.16 až 172.31, ne celé 172.</td></tr>
+            <tr><td><code>192.168.0.0/16</code></td><td>Soukromá. Domácí routery ji milují. 192.168.1.0 je její kousek.</td></tr>
+            <tr><td><code>127.0.0.0/8</code></td><td>Loopback. <code>127.0.0.1</code> jsi ty sám. Ping na ni zkouší, jestli vůbec žije síťová vrstva v počítači. Na kabel nejde.</td></tr>
+            <tr><td><code>169.254.0.0/16</code></td><td>APIPA. Windows si ji vymyslí, když DHCP neodpoví. S internetem se nebaví. Vidíš-li 169.254, adresa nepřišla.</td></tr>
+            <tr><td><code>224.0.0.0/4</code></td><td>Multicast. Jedna zpráva vybrané skupině, ne jednomu a ne všem.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Soukromá adresa ven z domu nepatří. Router ji na hranici vymění za veřejnou. Tomu se říká NAT a je v kapitole o protokolech. Proto může mít soused taky <code>192.168.1.10</code> a svět se nehádá. Venku jste schovaní za dvěma různými veřejnými adresami.</p>
+
+      <h2>Třídy A, B, C</h2>
+      <p>Kdysi se velikost sítě poznala podle prvního čísla. 1 až 126 bylo A a maska <code>/8</code>. 128 až 191 bylo B a <code>/16</code>. 192 až 223 bylo C a <code>/24</code>. Dneska se sítě krájí prefixem jakkoli, třeba <code>192.168.5.0/27</code>. Říká se tomu CIDR. Třídu zmiň, když se na ni učitel ptá, a hned řekni, že v provozu rozhoduje prefix, ne první bajt.</p>
+
+      <h2 id="ipv6">IPv6 v jedné obrazovce</h2>
+      <p>IPv4 adres je málo, proto existuje IPv6. Má 128 bitů a píše se v šestnáctkové soustavě, osm skupin. Nuly se smí jednou stáhnout na <code>::</code>. <code>2001:db8::1</code> je dokumentační příklad, klidně ho používej v sešitě.</p>
+      <ul>
+        <li>Na lokální síti je skoro vždy prefix <code>/64</code>.</li>
+        <li>Adresa začínající <code>fe80::</code> je link-local. Platí jen na tom jednom drátě a síťovka ji má, i když nic nenastavíš.</li>
+        <li>Počítač si globální adresu často složí sám z ohlášení routeru. Tomu se říká SLAAC. DHCP pro IPv6 existuje taky, není povinné na každou síť.</li>
+      </ul>
+      <p>Na CCNA 1 to přijde. Na běžnou maturitu stačí: je delší, hexadecimální, má /64, řeší nedostatek IPv4, a ping na IPv6 se v příkazové řádce píše taky <code>ping</code>, jen s tou dlouhou adresou.</p>
+
+      <aside class="note remember">
+        <strong>Zapamatuj si</strong>
+        <p>IP je adresa rozhraní. Maska určí, která část je síť. Stejná síť = mluvím napřímo. Jiná síť = jdu na bránu. DNS překládá jména na IP. 192.168, 10 a 172.16–31 jsou soukromé a ven jdou jen přes NAT.</p>
+      </aside>
+    </article>
+  </main>
+  <script src="js/ipmath.js"></script>
+  <script src="js/site.js?v=8"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

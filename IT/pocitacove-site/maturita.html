@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jak odpovědět u tabule · Počítačové sítě</title>
+  <meta name="description" content="Kostra ústní odpovědi z počítačových sítí a odškrtávací seznam okruhů k maturitě.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("psi-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+    <link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <article>
+      <p class="here" aria-label="Pořadí kapitoly"></p>
+      <p class="back"><a href="index.html">Rozcestník</a></p>
+      <p class="kicker">Maturita</p>
+      <h1>U tabule vyhraj krátkou odpovědí s příkladem.</h1>
+      <p class="lede">Komise nechce slyšet celý NetAcad. Chce poznat, že víš, co ta věc dělá, umíš k ní příklad ze školy a neztratíš se, když se zeptají „a jak bys to poznal“. Okruhy se školou od školy liší. Tohle je jádro, které se opakuje skoro všude. Seznam vašeho učitele má přednost.</p>
+
+      <h2>Kostra, která sedí na skoro každou otázku</h2>
+      <ol>
+        <li><strong>Jedna věta, co to je.</strong> Bez úvodu o historii internetu.</li>
+        <li><strong>K čemu to je u vás ve škole.</strong> Učebna, brána, tiskárna, wifi.</li>
+        <li><strong>Čím se to liší od podobné věci.</strong> Switch od routeru, TCP od UDP, soukromá od veřejné.</li>
+        <li><strong>Jak se to ověří.</strong> Ping, ipconfig, show ip interface brief, barva kabelu.</li>
+        <li>Pak teprve zkratka, číslo portu nebo příkaz, když se hodí. Nezačínej zkratkou.</li>
+      </ol>
+
+      <h2>Čtyři odpovědi, ať slyšíš rytmus</h2>
+      <h3>Co je směrovač a čím se liší od přepínače?</h3>
+      <p>Přepínač spojuje zařízení v jedné síti a rozhoduje podle MAC adresy. Směrovač spojuje různé sítě a rozhoduje podle IP adresy. Ve škole je switch v učebně a router je krabice, jejíž adresa je na počítačích vyplněná jako výchozí brána. Poznám to tak, že ping na bránu zkouší router a ping na spolužáka ve stejné síti switch. Broadcast switch přeposílá, router ne.</p>
+      <h3>K čemu je maska?</h3>
+      <p>Maska říká, která část IP adresy je síť a která je zařízení. U 255.255.255.0, tedy /24, jsou síť první tři čísla. Dva počítače se stejnou sítí si posílají rámce napřímo, jinak jde paket na bránu. U 192.168.1.10/24 je síť 192.168.1.0 a broadcast 192.168.1.255. Na tyhle dvě adresy se počítač nedává.</p>
+      <h3>Co se stane, když v prohlížeči otevřu web?</h3>
+      <p>Jméno se přeloží přes DNS na IP. Když cíl není v mé síti, rámec dostane MAC adresu brány, tu si počítač zjistí přes ARP. Switch rámec přepne k routeru. Router podle IP vybere další skok a na hranici školy NAT přepíše soukromou adresu na veřejnou. Až znám IP, otevře se TCP na port 443 a přes něj jede HTTPS.</p>
+      <h3>Nejde internet, co uděláš?</h3>
+      <p>Jdu od kabelu nahoru. Svítí linka. <code>ipconfig</code> ukáže adresu, masku, bránu a DNS, ne 169.254. Ping na bránu. Ping na 8.8.8.8. <code>nslookup</code> na jméno, které chci otevřít. Když jede ping na IP a nejede jméno, je to DNS. Když nejde ani brána, je to moje síť, ne „celý internet“.</p>
+
+      <h2>Odškrtni, co umíš říct nahlas</h2>
+      <p>Políčko zaškrtni, až to zvládneš někomu říct bez papíru. Prohlížeč si to pamatuje jen v tomhle počítači. Hotovo: <strong class="count" data-count>0</strong></p>
+      <ul class="checks" data-tool="checklist">
+        <li><label><input type="checkbox" data-id="sit"> Síť, LAN, WAN a topologie hvězda a strom.</label></li>
+        <li><label><input type="checkbox" data-id="hw"> Aktivní a pasivní prvek. Switch, router, AP, modem, firewall, a proč už ne hub.</label></li>
+        <li><label><input type="checkbox" data-id="domeny"> Kolizní doména a broadcast doména.</label></li>
+        <li><label><input type="checkbox" data-id="osi"> Sedm vrstev OSI, ke každé příklad, a čtyři vrstvy TCP/IP.</label></li>
+        <li><label><input type="checkbox" data-id="pdu"> Zapouzdření: data, segment, paket, rámec, bity.</label></li>
+        <li><label><input type="checkbox" data-id="mac"> MAC versus IP a k čemu je ARP.</label></li>
+        <li><label><input type="checkbox" data-id="ip"> IPv4, maska, prefix, adresa sítě, broadcast, použitelné adresy.</label></li>
+        <li><label><input type="checkbox" data-id="soukr"> Soukromé rozsahy, veřejná adresa, loopback, 169.254.</label></li>
+        <li><label><input type="checkbox" data-id="sub"> Umím rozdělit /24 na čtyři /26 a říct bránu každé učebny.</label></li>
+        <li><label><input type="checkbox" data-id="brana"> Výchozí brána a proč cesta musí existovat i zpátky.</label></li>
+        <li><label><input type="checkbox" data-id="tabulka"> Směrovací tabulka: C, S, výchozí cesta, nejdelší prefix.</label></li>
+        <li><label><input type="checkbox" data-id="vlan"> VLAN, access, trunk. Mezi VLAN směruje router.</label></li>
+        <li><label><input type="checkbox" data-id="stp"> K čemu je Spanning Tree.</label></li>
+        <li><label><input type="checkbox" data-id="tcp"> TCP versus UDP a aspoň porty 22, 53, 67, 80, 443.</label></li>
+        <li><label><input type="checkbox" data-id="dhcp"> DHCP jako DORA a co je v nabídce za údaje.</label></li>
+        <li><label><input type="checkbox" data-id="dns"> DNS a čím se liší od brány.</label></li>
+        <li><label><input type="checkbox" data-id="nat"> NAT, proč 192.168.1.10 nejde použít na internetu.</label></li>
+        <li><label><input type="checkbox" data-id="wifi"> SSID, rozdíl 2,4 a 5 GHz, WPA2 nebo WPA3.</label></li>
+        <li><label><input type="checkbox" data-id="bezp"> Firewall, k čemu je ACL, proč SSH a ne Telnet, proč HTTPS.</label></li>
+        <li><label><input type="checkbox" data-id="diag"> ipconfig, ping, tracert, nslookup. Co která závada ukáže.</label></li>
+        <li><label><input type="checkbox" data-id="ios"> Výzvy IOS, no shutdown, show ip interface brief, uložení konfigurace.</label></li>
+        <li><label><input type="checkbox" data-id="pt"> V Packet Traceru sám postavím lab 1 i lab 2 a ping projde.</label></li>
+      </ul>
+
+      <aside class="note exam">
+        <strong>Když otázku neznáš</strong>
+        <p>Řekni, co z ní poznáváš, a zařaď to do vrstvy nebo do krabičky. „Tohle zní jako směrování, tedy IP, vrstva 3, rozhoduje router.“ I půlka s poctivým zařazením je víc než ticho nebo vymyšlený port. Nevymýšlej číslo, které si nejsi jistý. Řekni, že bys ho ověřil v dokumentaci nebo v <code>?</code> na zařízení.</p>
+      </aside>
+    </article>
+  </main>
+  <script src="js/ipmath.js"></script>
+  <script src="js/site.js?v=8"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

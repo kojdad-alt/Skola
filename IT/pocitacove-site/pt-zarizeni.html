@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Všechna zařízení v Packet Traceru · Počítačové sítě</title>
+  <meta name="description" content="Packet Tracer 9: routery, switche, moduly, kabely, servery, cloud a jak poznat jméno portu.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("psi-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+    <link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <article>
+      <p class="here" aria-label="Pořadí kapitoly"></p>
+      <p class="back"><a href="index.html">Rozcestník</a></p>
+      <p class="kicker">Packet Tracer 9</p>
+      <h1>Každá ikona dole je jiná práce. Jméno portu si nenuť z hlavy.</h1>
+      <p class="lede">Dva první laby, ping na switchi a ping přes router, jsou v <a href="packet-tracer.html">návodu od nuly</a>. Tahle kapitola je zbytek simulátoru: co která kategorie znamená, čím se liší routery a switche, jak se strká modul, a proč sériový kabel bez hodin mlčí. Seznam ikon se mezi verzemi PT drobně mění. Když tu nějaký model nevidíš v nabídce, neskončil svět, Cisco ho ze simulátoru sundalo. Postup, jak přečíst porty, je stejný.</p>
+
+      <h2>Jak je okno rozdělené</h2>
+      <ul>
+        <li><strong>Logical</strong> nahoře je ta bílá plocha s ikonami. Tady stavíš skoro každý školní lab.</li>
+        <li><strong>Physical</strong> je město, budova, rozvaděč, rack a stůl. Zařízení se dá přetáhnout do racku. Mezi městy se simuluje delší linka. Na první semestr to nepotřebuješ.</li>
+        <li><strong>Dole vlevo</strong> jsou kategorie: Network Devices, End Devices, Components, Connections, Miscellaneous, a v novějších verzích i IoT a Security.</li>
+        <li><strong>Po kliknutí na zařízení</strong> se otevře okno. Physical je železo a moduly. Config je klikací IOS, na učení příkazů ho nech být. CLI je opravdová řádka. Desktop mají jen koncová zařízení. Services má server. Attributes jsou popisky.</li>
+        <li><strong>Realtime</strong> vpravo nahoře je normální čas. <strong>Simulation</strong> je krok za krokem, jeden paket jako obálka.</li>
+        <li>Horní ikony jsou výběr (šipka), lupa na prozkoumání, smazání, kopírování a šipky zpět. Klávesa Delete smaže označené. Esc zruší režim pokládání, když pořád dokola sázíš další PC.</li>
+      </ul>
+
+      <h2>Jediný spolehlivý způsob, jak poznat porty</h2>
+      <p>Modelů je víc a každý má jiné jméno rozhraní. Neopisuj <code>GigabitEthernet0/0</code> z návodu, když máš v síti jinou ikonu. Uděláš tohle:</p>
+      <ol>
+        <li>Najet myší na port na obrázku zařízení. PT ukáže jméno, třeba GigabitEthernet0/0/0.</li>
+        <li>V CLI napsat <code>show ip interface brief</code>. Sloupec Interface je jediná pravda.</li>
+        <li><code>show version</code> řekne model, když už nevíš, cos položil.</li>
+      </ol>
+      <p>Pravidlo, které sedí na všechno, co v PT potkáš. Tři čísla, <code>GigabitEthernet0/0/0</code>, jsou novější ISR řady 4000. Dvě čísla, <code>GigabitEthernet0/0</code>, jsou starší ISR řady 1900 a 2900. <code>FastEthernet0/1</code> na switchi je číslo zásuvky, ne styl routeru. <code>Serial0/0/0</code> existuje, až když v Physical přibyde sériový modul. Bez modulu ten příkaz skončí chybou a ty budeš hledat překlep, který není.</p>
+
+      <h2>Routery</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Model v PT</th><th>Co od něj čekat</th><th>Kdy ho vzít</th></tr></thead>
+          <tbody>
+            <tr><td>4331</td><td>ISR 4000. Měděné porty bývají Gi0/0/0 a Gi0/0/1. Další slot může být optika a bez modulu nejde. Sériový port sám od sebe nemá.</td><td>Výchozí volba pro nové laby. Návod v <a href="packet-tracer.html">prvním router labu</a> je psaný na něj.</td></tr>
+            <tr><td>4321</td><td>Menší bratr 4331. Taky jména se třemi čísly, Gi0/0/0 a Gi0/0/1. Míň slotů na moduly.</td><td>Když zadání říká 4321. Příkazy jsou stejné jako na 4331, liší se jen to, co Physical dovolí přistrčit.</td></tr>
+            <tr><td>2911</td><td>Tři gigabitové porty Gi0/0, Gi0/1 a Gi0/2. Dvě čísla, ne tři. Slot HWIC na sériový modul.</td><td>Starší školní návody. Když do 4331 vložíš příkaz Gi0/0, IOS ho nezná.</td></tr>
+            <tr><td>2901</td><td>Gi0/0 a Gi0/1, sloty HWIC. Slabší než 2911, stejný styl jmen.</td><td>Když má lab dva porty a nechce třetí.</td></tr>
+            <tr><td>1941</td><td>Malý router, Gi0/0 a Gi0/1, slot na HWIC.</td><td>Pobočka s jednou LAN a jedním spojem ven, nebo sériová linka po doplnění modulu.</td></tr>
+            <tr><td>1841, 2621XM, 2811</td><td>Ještě starší. FastEthernet místo GigabitEthernet, moduly typu WIC. V PT 9 už některé z nich v seznamu nejsou.</td><td>Jen když odevzdáváš starý .pkt, který je na nich postavený. Do nového labu ber 1941 nebo 2911 a přepiš jména portů podle show ip interface brief.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Router po zapnutí nemá na portech IP a porty jsou vypnuté. Dokud není <code>no shutdown</code> a kabel, trojúhelník zůstane červený nebo oranžový. Průvodce při prvním CLI odklikni <code>no</code>.</p>
+
+      <h2>Switche a věci, které vypadají jako switch</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Model</th><th>Co umí</th><th>Porty</th></tr></thead>
+          <tbody>
+            <tr><td>2960-24TT</td><td>Čistá vrstva 2. VLAN, trunk, STP, EtherChannel, port security. Nesměruje. Příkaz <code>ip routing</code> na něm není.</td><td>FastEthernet0/1 až 0/24 a dva gigabitové uplinky GigabitEthernet0/1 a 0/2. Do uplinku zapoj router nebo jiný switch.</td></tr>
+            <tr><td>3560-24PS</td><td>Vrstva 3. Umí všechno co 2960 a navíc <code>ip routing</code> a <code>interface vlan</code>, takže zvládne inter-VLAN bez routeru na hůlce. Porty umí PoE, v PT to poznáš podle toho, že na nich ožije IP telefon.</td><td>FastEthernet0/1 až 0/24 a gigabitové uplinky. Než začne směrovat, musíš napsat <code>ip routing</code>.</td></tr>
+            <tr><td>3650</td><td>Novější vícevrstvý switch, gigabitové porty. Když ho v seznamu nemáš, 3560 v labu udělá stejnou práci.</td><td>GigabitEthernet1/0/1 a dál. Všimni si jedničky na začátku. To není Gi0/1.</td></tr>
+            <tr><td>2950</td><td>Starý L2 switch. Míň příkazů, jiný STP. V nových PT často chybí.</td><td>FastEthernet. Ber 2960, pokud zadání netrvá na 2950.</td></tr>
+            <tr><td>Hub-PT</td><td>Vrstva 1. Všechno, co přiletí, pošle na všechny porty. Jedna kolizní doména. Na ukázku, proč se hub přestal používat.</td><td>Nemá MAC tabulku a nemá CLI, které bys chtěl konfigurovat.</td></tr>
+            <tr><td>Repeater</td><td>Ještě hloupější. Prodlužuje jeden segment, nic nefiltruje.</td><td>V labu ho skoro nepotkáš.</td></tr>
+            <tr><td>Bridge</td><td>Starý dvouportový předchůdce switche. Odděluje kolizní domény, jinak je to muzeum.</td><td>Nepoužívej ho místo 2960.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Port switche k počítači je po zapnutí nahoře sám od sebe. Nemusíš psát <code>no shutdown</code>, pokud ho někdo předtím nevypnul. Oranžová chvíli po propojení dvou switchů je STP, ne chyba. Červená je špatný kabel nebo vypnutý port.</p>
+
+      <h2>Bezdrát, firewall a „router z domova“</h2>
+      <ul>
+        <li><strong>Access Point-PT</strong> je jen most z wifi na kabel. Sám nedělá DHCP ani NAT. Musí viset na switchi ve správné VLAN a adresy rozdává router nebo server.</li>
+        <li><strong>WLC</strong>, kontrolér, řídí víc lightweight AP. Lab je zdlouhavý, princip je v <a href="ccna2.html">CCNA 2</a>. AP a kontrolér musí být ve správné VLAN, jinak se AP nikdy nepřihlásí.</li>
+        <li><strong>Home Router</strong>, v PT často WRT300N, je ta krabice z bytu. V jednom těle má router, malý switch, wifi, NAT a DHCP. Internetový port patří směrem ven, LAN porty k počítačům. Nastavuje se webem z Desktopu připojeného PC, ne klasickým IOSem. Výchozí adresu si přečti v GUI, nenuť si 192.168.1.1, některé verze mají 192.168.0.1.</li>
+        <li><strong>ASA</strong> je firewall. Vypadá jako router a není to IOS. Příkazy z routeru do něj patřit nebudou, má vlastní jazyk a úrovně zabezpečení rozhraní. Na CCNA stačí vědět, že to je firewall. Když lab ASA výslovně nezadává, nepokládej ho.</li>
+      </ul>
+
+      <h2>Koncová zařízení a servery</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ikona</th><th>K čemu v labu je</th></tr></thead>
+          <tbody>
+            <tr><td>PC-PT</td><td>Desktop, IP Configuration, Command Prompt. Výchozí je jen drátová karta. Wifi umí, až když mu v Physical přidáš bezdrátovou kartu. Nejdřív vypni napájení na obrázku šasi, přetáhni modul, zapni.</td></tr>
+            <tr><td>Laptop-PT</td><td>Totéž co PC, jen se v Physical snadněji přepíná drát a wifi. Když má jet na AP, vypni FastEthernet a zapni bezdrátovou kartu, jinak budeš nastavovat adresu na špatném rozhraní.</td></tr>
+            <tr><td>Server-PT</td><td>Počítač se záložkou Services. Zapneš na něm HTTP, DHCP, DNS, poštu, FTP, NTP nebo AAA. Služba poslouchá jen na IP, kterou má server opravdu nastavenou. DNS záznam bez IP serveru ve správné síti nic nepřeloží.</td></tr>
+            <tr><td>Printer</td><td>Koncové zařízení s IP. Na ukázku, že tiskárna je hostitel jako PC.</td></tr>
+            <tr><td>IP Phone</td><td>Chce switch s PoE, tedy 3560, a často hlasovou VLAN. Bez PoE se nezapne.</td></tr>
+            <tr><td>Tablet, smartphone, Wireless End Device</td><td>Rovnou wifi. SSID a zabezpečení musí sedět s AP. Adresu berou z DHCP, nebo jim ji napiš ručně ve stejném rozsahu jako má LAN.</td></tr>
+            <tr><td>IoT věci, MCU, senzory</td><td>V novějších PT jsou, na CCNA je nepotřebuješ. Registrují se k IoT serveru. Když na ně zadání nesahá, nesahej na ně taky.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Server jako DHCP: Services, DHCP, vypni službu, nastav pool, bránu a DNS, zapni službu. Rozhraní serveru musí mít statickou IP v té samé síti, třeba 192.168.1.10, a pool musí být 192.168.1.0. Když server dostane adresu sám z DHCP, vznikne kruh a lab se rozbije.</p>
+      <p>Server jako DNS: Services, DNS, záznam jména a IP. Klienti musí mít v IP Configuration toho serveru jako DNS, ne 8.8.8.8, pokud jsi osm osmiček nikde nepostavil. 8.8.8.8 v uzavřeném labu bez cesty ven nepřeloží nic.</p>
+
+      <h2>Cloud, DSL, kabel</h2>
+      <p>Cloud-PT propojuje WAN, když nechceš táhnout jeden sériový kabel napřímo. Uvnitř cloudu se v Config napáruje levý port na pravý, třeba Serial0 na Serial1. Bez toho páru je cloud díra do nikam a routery se nevidí. DSL modem a cable modem patří mezi domácí router a cloud, když lab simuluje přípojku. Kabel mezi modemem a cloudem bývá telefonní nebo koaxiální, blesk ho vybere sám.</p>
+
+      <h2>Moduly, bez kterých polovina zadání nejde</h2>
+      <p>Prázdný slot na routeru není rozbitý port. Je prázdný. Modul se přidává takhle:</p>
+      <ol>
+        <li>Klik na router, záložka Physical.</li>
+        <li>Vypni napájení vypínačem na obrázku šasi. Dokud svítí, PT modul nenechá zasunout.</li>
+        <li>Vlevo vyber modul a přetáhni ho do prázdného slotu, který ho rozměrem přijme. HWIC patří do HWIC slotu, NIM do NIM slotu na řadě 4000. Modul z 2911 do 4331 nepasuje.</li>
+        <li>Zapni napájení. Router naběhne znovu a v CLI se objeví nová rozhraní.</li>
+      </ol>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Modul</th><th>Kam</th><th>Co vznikne</th></tr></thead>
+          <tbody>
+            <tr><td>HWIC-2T</td><td>1941, 2901, 2911</td><td>Dva sériové porty, typicky Serial0/0/0 a Serial0/0/1. Čísla se posunou, když ho dáš do druhého slotu.</td></tr>
+            <tr><td>NIM-2T</td><td>4321, 4331</td><td>Sériové porty ve stylu řady 4000. Jméno si ověř show ip interface brief, ať netipuješ slot.</td></tr>
+            <tr><td>WIC-1T, WIC-2T</td><td>staré 1841 a 2600</td><td>Jeden nebo dva sériové porty. V PT 9 už často není ani šasi, do kterého pasují.</td></tr>
+            <tr><td>HWIC s dalším Ethernetem</td><td>ISR G2</td><td>Další gigabit nebo fast ethernet, když ti dva porty nestačí.</td></tr>
+            <tr><td>Bezdrátová karta do PC</td><td>PC-PT, při vypnutém napájení</td><td>Nové rozhraní ve IP Configuration. Bez něj PC na AP nedosáhne, i když AP stojí vedle.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Kabely, celá nabídka Connections</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ikona</th><th>Kdy</th></tr></thead>
+          <tbody>
+            <tr><td>Blesk, Automatically Choose</td><td>Výchozí volba. Mezi PC a switchem, switchem a routerem, switchem a switchem. Když zůstane červená, teprve řeš konkrétní kabel.</td></tr>
+            <tr><td>Měď plná, straight-through</td><td>Různé typy zařízení. PC do switche, router do switche.</td></tr>
+            <tr><td>Měď čárkovaná, crossover</td><td>Stejný typ se stejným, když auto-MDIX chybí. PC přímo do routeru, switch do switche na starém modelu. Na 2960 to většinou zachrání i přímý kabel.</td></tr>
+            <tr><td>Konzole, světle modrá</td><td>Správa. Z PC z portu RS-232 do konzole routeru nebo switche. Pak Desktop, Terminal. Po tomhle kabelu nejedou pingy uživatelů. Když jím spojíš dva ethernetové porty, nejde to a PT ti to nedovolí nebo linka nesvítí.</td></tr>
+            <tr><td>Optika</td><td>Jen mezi optickými porty, uplinky a SFP. Do RJ-45 ji nestrčíš.</td></tr>
+            <tr><td>Serial DCE</td><td>Konec, který dává hodiny. Na tomhle routeru pak musí být <code>clock rate</code>. V PT je na kabelu u DCE značka hodin.</td></tr>
+            <tr><td>Serial DTE</td><td>Druhý konec stejné sériové linky. Hodiny nedává. IP ano, clock rate ne.</td></tr>
+            <tr><td>Telefon, koax, USB</td><td>DSL modem, cable modem, občas propojení k PC. Blesk je vybere, když klikneš na správný druh portu.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Automaticky vybraný kabel se dá smazat a nahradit. Barvy: zelená je data mohou téct, oranžová je přechod (STP, nebo port ještě nabíhá), červená je vrstva 1 down. Červená na routeru je skoro vždy chybějící <code>no shutdown</code> nebo špatný typ kabelu.</p>
+
+      <h2>Sériová linka, ať už se na ni zadání ptá</h2>
+      <p>Polož dva routery, do obou dej sériový modul, propoj je kabelem Serial DCE z první strany. Na DCE konci:</p>
+      <div class="code">
+        <div class="code-bar"><span>DCE, 10.0.0.1/30</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>interface Serial0/0/0
+ ip address 10.0.0.1 255.255.255.252
+ clock rate 64000
+ no shutdown</code></pre>
+      </div>
+      <p>Na druhé straně stejný interface, adresa <code>10.0.0.2</code>, maska <code>255.255.255.252</code>, <code>no shutdown</code>, a žádný clock rate. Když jsou hodiny na špatné straně, nebo chybí, <code>show ip interface brief</code> ukáže up a pod tím down. Fyzicky kabel je, takt není. Jméno Serial0/0/0 platí pro HWIC v prvním slotu. Po <code>show ip interface brief</code> ho případně přepiš.</p>
+      <p>HDLC je výchozí a mezi dvěma Ciscami v PT funguje bez příkazu. PPP se přidává, až když to zadání říká, příkazy jsou v <a href="ccna3.html">CCNA 3</a>. Obě strany musí mít encapsulation stejné.</p>
+
+      <h2>Simulation, pořádně</h2>
+      <ol>
+        <li>Přepni na Simulation. Dole se objeví seznam událostí.</li>
+        <li>Edit Filters. Nech jen protokol, který řešíš. ICMP na ping, ARP když chceš vidět dotaz na MAC, DHCP na DORA, OSPF na hello, STP když tě mate oranžový port.</li>
+        <li>V Realtime nebo tady zadej ping. Obálka je PDU. Barva rozliší protokol.</li>
+        <li>Capture / Forward posune simulaci o jeden krok. Auto Capture / Play to pustí samo.</li>
+        <li>Klik na obálku otevře vrstvy. U každé je, jestli zařízení zprávu přijalo, zahodilo, a proč. „No route“ je směrovací tabulka. „Failed“ na ARP znamená, že se nikdo neozval, tedy špatná VLAN, špatná síť, nebo vypnutý port.</li>
+        <li>Reset Simulation smaže rozdělané obálky, síť samotnou nemaže.</li>
+      </ol>
+      <p>V realtime toho za vteřinu proletí víc, než simulation stíhá ukazovat. Proto se filtruje. STP a CDP jedou pořád a bez filtru zahltí seznam dřív, než uvidíš svůj ping.</p>
+
+      <h2>Soubory</h2>
+      <ul>
+        <li><code>.pkt</code> je tvoje síť. File, Save. Bez toho je práce jen v paměti programu.</li>
+        <li><code>.pka</code> je školní aktivita. Má zadání, někdy zamčené prvky a procenta. Procenta hlídají jen to, co autor napsal do kontroly: hostname, adresu, že ping prošel. Síť může fungovat a procenta stát, protože chybí description, které zadání zmiňuje v poslední větě.</li>
+        <li>Hotové školní .pka s řešením nikam veřejně nedávej. Postup ano, jejich soubor ne.</li>
+      </ul>
+
+      <h2>Co Packet Tracer neumí, i když IOS ano</h2>
+      <p>Když příkaz skončí jako neznámý, nejdřív zkontroluj režim. <code>show</code> v <code>(config)#</code> chce <code>do show</code>. Když je režim správně a příkaz pořád neexistuje, simulátor tu funkci nemá. Reálný router ji mít může. V PT jde spolehlivě to, co je v CCNA: VLAN, STP, EtherChannel, statické cesty, OSPF v jedné oblasti, ACL, NAT, DHCP, HSRP, základní wifi. Celé ASA, celé MPLS, produkční QoS a novější syntaxe z CCNP tam často nejsou. To není tvoje chyba v opisu.</p>
+      <aside class="note remember">
+        <strong>Zapamatuj si</strong>
+        <p>Nejdřív <code>show ip interface brief</code>, pak teprve opisuj příkazy z návodu. 4331 má tři čísla v názvu portu, 2911 dvě. 2960 jen přepíná, 3560 umí i směrovat, když zapneš <code>ip routing</code>. Sériový port vznikne modulem a hodiny dává jen DCE. Server má služby až po zapnutí v záložce Services a musí mít vlastní statickou IP. Zelená je hotovo, oranžová často STP, červená je vrstva 1 nebo vypnutý port.</p>
+      </aside>
+    </article>
+  </main>
+  <script src="js/ipmath.js"></script>
+  <script src="js/site.js?v=8"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

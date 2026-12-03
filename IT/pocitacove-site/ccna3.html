@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CCNA 3, modul po modulu · Počítačové sítě</title>
+  <meta name="description" content="CCNA 3 Enterprise Networking, Security and Automation: OSPF, ACL, NAT, WAN, VPN, QoS, správa, návrh a automatizace.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("psi-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+    <link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <article>
+      <p class="here" aria-label="Pořadí kapitoly"></p>
+      <p class="back"><a href="index.html">Rozcestník</a></p>
+      <p class="kicker">CCNA 3 · Enterprise Networking, Security, and Automation</p>
+      <h1>Trojka je síť, kterou už nespravuješ po jednom kabelu z hlavy.</h1>
+      <p class="lede">Routery si cesty řeknou samy, na hranici se překládá adresa a filtruje provoz, a někdo chce vědět, co síť dělá, i když u ní nesedí. Pořád je to IP, maska a next hop. Jen je toho víc a část se píše jednou, ne na každém routeru zvlášť.</p>
+
+      <h2>1 a 2. OSPF v jedné oblasti</h2>
+      <p>OSPF je link-state. Router neposílá jen „jsem tady a znám tuhle síť“ jako staré protokoly. Posílá popis svých spojů, každý si z toho postaví stejnou mapu a spočítá nejkratší cesty. V CCNA je jedna oblast, oblast 0. Číslo procesu v příkazu <code>router ospf 1</code> je lokální a mezi sousedy se shodovat nemusí. Shodovat se musí oblast na společném spoji, maska a časy hello.</p>
+      <p>Router ID je jméno routeru ve tvaru IP. Bere se ručně zadané, jinak nejvyšší IP na loopbacku, jinak nejvyšší IP na běžném portu. Když ho změníš, sousedství se přepočítá až po <code>clear ip ospf process</code>. V labu ho piš ručně, ať se nemění, když přidáš port.</p>
+      <p>Na Ethernetu se volí DR a BDR, dva routery, které si s ostatními vyměňují mapu, ať nemluví každý s každým. Vyhrává vyšší priorita rozhraní, výchozí je 1. Nula znamená „nechci být DR“. Při shodě vyhrává vyšší router ID. Dva obyčejní sousedé, kterým se říká DROther, spolu zůstanou ve stavu 2-Way. To není porucha. Full mají s DR a s BDR. Na spoji, který je jen mezi dvěma routery, se DR nevolí, když je rozhraní point-to-point.</p>
+      <p>Hello na Ethernetu chodí každých 10 sekund, za mrtvého se soused prohlásí po 40. Když se časy liší, sousedství nevznikne. Cena cesty je referenční šířka dělená rychlostí portu. Výchozí reference je 100 Mb/s, takže FastEthernet má cenu 1 a Gigabit taky 1, protože se to zaokrouhlí. Gigabit pak není „lepší“ a můžeš se divit, kudy OSPF jezdí. Oprava je zvednout referenci na tisíc, tedy na gigabit:</p>
+      <div class="code">
+        <div class="code-bar"><span>jedna oblast, LAN je pasivní, ať na ní nelítají hello</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>router ospf 1
+ router-id 1.1.1.1
+ auto-cost reference-bandwidth 1000
+ passive-interface GigabitEthernet0/0/0
+ network 192.168.1.0 0.0.0.255 area 0
+ network 10.0.0.0 0.0.0.3 area 0
+ default-information originate</code></pre>
+      </div>
+      <p>Wildcard je obrácená maska. /24 je <code>0.0.0.255</code>, /30 je <code>0.0.0.3</code>. <code>passive-interface</code> na portu do učebny znamená: síť do OSPF ohlaš, ale nehledej tam souseda. <code>default-information originate</code> pošle dál výchozí cestu, ale jen když ji sám v tabulce máš. Kontrola: <code>show ip ospf neighbor</code> a <code>show ip route</code>, řádky s O. Když soused chybí, bývá to vypnutý port, jiná maska, jiná oblast, jiné hello, nebo ACL, které zahodilo protokol OSPF.</p>
+
+      <h2>3. Network Security Concepts</h2>
+      <p>Základ CIA je v <a href="ccna1.html">CCNA 1</a>. Trojka k tomu přidává vrstvy obrany. Nestačí jeden firewall na kraji. Port security je na zásuvce, VLAN oddělí uživatele, ACL řeší kdo s kým smí mluvit, šifrování řeší obsah, záloha řeší den, kdy disk odejde.</p>
+      <p>Firewall umí být stavový: pamatuje si, že spojení začalo zevnitř, a odpověď pustí. IDS provoz jen sleduje a hlásí. IPS ho umí i zastavit. Ani jedno nečte myšlenky. Šifrované HTTPS bez dalšího vybavení nevidí dovnitř, vidí jen odkud kam a na jaký port.</p>
+
+      <h2>4 a 5. ACL</h2>
+      <p>Seznam se čte shora dolů, první sedící řádek vyhrává, na konci je tiché zahodit všechno. Standardní filtruje jen zdroj a patří blízko cíle. Rozšířený filtruje zdroj, cíl, protokol a port a patří blízko zdroje, ať zbytečný provoz vůbec nejede přes síť. Čísla 1–99 jsou standardní, 100–199 rozšířené. Jméno je přehlednější než číslo a u rozšířeného seznamu se dá řádek smazat podle pořadí.</p>
+      <p>Wildcard: nula znamená „tento bit musí sedět“, jednička „je jedno“. Celá síť /24 je <code>0.0.0.255</code>. Jeden počítač je <code>0.0.0.0</code>, což se smí napsat jako <code>host 192.168.1.10</code>. Všichni jsou <code>any</code>.</p>
+      <div class="code">
+        <div class="code-bar"><span>z učebny jen web a DNS, směr in z pohledu routeru</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>ip access-list extended WEB
+ permit tcp 192.168.10.0 0.0.0.255 any eq 80
+ permit tcp 192.168.10.0 0.0.0.255 any eq 443
+ permit udp any any eq 53
+interface GigabitEthernet0/0/1
+ ip access-group WEB in</code></pre>
+      </div>
+      <p><code>in</code> znamená provoz, který do routeru tímhle portem vchází. <code>out</code> je provoz, který z routeru tímhle portem odchází. Na rozhraní smí být jeden IPv4 ACL na vstup a jeden na výstup. Druhý příkaz <code>ip access-group</code> stejným směrem ten první přepíše. Bez řádku pro DNS vypadá síť jako mrtvá, i když je web povolený, protože se nepřeloží jméno. V opravdové škole takhle krátký seznam utne poštu i aktualizace. U tabule vysvětli pořadí a implicitní deny, do cizí sítě to nevkládej naslepo.</p>
+      <p>Kontrola je <code>show access-lists</code> (u řádků naskakují počty shod) a <code>show ip interface</code>, kde je vidět, který seznam na portu visí. Když po zapnutí ACL přestane jít úplně všechno, chybí permit pro provoz, který jsi chtěl nechat, a tiché deny na konci se postaralo o zbytek.</p>
+
+      <h2>6. NAT</h2>
+      <p>Myšlenka PAT je v <a href="protokoly.html">protokolech</a>. Tady jsou čtyři názvy, které Cisco chce rozlišit, a tři druhy překladu.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Název</th><th>Příklad</th></tr></thead>
+          <tbody>
+            <tr><td>Inside local</td><td>soukromá adresa počítače, 192.168.1.10</td></tr>
+            <tr><td>Inside global</td><td>veřejná adresa, pod kterou je ten počítač vidět venku</td></tr>
+            <tr><td>Outside global</td><td>opravdová adresa serveru na internetu</td></tr>
+            <tr><td>Outside local</td><td>jak se ten server jeví zevnitř. Často stejná jako outside global.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Statický NAT je trvalý pár jedna ku jedné. Jeden vnitřní server má pořád stejnou veřejnou adresu, takže se na něj dá z venku cílit. Dynamický NAT má bazén veřejných adres a půjčuje je, jak přijdou vnitřní počítače. Když bazén dojde, další počítač ven nejde. PAT, v příkazu <code>overload</code>, používá jednu veřejnou adresu a rozlišuje počítače portem. To je domácí i školní router.</p>
+      <div class="code">
+        <div class="code-bar"><span>PAT, inside je učebna, outside je ven</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>access-list 1 permit 192.168.1.0 0.0.0.255
+interface GigabitEthernet0/0/1
+ ip nat inside
+interface GigabitEthernet0/0/0
+ ip nat outside
+ip nat inside source list 1 interface GigabitEthernet0/0/0 overload</code></pre>
+      </div>
+      <p>Bez <code>ip nat inside</code> a <code>ip nat outside</code> na správných portech se tabulka neplní a překlad „nejde“, i když je příkaz overload napsaný. Kontrola je <code>show ip nat translations</code> a <code>show ip nat statistics</code>. Překlad vznikne, až někdo opravdu pošle provoz ven. Prázdná tabulka před pingem není chyba.</p>
+
+      <h2>7. WAN</h2>
+      <p>WAN je spoj přes síť, kterou nevlastníš. Starý způsob je pronajatý okruh, v PT pořád sériový kabel mezi routery. Nový způsob je Ethernet od poskytovatele, nebo MPLS, kde poskytovatel vozí tvoje sítě přes svou páteř a ty vidíš jen svůj vstup.</p>
+      <p>Na sériové lince je výchozí zapouzdření Cisco HDLC. Druhá strana, která není Cisco, mu nerozumí. PPP je otevřené a umí i kontrolu hesla. Když jedna strana mluví HDLC a druhá PPP, linka fyzicky svítí a protokol zůstane down. Na straně DCE, v PT je to konec kabelu s hodinami, se navíc dává clock rate. Bez hodin sériová linka neběží.</p>
+      <div class="code">
+        <div class="code-bar"><span>PPP a hodiny jen na DCE</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>username R2 password cisco
+interface Serial0/0/0
+ encapsulation ppp
+ ppp authentication chap
+ ip address 10.0.0.1 255.255.255.252
+ clock rate 64000
+ no shutdown</code></pre>
+      </div>
+      <p>U CHAP je <code>username</code> jméno protějšího routeru, ne tvoje. On má u sebe username s tvým jménem. Hesla musí být stejná. Kdo je DCE, řekne <code>show controllers Serial0/0/0</code>.</p>
+      <p>Do domu a malé pobočky se WAN dělá i jinak. DSL jede po telefonním vedení, kabel po koaxiálu, optika je ethernetová přípojka, mobil je LTE nebo 5G. V Packet Traceru na to jsou DSL modem, cable modem a cloud. Cloud v PT není „internet jako firma“, je to černá skříňka, která propojí dvě sériové nebo DSL linky, ať nemusíš simulovat celého poskytovatele.</p>
+
+      <h2>8. VPN a IPsec</h2>
+      <p>VPN je šifrovaný tunel přes cizí síť. Site-to-site spojuje dvě pobočky, routery ho drží pořád. Remote access je notebook zaměstnance, který se připojí do firmy. GRE umí tunel, ale nešifruje. IPsec šifruje. Často jede IPsec přes GRE nebo sám.</p>
+      <p>IPsec dělá tři věci. Šifruje, ať to nikdo nepřečte. Hlídá, že se obsah cestou nezměnil. Ověří, že na druhém konci je opravdu ta druhá pobočka. Protokol ESP umí šifrování i kontrolu. AH umí jen kontrolu, proto se v praxi bere ESP. Než tunel vznikne, zařízení si vymění klíče přes IKE. Na CCNA se po tobě chce tenhle princip, ne postavit vlastní VPN z hlavy příkaz po příkazu.</p>
+
+      <h2>9. QoS</h2>
+      <p>Když je linka volná, QoS nic nezkazí ani nevylepší. Když je plná, rozhoduje, kdo počká. Čtyři věci, které provoz trápí: nedostatek šířky, zpoždění, jitter (kolísání zpoždění) a ztráta. Hlas a video nesnáší zpoždění a jitter. Soubor snese, že přijde později, ale nesnese ztrátu, tu si TCP doposílá.</p>
+      <p>Postup je pořád stejný. Provoz se roztřídí, označí se (na IP se to jmenuje DSCP, hlas má často značku EF), a ve frontě se označený bere dřív. Označení se má dělat co nejblíž zdroji, na hranici, které věříš. Dál už síť značce jen věří. QoS linku nezrychlí. Jen určí, čí pakety se zahodí první, když se nevejdou.</p>
+
+      <h2>10. Network Management</h2>
+      <p>Čtyři nástroje, kterými správce vidí síť, aniž by obcházel rack.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nástroj</th><th>K čemu</th><th>Příkaz, který stačí</th></tr></thead>
+          <tbody>
+            <tr><td>CDP</td><td>Cisco sousedé. Co je na druhém konci kabelu, jaký má port a model.</td><td><code>show cdp neighbors</code></td></tr>
+            <tr><td>LLDP</td><td>Totéž, ale i pro cizí výrobce. Na začátku se musí zapnout.</td><td><code>lldp run</code> a <code>show lldp neighbors</code></td></tr>
+            <tr><td>NTP</td><td>Stejný čas na všech zařízeních. Bez něj jsou logy k ničemu, protože každé hlásí jinou hodinu.</td><td><code>ntp server 192.168.1.1</code></td></tr>
+            <tr><td>Syslog</td><td>Hlášky se posílají na server, ne jen na konzoli. Závažnost 0 je nejhorší (emergency), 7 je debug. Warning je 4.</td><td><code>logging host 192.168.1.100</code></td></tr>
+            <tr><td>SNMP</td><td>Dohled se ptá zařízení na čísla: provoz, procesor, stav portu. Verze 2c má jen sdílené heslo, community. Verze 3 má uživatele a šifrování. Do sítě patří v3.</td><td>na CCNA stačí rozdíl v2c a v3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>CDP a LLDP na access portu k uživateli se často vypíná. Nemusí každý notebook vědět, jaký switch a jaký port za zásuvkou je. Vypnutí je <code>no cdp enable</code> na tom rozhraní.</p>
+
+      <h2>11. Network Design</h2>
+      <p>Hierarchie má tři patra. Access je učebna, switche, do kterých se zapojují lidé. Distribution je rozvaděč patra, kde se sbíhají access switche, dělají se VLAN a politika. Core je rychlá páteř mezi budovami, která už moc nerozhoduje, jen vozí. V menší škole se distribution a core slejí do jednoho patra a říká se tomu collapsed core.</p>
+      <p>Dobrý návrh má zálohu (dva switche, dva routery, EtherChannel nebo HSRP), dá se zvětšit bez překopání a provoz uživatelů nejezdí tam, kde nemá. Bezdrát je jen další access, ne obcházení celé hierarchie.</p>
+
+      <h2>12. Network Troubleshooting</h2>
+      <p>Tři způsoby, jak hledat. Odspodu: kabel, pak IP, pak aplikace. Shora: nejdřív prohlížeč, pak DNS, pak IP, pak kabel. Půlením: sáhneš doprostřed, ping na bránu, a podle toho jdeš výš nebo níž. U malé sítě je odspodu nejrychlejší, protože vrstva 3 bez vrstvy 1 nejede nikdy.</p>
+      <p>Pořadí, které se vejde na papír: světlo nebo <code>show ip interface brief</code>, pak <code>show vlan brief</code> když je to switch, pak <code>show ip route</code>, pak ping na next hop, pak ping na cíl, pak <code>traceroute</code>, a až nakonec jméno a aplikace. Dokumentace, tedy aspoň nakreslené adresy, je součást troubleshootingu. Bez ní hádáš.</p>
+
+      <h2>13. Network Virtualization</h2>
+      <p>Virtuální stroj je počítač běžící jako program na fyzickém serveru. Hypervisor typu 1 sedí přímo na železe, tak jedou servery ve firmě. Typ 2 sedí na běžném operačním systému, tak si doma pustíš druhý systém v okně. Pro síť je virtuální stroj další hostitel s vlastní MAC a IP.</p>
+      <p>Cloudové modely, které stačí umět přiřadit: IaaS půjčuje stroje a síť, operační systém je tvůj. PaaS půjčuje prostředí pro aplikaci, o systém se stará poskytovatel. SaaS je hotová aplikace, třeba pošta v prohlížeči. Síťově je to pořád něčí datacentrum a VPN nebo internetová přípojka k němu.</p>
+      <p>VRF je víc směrovacích tabulek v jednom routeru. Dvě školy na jednom železe se navzájem v tabulce nevidí. Na CCNA stačí vědět, že to existuje. Konfigurace VRF je už za hranou kurzu.</p>
+
+      <h2>14. Network Automation</h2>
+      <p>Ruční opisování příkazů do třiceti routerů se rozbije na překlepu. Automatizace má jedno místo, kde je napsané, jak má síť vypadat, a nástroj to na zařízení pošle.</p>
+      <p>Tři roviny, které se v textu o SDN opakují. Data plane přeposílá pakety, to je práce portu. Control plane rozhoduje, kudy, to je OSPF a směrovací tabulka. Management plane je správa, SSH a SNMP. U klasického routeru jsou všechny tři v jedné krabici. U SDN controller rozhoduje control plane za víc zařízení a krabice hlavně přeposílají.</p>
+      <p>Rozhraní, kterým se s tím mluví, je API. Northbound je směrem k tobě a k aplikacím, často ve tvaru REST: požadavek na adresu, data v JSON. Southbound je směrem k zařízením. JSON je text ve složených závorkách, třeba <code>{"interface": "GigabitEthernet0/0/0", "address": "192.168.1.1"}</code>. Ansible, Puppet a Chef jsou nástroje, které takový popis vezmou a aplikují. Python je jazyk, ve kterém jsou příklady v kurzu. Na maturitu stačí říct, proč se to dělá: jedna pravda, míň překlepů, změna se dá vrátit. Celý skript po tobě nikdo nechce, dokud ho výslovně nezadá učitel.</p>
+      <aside class="note remember">
+        <strong>Zapamatuj si z celé trojky</strong>
+        <p>OSPF oblast 0, wildcard, Full se DR a 2-Way mezi ostatními není chyba. ACL končí tichým deny a směr in/out je z pohledu routeru. PAT je overload a porty musí být označené inside a outside. Na sérii DCE dává hodiny a obě strany musí mít stejné zapouzdření. VPN šifruje, QoS jen řadí frontu. CDP a NTP a syslog jsou oči správce. Hledání závady jde od kabelu, nebo půlením přes ping na bránu.</p>
+      </aside>
+    </article>
+  </main>
+  <script src="js/ipmath.js"></script>
+  <script src="js/site.js?v=8"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

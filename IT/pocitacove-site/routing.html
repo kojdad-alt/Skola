@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Router a cesty · Počítačové sítě</title>
+  <meta name="description" content="Směrovací tabulka, statická cesta, výchozí brána a OSPF lidsky. Co router mění v paketu.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("psi-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+    <link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <article>
+      <p class="here" aria-label="Pořadí kapitoly"></p>
+      <p class="back"><a href="index.html">Rozcestník</a></p>
+      <p class="kicker">Směrování</p>
+      <h1>Router nezná celý internet. Zná další skok.</h1>
+      <p class="lede">Směrovací tabulka není mapa světa s každou adresou. Jsou to řádky: „síť X posílej sousedovi Y“. Router vybere nejkonkrétnější řádek, který na cílovou IP sedí, a paket předá dál.</p>
+
+      <h2>Tři druhy řádků, které uvidíš pořád</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>V tabulce</th><th>Písmeno</th><th>Odkud se vzal</th></tr></thead>
+          <tbody>
+            <tr><td>Přímo připojená síť</td><td><code>C</code> a lokální <code>L</code></td><td>Dal jsi portu IP a zapnul ho. Router tu síť umí, protože v ní má vlastní adresu. <code>L</code> je přímo jeho adresa, <code>C</code> je celá síť portu.</td></tr>
+            <tr><td>Statická cesta</td><td><code>S</code></td><td>Napsal jsi ji ručně. Nezmění se, dokud ji nezměníš. Na malou síť a na lab ideální.</td></tr>
+            <tr><td>Výchozí cesta</td><td><code>S*</code></td><td>Statická cesta na <code>0.0.0.0/0</code>. Sedí na všechno, co nesedlo na konkrétnější řádek. Tak školní router posílá provoz do internetu.</td></tr>
+            <tr><td>OSPF a další</td><td><code>O</code></td><td>Routovací protokol. Routery si sítě řeknou samy. CCNA 3.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Nejdelší prefix vyhrává. Když sedí <code>/8</code> i <code>/24</code>, použije se <code>/24</code>, protože je konkrétnější. Výchozí <code>/0</code> prohraje se vším, co je delší. Proto můžeš mít jednu cestu „všechno ven“ a jednu výjimku „tahle síť jde tudy“.</p>
+
+      <h2>Co router s paketem udělá</h2>
+      <ol>
+        <li>Přijme rámec. Když cílová MAC není jeho (a není to broadcast, který chce), rámec ho nezajímá.</li>
+        <li>Sundá ethernetovou hlavičku.</li>
+        <li>Podívá se na cílovou IP a na tabulku.</li>
+        <li>Když cesta není, paket zahodí a odesílateli může poslat ICMP „host unreachable“ nebo „net unreachable“.</li>
+        <li>Když cesta je, ubere TTL o 1. Na nule paket zahodí a pošle „time exceeded“. Z toho žije traceroute.</li>
+        <li>Zabalí paket do nového rámce. Zdrojová MAC je jeho výstupní port. Cílová MAC je další router nebo už konečný počítač, zjištěná přes ARP.</li>
+      </ol>
+      <p>IP adresu odesílatele a příjemce nemění. Výjimka je NAT na hranici, a výjimka je, když je paket určený jemu samotnému. To pak nesměruje, ale zpracuje.</p>
+
+      <h2>Statická a výchozí cesta</h2>
+      <p>Syntaxe je pořád stejná: cílová síť, maska, a buď IP dalšího skoku, nebo výstupní interface. Na Ethernet radši další skok. Samotný interface na LAN routeru nutí ARP na každou cílovou IP a je to past.</p>
+      <div class="code">
+        <div class="code-bar"><span>na routeru, z libovolného config režimu to chce globální</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>enable
+configure terminal
+ip route 192.168.2.0 255.255.255.0 10.0.0.2
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+end
+show ip route
+copy running-config startup-config</code></pre>
+      </div>
+      <p>První řádek: síť <code>192.168.2.0/24</code> posílej na souseda <code>10.0.0.2</code>. Ten soused musí být přímo dosažitelný, tedy v síti, kterou máš na některém portu jako connected.</p>
+      <p>Druhý řádek: všechno ostatní posílej na <code>203.0.113.1</code>. To je výchozí cesta. Na počítači její protějšek je políčko Default Gateway. Počítač má obvykle jen tu. Router jich v tabulce mívá víc, protože spojuje víc sítí.</p>
+      <aside class="note warn">
+        <strong>Cesta musí být i zpátky</strong>
+        <p>Ping není jeden paket. Je žádost a odpověď. Když R1 ví o síti za R2, ale R2 neví, jak se vrátit k tobě, žádost dojde a odpověď zemře. V labu proto piš cesty na obou routerech, nebo na obou výchozí cestu, když dál už nic není.</p>
+      </aside>
+
+      <h2>OSPF, až na něj přijde řada</h2>
+      <p>Ručně psát cesty mezi pěti routery je otrava a při výpadku linky to samo neobjede. OSPF je protokol, kterým si routery v jedné oblasti řeknou, jaké sítě mají, a každý si spočítá nejkratší cesty. Oblast 0 je páteř. Na CCNA se dělá hlavně jedna oblast.</p>
+      <div class="code">
+        <div class="code-bar"><span>jedna oblast, proces 1 je lokální číslo</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>router ospf 1
+ router-id 1.1.1.1
+ network 192.168.1.0 0.0.0.255 area 0
+ network 10.0.0.0 0.0.0.3 area 0</code></pre>
+      </div>
+      <p><code>router-id</code> je jméno routeru ve tvaru IP, nemusí to být adresa, kterou fakt má. Číslo procesu (<code>1</code>) se mezi routery shodovat nemusí. Shodovat se musí oblast na společné lince a wildcard. Wildcard je opačná maska: <code>/24</code> je maska <code>255.255.255.0</code> a wildcard <code>0.0.0.255</code>. Nula znamená „tento bit musí sedět“, jednička znamená „kašli na něj“.</p>
+      <p>Když OSPF běží, v <code>show ip route</code> přibudou řádky s <code>O</code>. Sousedy ukáže <code>show ip ospf neighbor</code>. Když soused chybí, bývá špatná maska, vypnutý port, jiná oblast, nebo ACL, které zahodilo protokol OSPF.</p>
+
+      <h2>Když brána chcípne</h2>
+      <p>Počítače mají napsanou jednu bránu. Když ten router spadne, síť za ním je hluchá, i když vedle stojí druhý. HSRP (a příbuzné VRRP, GLBP) udělá virtuální IP, třeba <code>192.168.1.1</code>, kterou sdílí dva routery. Počítače míří na ni. Jeden router je aktivní, druhý čeká. Aktivní spadne a druhý IP převezme. Na maturitu stačí tenhle odstavec. Konfigurace je CCNA 2 a je delší než statická cesta.</p>
+
+      <aside class="note remember">
+        <strong>Zapamatuj si</strong>
+        <p>Router vybírá podle cílové IP a nejdelšího prefixu. <code>C</code> je síť jeho portu, <code>S</code> je ruční cesta, <code>S*</code> je výchozí, <code>O</code> je OSPF. Cesta musí existovat i zpátky. Na Ethernet piš next hop, ne jen výstupní port.</p>
+      </aside>
+    </article>
+  </main>
+  <script src="js/ipmath.js"></script>
+  <script src="js/site.js?v=8"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

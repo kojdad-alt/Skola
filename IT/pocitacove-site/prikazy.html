@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Příkazy a programy · Počítačové sítě</title>
+  <meta name="description" content="Co dělá ping, tracert, ipconfig, nslookup, PuTTY a příkazy show na Ciscu. Klikni na řádek a uvidíš, co znamená.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("psi-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+    <link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <article>
+      <p class="here" aria-label="Pořadí kapitoly"></p>
+      <p class="back"><a href="index.html">Rozcestník</a></p>
+      <p class="kicker">Okna, která uvidíš</p>
+      <h1>Příkaz je krátký program. Řádek pod ním je odpověď.</h1>
+      <p class="lede">Nic z toho si nemusíš pamatovat jako básničku. Vyber program nebo příkaz, pak klikni na řádek v černém okně. Pod ním se objeví, co ten řádek říká. Česky, bez omáčky.</p>
+
+      <figure class="scene">
+        <img src="img/ucebna.svg" alt="Tři počítače v učebně vedou do switche, switch do routeru a router do internetu.">
+        <figcaption>Ping na spolužáka skončí ve switchi. Ping na internet jde přes router. Program jen řekne, jestli odpověď přišla.</figcaption>
+      </figure>
+
+      <div data-tool="studio">
+        <div class="studio-nav"></div>
+        <div class="terminal" role="list"></div>
+        <div class="studio-help"></div>
+      </div>
+
+      <h2>Jak to spolu souvisí</h2>
+      <p>Příkazový řádek žije ve tvém Windows. PuTTY je druhé okno, které tě přenese do routeru, když sedíš u opravdového kabelu. Packet Tracer má to cisco okno už v sobě, záložka CLI, takže PuTTY v něm nehledáš. Wireshark nic neposílá, jen ukáže, co po drátě jelo, včetně toho ping, který jsi právě spustil.</p>
+      <aside class="note remember">
+        <strong>Čtyři věty, které stačí</strong>
+        <p>ipconfig říká, kdo jsi. ping říká, jestli ten druhý žije. tracert říká, kudy se jde. show ip interface brief říká, jestli port na Ciscu vůbec běží. PuTTY je jen dveře k tomu samému řádku, když nejsi v Packet Traceru.</p>
+      </aside>
+    </article>
+  </main>
+  <script src="js/ipmath.js"></script>
+  <script src="js/site.js?v=8"></script>
+  <script src="js/tools.js"></script>
+  <script src="js/interact.js"></script>
+</body>
+</html>

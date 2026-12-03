@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zabezpečení sítě · Počítačové sítě</title>
+  <meta name="description" content="Firewall, ACL, hesla na Ciscu, port security a HTTPS. Co říct u maturity o bezpečnosti sítě.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,600;7..72,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("psi-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+    <link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Obsah</button>
+  <aside id="sidebar"></aside>
+  <main id="main">
+    <article>
+      <p class="here" aria-label="Pořadí kapitoly"></p>
+      <p class="back"><a href="index.html">Rozcestník</a></p>
+      <p class="kicker">Bezpečnost</p>
+      <h1>Zabezpečit síť znamená rozhodnout, co smí kam.</h1>
+      <p class="lede">Není to jeden program, který zapneš. Je to víc vrstev: kdo se dostane na kabel, kdo přes router, kdo na ten který port, a jestli po cestě někdo čte obsah.</p>
+
+      <h2>Co se má říct, než se začne s příkazy</h2>
+      <ul>
+        <li>Fyzický přístup vyhrává. Kdo sedí u switche, ten si přepojí kabel. Zamčený rack je opatření.</li>
+        <li>Heslo na wifi, heslo na správu routeru a účet do počítače jsou tři různá hesla. Jedno společné „cisco“ v labu je zvyk z učebnice, ve škole je to díra.</li>
+        <li>Šifrování po cestě řeší HTTPS, SSH a VPN. Heslo do sítě samo o sobě obsah webu nešifruje, když je web jen HTTP.</li>
+        <li>Záloha konfigurace a záloha dat je taky bezpečnost. Po ránu bez <code>startup-config</code> síť nepojede, i když ji nikdo nenapadl.</li>
+      </ul>
+
+      <h2>Firewall</h2>
+      <p>Firewall sedí na hranici a pouští jen provoz, který sedí na pravidla. Stavový firewall si pamatuje, že spojení začalo zevnitř, a odpověď pustí zpátky. Cokoli, co začalo zvenku a není výslovně povolené, zahodí. Windows ho mají taky, nejen škola na routeru.</p>
+      <p>Není to antivir. Antivir kouká, co dělá soubor v počítači. Firewall kouká, kdo s kým mluví po síti.</p>
+
+      <h2>ACL na Ciscu</h2>
+      <p>Access list je seznam pravidel na routeru nebo switchi. Čte se shora dolů, první sedící pravidlo vyhrává a dál se nejde. Na konci je neviditelné „všechno zahodit“. Když napíšeš jen jeden <code>permit</code>, zbytek přestane téct. Na to se v labech přichází bolestivě.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>Standardní</th><th>Rozšířený</th></tr></thead>
+          <tbody>
+            <tr><td>Čísla</td><td>1–99 a 1300–1999</td><td>100–199 a 2000–2699</td></tr>
+            <tr><td>Filtruje</td><td>jen zdrojovou IP</td><td>zdroj, cíl, protokol, port</td></tr>
+            <tr><td>Kam ho dát</td><td>blízko cíle, ať neosekáš provoz moc brzo, když ještě nevíš, kam šel</td><td>blízko zdroje, ať zbytečný provoz vůbec nejede přes síť</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Příklad: z učebny <code>192.168.10.0/24</code> smí jít ven jen web. Rozšířený seznam, protože řešíme port, a pověsit ho na interface směrem ven jako <code>in</code> z pohledu toho portu, který provoz z učebny přijímá. Směr <code>in</code> a <code>out</code> se počítá z pohledu routeru, ne z pohledu tebe. <code>in</code> znamená „když to do routeru tímhle portem vchází“.</p>
+      <div class="code">
+        <div class="code-bar"><span>jen ukázka myšlenky, ne opisuj naslepo do cizí sítě</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>ip access-list extended WEB-VEN
+ permit tcp 192.168.10.0 0.0.0.255 any eq 80
+ permit tcp 192.168.10.0 0.0.0.255 any eq 443
+ permit udp any any eq 53
+interface GigabitEthernet0/0/1
+ ip access-group WEB-VEN in</code></pre>
+      </div>
+      <p>Wildcard <code>0.0.0.255</code> znamená „první tři bajty musí sedět, poslední je jedno“. Je to obrácená maska, stejná jako u OSPF. Řádek s DNS tam je schválně: bez něj by prohlížeč nepřeložil jméno a vypadalo by to, že „nejde internet“, i když webový port povolený je. V reálné škole se ten seznam píše mnohem opatrněji, protože takhle utneš i poštu a aktualizace. U tabule vysvětli princip, ne že bys zítra osekal školu.</p>
+
+      <h2>Hesla na zařízení</h2>
+      <ul>
+        <li><code>enable secret</code> chrání vstup do privilegovaného režimu a heslo ukládá jako hash. <code>enable password</code> je starší a slabší. Když jsou obě, platí secret.</li>
+        <li>Linka console je kabel na zařízení. Linka vty je vzdálený přístup, Telnet nebo SSH. Obě chtějí vlastní heslo a příkaz <code>login</code>, jinak tě zařízení pustí bez ptaní.</li>
+        <li><code>service password-encryption</code> schová hesla v konfiguraci před náhodným čtením. Není to pořádné šifrování. Secret u enable je silnější.</li>
+        <li>Na dálku patří SSH, ne Telnet. Telnet posílá heslo čitelně. SSH chce uživatelské jméno a doménu, v kapitole o Ciscu je celá šablona.</li>
+      </ul>
+
+      <h2>Port security</h2>
+      <p>Na access portu řekneš: nejvýš jedna MAC, tu si zapamatuj, a když přijde jiná, port shodit. Cizí notebook ve školní zásuvce pak síť nerozjede.</p>
+      <div class="code">
+        <div class="code-bar"><span>jeden počítač na portu</span><button type="button" data-copy>Kopírovat</button></div>
+        <pre><code>interface FastEthernet0/1
+ switchport mode access
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security violation shutdown
+ switchport port-security mac-address sticky</code></pre>
+      </div>
+      <p><code>sticky</code> si naučenou MAC zapíše do konfigurace, ať po restartu nezačne znova s prázdnou hlavou. <code>shutdown</code> port vypne a v <code>show port-security</code> ho uvidíš jako err-disabled. Zpět ho vrací <code>shutdown</code> a potom <code>no shutdown</code>.</p>
+
+      <h2>HTTPS, VPN</h2>
+      <p>HTTPS je HTTP zabalené v TLS. Číslo portu 443. Server prokáže certifikát, provoz je šifrovaný, a heslo do pošty nejde po cestě čitelně. Zámeček v prohlížeči mluví o tomhle, ne o tom, že web je slušný.</p>
+      <p>VPN udělá šifrovaný tunel přes cizí síť. Z domu to vypadá, jako bys byl ve školní síti, a po cestě přes kavárnu nikdo nevidí dovnitř tunelu. IPsec je způsob, jakým se takové tunely staví. Na CCNA 3 se po tobě chce princip, ne postavit vlastní VPN z hlavy: tunel, šifrování, a ověření, že na druhém konci je opravdu škola.</p>
+
+      <aside class="note exam">
+        <strong>Věta k tabuli</strong>
+        <p>Bezpečnost je víc vrstev. Zamčený rozvaděč, port security na zásuvce, VLAN jako oddělení, ACL nebo firewall na hranici, SSH místo Telnetu, WPA3 na wifi a HTTPS na webu. Jedno opatření ostatní nenahrazuje.</p>
+      </aside>
+    </article>
+  </main>
+  <script src="js/ipmath.js"></script>
+  <script src="js/site.js?v=8"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>
