@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The United Kingdom – angličtina</title>
+  <script src="../../../menu.js?v=4"></script>
+  <style>
+    :root { --pozadi: #eef1f4; --karta: #ffffff; --text: #16191d; --popis: #2f3740; --cara: #e2e6eb; --kod: #f3f5f8; --akcent: #e95420; --akcent-text: #b13d10; --vysv: #fff6ef; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--pozadi); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Ubuntu, sans-serif; font-size: 18px; line-height: 1.5; }
+    main { max-width: 1000px; margin: 0 auto; padding: 26px 16px 56px; }
+    h1 { font-size: 1.9rem; margin: 0 0 12px; }
+    .uvod { margin: 0 0 26px; font-size: 1.05rem; color: var(--popis); }
+    section { background: var(--karta); border-radius: 12px; padding: 18px 22px 14px; margin: 0 0 18px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    h2 { font-size: 1.2rem; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 3px solid var(--akcent); display: inline-block; }
+    h2 small { font-size: .75rem; font-weight: 600; color: var(--popis); margin-left: 6px; }
+    .vysvetleni { background: var(--vysv); border-left: 4px solid var(--akcent); border-radius: 6px; padding: 10px 14px; margin: 0 0 10px; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 4px 24px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--cara); }
+    li:first-child { border-top: 0; }
+    .pojem { justify-self: start; }
+    .popis { color: var(--popis); }
+    .pozor { background: #fdecea; border-left: 4px solid #c62828; border-radius: 6px; padding: 8px 12px; margin: 8px 0; }
+    .tab-obal { max-width: 100%; overflow-x: auto; }
+    table { border-collapse: collapse; margin: 6px 0 12px; width: 100%; }
+    th, td { text-align: left; padding: 7px 14px 7px 0; border-bottom: 1px solid var(--cara); vertical-align: baseline; }
+    th { font-size: .9rem; color: var(--popis); font-weight: 600; }
+    td:first-child { font-weight: 700; white-space: nowrap; }
+
+    .vlajka { display: block; aspect-ratio: 2 / 1; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 24px rgba(0,0,0,.22), 0 0 0 1px rgba(0,0,0,.08); background: #fff; }
+    .vlajka img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .vlajka-maturita { display: grid; place-items: center; text-align: center; color: #fff; background: radial-gradient(ellipse 70% 90% at 30% 20%, rgba(233,84,32,.55), transparent 70%), #1d2633; }
+    .vlajka-maturita b { display: block; font-size: 1.9em; letter-spacing: -.02em; line-height: 1; }
+    .vlajka-maturita span { font-size: .8em; font-weight: 700; letter-spacing: .18em; opacity: .85; }
+    .police { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px 24px; }
+    .zeme { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+    .zeme .vlajka { transition: transform .2s ease; font-size: 16px; }
+    .zeme:hover .vlajka, .zeme:focus-visible .vlajka { transform: translateY(-4px) rotate(-1deg); }
+    .zeme:focus-visible { outline: none; }
+    .zeme .nazev { margin-top: 14px; font-weight: 700; font-size: 1.08rem; line-height: 1.25; }
+    .zeme .kdo { color: var(--popis); font-size: .92rem; }
+
+    .zpet { display: inline-block; margin: 0 0 14px; color: var(--akcent-text); font-weight: 600; text-decoration: none; }
+    .zpet:hover { text-decoration: underline; }
+    .hlava { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 26px; align-items: center; background: var(--karta); border: 1px solid var(--cara); border-radius: 14px; padding: 24px; margin: 0 0 14px; }
+    .hlava .vlajka { font-size: 14px; }
+    .nadtitul { margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .1em; color: var(--akcent-text); }
+    .hlava h1 { font-size: 2.2rem; line-height: 1.1; margin: 4px 0 4px; }
+    .hlava .kdo { margin: 0 0 10px; font-size: 1.05rem; color: var(--popis); }
+    .hlava .vysvetleni { margin: 12px 0 0; }
+    .stitky { display: flex; flex-wrap: wrap; gap: 6px; }
+    .stitky span { font-size: .78rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--kod); border: 1px solid var(--cara); color: var(--popis); }
+    .kapitoly { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+    .kapitoly a { font-size: .9rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: var(--karta); border: 1px solid var(--cara); color: inherit; text-decoration: none; }
+    .kapitoly a:hover { border-color: var(--akcent); color: var(--akcent-text); }
+    .dalsi { display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: space-between; margin: 22px 0 0; }
+    .dalsi a { color: var(--akcent-text); font-weight: 700; text-decoration: none; }
+    .zdroj { margin: 18px 0 0; font-size: .8rem; color: var(--popis); }
+
+    .qa { padding: 10px 0; border-top: 1px solid var(--cara); }
+    .qa:first-of-type { border-top: 0; }
+    .otazka { margin: 0 0 3px; font-weight: 700; }
+    .odpoved { margin: 0; color: var(--popis); }
+    .zkousej { font: inherit; font-size: .9rem; font-weight: 700; margin: 0 0 6px 12px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--akcent); background: var(--vysv); color: var(--akcent-text); cursor: pointer; vertical-align: middle; }
+    .schovane .odpoved:not(.odkryta) { filter: blur(8px); opacity: .55; cursor: pointer; user-select: none; }
+    .doplnovacka .odpoved b { color: var(--akcent-text); }
+    @media (max-width: 700px) {
+      body { font-size: 17px; }
+      li { grid-template-columns: 1fr; }
+      section { padding: 14px 14px 10px; }
+      table { font-size: .85rem; }
+      td:first-child { white-space: normal; }
+      .police { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
+      .hlava { grid-template-columns: 1fr; padding: 18px; gap: 16px; }
+      .hlava .vlajka { width: 200px; }
+      .hlava h1 { font-size: 1.8rem; }
+      .zkousej { display: block; margin: 4px 0 8px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <a class="zpet" href="../">← Všechny země</a>
+  <header class="hlava">
+    <span class="vlajka"><img src="../vlajky/velka-britanie.svg" alt=""></span>
+    <div>
+      <p class="nadtitul">ANGLICKY MLUVÍCÍ ZEMĚ</p>
+      <h1>The United Kingdom</h1>
+      <p class="kdo">Spojené království (Velká Británie)</p>
+      <div class="stitky"><span>London</span><span>about 69 million people</span><span>pound (£)</span></div>
+      <p class="vysvetleni"><b>In one sentence:</b> The United Kingdom is an island country in north-west Europe made up of England, Scotland, Wales and Northern Ireland, with London as its capital.</p>
+    </div>
+  </header>
+  <nav class="kapitoly"><a href="#fakta">Quick facts</a><a href="#geografie">Geography</a><a href="#mesta">Cities</a><a href="#mista">Places</a><a href="#lide">People</a><a href="#historie">History</a><a href="#kultura">Culture</a><a href="#otazky">Test questions</a><a href="#slovicka">Vocabulary</a><a href="#pozor">Watch out</a></nav>
+  <section id="fakta">
+    <h2>QUICK FACTS<small>základní údaje</small></h2>
+    <ul>
+      <li><b class="pojem">official name</b><span class="popis">the United Kingdom of Great Britain and Northern Ireland (the UK)</span></li>
+      <li><b class="pojem">capital</b><span class="popis"><b>London</b> (about 9 million people)</span></li>
+      <li><b class="pojem">countries</b><span class="popis">England (London), Scotland (Edinburgh), Wales (Cardiff), Northern Ireland (Belfast)</span></li>
+      <li><b class="pojem">population</b><span class="popis">about 69 million</span></li>
+      <li><b class="pojem">area</b><span class="popis">about 244,000 km² (about 3× the Czech Republic)</span></li>
+      <li><b class="pojem">language</b><span class="popis">English; also Welsh, Scottish Gaelic and Irish in some regions</span></li>
+      <li><b class="pojem">currency</b><span class="popis">pound sterling (£); 1 pound = 100 pence</span></li>
+      <li><b class="pojem">government</b><span class="popis">constitutional monarchy and parliamentary democracy</span></li>
+      <li><b class="pojem">head of state</b><span class="popis">King <b>Charles III</b> (since 2022)</span></li>
+      <li><b class="pojem">government leader</b><span class="popis">the Prime Minister, who lives at 10 Downing Street</span></li>
+      <li><b class="pojem">parliament</b><span class="popis">the Houses of Parliament in Westminster: the House of Commons and the House of Lords</span></li>
+      <li><b class="pojem">national days</b><span class="popis">no single national day; St George's Day (England, 23 April), St Andrew's Day (Scotland, 30 Nov), St David's Day (Wales, 1 March), St Patrick's Day (N. Ireland, 17 March)</span></li>
+      <li><b class="pojem">flag</b><span class="popis">the <b>Union Jack</b> – the crosses of St George (England), St Andrew (Scotland) and St Patrick (Ireland)</span></li>
+      <li><b class="pojem">symbols</b><span class="popis">the lion, the rose (England), the thistle (Scotland), the daffodil (Wales), the shamrock (N. Ireland)</span></li>
+      <li><b class="pojem">anthem</b><span class="popis">God Save the King</span></li>
+    </ul>
+  </section>
+  <section id="geografie">
+    <h2>GEOGRAPHY<small>zeměpis, hory, řeky</small></h2>
+    <ul>
+      <li><b class="pojem">location</b><span class="popis">on the British Isles in north-west Europe; the biggest island is Great Britain</span></li>
+      <li><b class="pojem">seas</b><span class="popis">the Atlantic Ocean, the North Sea, the Irish Sea and the English Channel</span></li>
+      <li><b class="pojem">neighbours</b><span class="popis">Ireland (land border in Northern Ireland); France is connected by the Channel Tunnel (1994)</span></li>
+      <li><b class="pojem">highest mountain</b><span class="popis"><b>Ben Nevis</b> in Scotland, <b>1,345 m</b>. Highest in Wales: Snowdon (Yr Wyddfa), 1,085 m. Highest in England: Scafell Pike, 978 m</span></li>
+      <li><b class="pojem">longest river</b><span class="popis">the <b>Severn</b> (354 km). The <b>Thames</b> (346 km) flows through London</span></li>
+      <li><b class="pojem">lakes</b><span class="popis">Lough Neagh in Northern Ireland is the biggest. Loch Ness in Scotland is famous for the Loch Ness Monster</span></li>
+      <li><b class="pojem">climate</b><span class="popis">mild and wet, the weather changes a lot – and the British love to talk about it</span></li>
+    </ul>
+  </section>
+  <section id="mesta">
+    <h2>CITIES<small>města</small></h2>
+    <ul>
+      <li><b class="pojem">London</b><span class="popis">the capital, on the river Thames, one of the biggest cities in Europe</span></li>
+      <li><b class="pojem">Edinburgh</b><span class="popis">capital of Scotland, Edinburgh Castle, a big festival every August</span></li>
+      <li><b class="pojem">Cardiff</b><span class="popis">capital of Wales</span></li>
+      <li><b class="pojem">Belfast</b><span class="popis">capital of Northern Ireland, the Titanic was built here</span></li>
+      <li><b class="pojem">Birmingham</b><span class="popis">the second largest city</span></li>
+      <li><b class="pojem">Manchester, Liverpool</b><span class="popis">football clubs; Liverpool is the home of The Beatles</span></li>
+      <li><b class="pojem">Oxford, Cambridge</b><span class="popis">the oldest and most famous universities</span></li>
+      <li><b class="pojem">Stratford-upon-Avon</b><span class="popis">Shakespeare's birthplace</span></li>
+    </ul>
+  </section>
+  <section id="mista">
+    <h2>PLACES TO VISIT<small>zajímavá místa</small></h2>
+    <ul>
+      <li><b class="pojem">Big Ben</b><span class="popis">the famous bell in the clock tower (Elizabeth Tower) of the Houses of Parliament</span></li>
+      <li><b class="pojem">Buckingham Palace</b><span class="popis">the King's London home, the Changing of the Guard</span></li>
+      <li><b class="pojem">the Tower of London</b><span class="popis">an old castle and prison, the Crown Jewels are kept there</span></li>
+      <li><b class="pojem">Tower Bridge</b><span class="popis">the bridge over the Thames that opens for ships</span></li>
+      <li><b class="pojem">the London Eye</b><span class="popis">a giant wheel with a view of London</span></li>
+      <li><b class="pojem">Westminster Abbey</b><span class="popis">the church where kings and queens are crowned</span></li>
+      <li><b class="pojem">the British Museum</b><span class="popis">one of the biggest museums in the world, free entry</span></li>
+      <li><b class="pojem">the Tube</b><span class="popis">the London Underground, the oldest underground railway in the world (1863)</span></li>
+      <li><b class="pojem">Stonehenge</b><span class="popis">a prehistoric stone circle, about 5,000 years old</span></li>
+      <li><b class="pojem">Loch Ness, the Scottish Highlands</b><span class="popis">lakes, mountains and castles</span></li>
+      <li><b class="pojem">the White Cliffs of Dover</b><span class="popis">white chalk cliffs on the south coast</span></li>
+      <li><b class="pojem">the Giant's Causeway</b><span class="popis">thousands of stone columns on the coast of Northern Ireland</span></li>
+    </ul>
+  </section>
+  <section id="lide">
+    <h2>FAMOUS PEOPLE<small>slavní lidé</small></h2>
+    <ul>
+      <li><b class="pojem">William Shakespeare</b><span class="popis">the most famous writer and playwright (<i>Romeo and Juliet</i>, <i>Hamlet</i>)</span></li>
+      <li><b class="pojem">Queen Elizabeth II</b><span class="popis">the longest-reigning British monarch (1952–2022)</span></li>
+      <li><b class="pojem">Winston Churchill</b><span class="popis">Prime Minister during World War II</span></li>
+      <li><b class="pojem">Isaac Newton</b><span class="popis">scientist – the law of gravity</span></li>
+      <li><b class="pojem">Charles Darwin</b><span class="popis">scientist – the theory of evolution</span></li>
+      <li><b class="pojem">Alan Turing</b><span class="popis">mathematician, broke the German Enigma code, father of computer science</span></li>
+      <li><b class="pojem">Tim Berners-Lee</b><span class="popis">invented the World Wide Web (1989)</span></li>
+      <li><b class="pojem">Stephen Hawking</b><span class="popis">physicist – black holes</span></li>
+      <li><b class="pojem">The Beatles</b><span class="popis">the most famous band from Liverpool</span></li>
+      <li><b class="pojem">J. K. Rowling</b><span class="popis">author of <i>Harry Potter</i></span></li>
+      <li><b class="pojem">Charles Dickens, Jane Austen, Agatha Christie</b><span class="popis">famous writers</span></li>
+      <li><b class="pojem">David Beckham, Lewis Hamilton</b><span class="popis">footballer; Formula 1 champion</span></li>
+      <li><b class="pojem">Adele, Ed Sheeran</b><span class="popis">singers</span></li>
+      <li><b class="pojem">Rowan Atkinson</b><span class="popis">actor – Mr Bean</span></li>
+    </ul>
+  </section>
+  <section id="historie">
+    <h2>HISTORY<small>historie</small></h2>
+    <ul>
+      <li><b class="pojem">1066</b><span class="popis">the Battle of Hastings – William the Conqueror (Normans) won England</span></li>
+      <li><b class="pojem">1215</b><span class="popis">the Magna Carta – the king had to follow the law</span></li>
+      <li><b class="pojem">1534</b><span class="popis">Henry VIII (six wives) started the Church of England</span></li>
+      <li><b class="pojem">1558–1603</b><span class="popis">Elizabeth I – the golden age, Shakespeare</span></li>
+      <li><b class="pojem">1707</b><span class="popis">England and Scotland united – Great Britain</span></li>
+      <li><b class="pojem">18th–19th century</b><span class="popis">the Industrial Revolution started in Britain; the British Empire was the biggest in history</span></li>
+      <li><b class="pojem">1837–1901</b><span class="popis">Queen Victoria</span></li>
+      <li><b class="pojem">1939–1945</b><span class="popis">World War II, Winston Churchill</span></li>
+      <li><b class="pojem">1973</b><span class="popis">the UK joined the European Community</span></li>
+      <li><b class="pojem">2016–2020</b><span class="popis"><b>Brexit</b>: the referendum in 2016, the UK left the EU on 31 January 2020</span></li>
+      <li><b class="pojem">2022</b><span class="popis">Queen Elizabeth II died, Charles III became King</span></li>
+    </ul>
+  </section>
+  <section id="kultura">
+    <h2>CULTURE, FOOD AND SPORT<small>kultura, jídlo, sport</small></h2>
+    <ul>
+      <li><b class="pojem">food</b><span class="popis">fish and chips, the full English breakfast (eggs, bacon, sausages, beans, toast), Sunday roast, scones, haggis in Scotland</span></li>
+      <li><b class="pojem">tea</b><span class="popis">afternoon tea – tea with milk, sandwiches and cakes</span></li>
+      <li><b class="pojem">traditions</b><span class="popis">Guy Fawkes Night (Bonfire Night, 5 November), Christmas pudding, Boxing Day (26 December), pubs</span></li>
+      <li><b class="pojem">everyday life</b><span class="popis">people drive on the left; red double-decker buses, black cabs, red phone boxes</span></li>
+      <li><b class="pojem">sport</b><span class="popis"><b>football</b> (the rules were written in England in 1863, the Premier League), rugby, cricket, tennis (Wimbledon), golf (from Scotland)</span></li>
+    </ul>
+  </section>
+  <section id="otazky">
+    <h2>TEST QUESTIONS<small>typické otázky s odpověďmi</small></h2><button type="button" class="zkousej">Zkoušej mě: schovat odpovědi</button>
+    <p class="vysvetleni">Odpovědi jsou celými větami, jak je chce učitel. U otázek na názor (<i>Example</i>) je jen příklad – řekni to po svém.</p>
+    <div class="qa"><p class="otazka">1. What countries make up the United Kingdom?</p><p class="odpoved">The United Kingdom is made up of four countries: England, Scotland, Wales and Northern Ireland.</p></div>
+    <div class="qa"><p class="otazka">2. What is the difference between Great Britain and the United Kingdom?</p><p class="odpoved">Great Britain is the island with England, Scotland and Wales. The United Kingdom also includes Northern Ireland.</p></div>
+    <div class="qa"><p class="otazka">3. What is the capital of the UK?</p><p class="odpoved">The capital of the UK is London. It is on the river Thames and about 9 million people live there.</p></div>
+    <div class="qa"><p class="otazka">4. What kind of government does the UK have?</p><p class="odpoved">The UK is a constitutional monarchy. The head of state is King Charles III, but the country is governed by the Prime Minister and Parliament.</p></div>
+    <div class="qa"><p class="otazka">5. Where does the British Parliament meet?</p><p class="odpoved">Parliament meets in the Houses of Parliament in Westminster. It has two parts: the House of Commons and the House of Lords.</p></div>
+    <div class="qa"><p class="otazka">6. What is the highest mountain in the UK?</p><p class="odpoved">The highest mountain is Ben Nevis in Scotland. It is 1,345 metres high.</p></div>
+    <div class="qa"><p class="otazka">7. What is the longest river in the UK?</p><p class="odpoved">The longest river is the Severn. The most famous river is the Thames, which flows through London.</p></div>
+    <div class="qa"><p class="otazka">8. What can you see in London?</p><p class="odpoved">In London you can see Big Ben, the Houses of Parliament, Buckingham Palace, the Tower of London, Tower Bridge and the London Eye.</p></div>
+    <div class="qa"><p class="otazka">9. What is Big Ben?</p><p class="odpoved">Big Ben is the great bell in the clock tower of the Houses of Parliament. People often use the name for the whole tower.</p></div>
+    <div class="qa"><p class="otazka">10. What does the British flag look like?</p><p class="odpoved">The flag is called the Union Jack. It combines the red cross of St George, the white cross of St Andrew and the red cross of St Patrick on a blue background.</p></div>
+    <div class="qa"><p class="otazka">11. Name some famous British people.</p><p class="odpoved">Famous British people are William Shakespeare, Queen Elizabeth II, Winston Churchill, Isaac Newton, The Beatles and J. K. Rowling.</p></div>
+    <div class="qa"><p class="otazka">12. What is typical British food?</p><p class="odpoved">Typical British food is fish and chips, the full English breakfast and Sunday roast. The British also love tea with milk.</p></div>
+    <div class="qa"><p class="otazka">13. Which sports are popular in the UK?</p><p class="odpoved">Football is the most popular sport. Rugby, cricket, tennis and golf are popular too. The famous tennis tournament is Wimbledon.</p></div>
+    <div class="qa"><p class="otazka">14. What do the British celebrate on 5 November?</p><p class="odpoved">On 5 November they celebrate Guy Fawkes Night. In 1605 Guy Fawkes tried to blow up Parliament, so today people have bonfires and fireworks.</p></div>
+    <div class="qa"><p class="otazka">15. What was Brexit?</p><p class="odpoved">Brexit was the United Kingdom's exit from the European Union. People voted for it in 2016 and the UK left the EU in 2020.</p></div>
+    <div class="qa"><p class="otazka">16. What is the weather like in Britain?</p><p class="odpoved">The weather is mild and wet. It often rains and it changes quickly, so the British often talk about the weather.</p></div>
+    <div class="qa"><p class="otazka">17. What are Oxford and Cambridge famous for?</p><p class="odpoved">They are famous for their universities, which are the oldest in the UK and among the best in the world.</p></div>
+    <div class="qa"><p class="otazka">18. Would you like to visit the UK? Why?</p><p class="odpoved"><i>Example:</i> Yes, I would. I would like to see London and the Scottish Highlands, and I want to practise my English.</p></div>
+  </section>
+  <section id="slovicka">
+    <h2>VOCABULARY<small>slovíčka</small></h2>
+    <ul>
+      <li><b class="pojem">constitutional monarchy</b><span class="popis">konstituční monarchie</span></li>
+      <li><b class="pojem">head of state</b><span class="popis">hlava státu</span></li>
+      <li><b class="pojem">Prime Minister</b><span class="popis">předseda vlády, premiér</span></li>
+      <li><b class="pojem">the House of Commons</b><span class="popis">Dolní sněmovna</span></li>
+      <li><b class="pojem">the House of Lords</b><span class="popis">Sněmovna lordů</span></li>
+      <li><b class="pojem">island</b><span class="popis">ostrov</span></li>
+      <li><b class="pojem">coast</b><span class="popis">pobřeží</span></li>
+      <li><b class="pojem">the English Channel</b><span class="popis">průliv La Manche</span></li>
+      <li><b class="pojem">castle</b><span class="popis">hrad</span></li>
+      <li><b class="pojem">crown jewels</b><span class="popis">korunovační klenoty</span></li>
+      <li><b class="pojem">to be crowned</b><span class="popis">být korunován</span></li>
+      <li><b class="pojem">thistle</b><span class="popis">bodlák (symbol Skotska)</span></li>
+      <li><b class="pojem">daffodil</b><span class="popis">narcis (symbol Walesu)</span></li>
+      <li><b class="pojem">bonfire</b><span class="popis">táborák, oheň</span></li>
+      <li><b class="pojem">double-decker</b><span class="popis">patrový autobus</span></li>
+      <li><b class="pojem">underground / the Tube</b><span class="popis">metro v Londýně</span></li>
+    </ul>
+  </section>
+  <section id="pozor">
+    <h2>WATCH OUT<small>na co si dát pozor</small></h2>
+    <p class="pozor"><b>England ≠ Great Britain ≠ the United Kingdom.</b> England je jen jedna ze čtyř zemí. Great Britain je ostrov (Anglie, Skotsko, Wales). The UK = Great Britain + Northern Ireland.</p>
+    <p class="pozor"><b>Big Ben</b> je zvon, ne celá věž. Věž se jmenuje Elizabeth Tower (ale u maturity se „Big Ben“ pro věž běžně toleruje).</p>
+    <p class="pozor">Před názvem země píšeš <b>the</b>: <i>the UK</i>, <i>the United Kingdom</i>. Obyvatelé jsou <i>the British</i>, přídavné jméno <i>British</i>.</p>
+    <p class="pozor">Britové jezdí <b>vlevo</b> (on the left). Měna je <b>pound</b>, ne euro.</p>
+  </section>
+  <p class="dalsi"><a href="../">← Všechny země</a><a href="../usa/">The United States of America →</a></p>
+  <p class="zdroj">Vlajka: Wikimedia Commons, volné dílo. Počty obyvatel jsou zaokrouhlené (2025).</p>
+</main>
+<script>
+  // Zkoušej mě: odpovědi se rozmažou, kliknutím na odpověď se ukáže.
+  document.querySelectorAll(".zkousej").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var s = b.closest("section"), on = s.classList.toggle("schovane");
+      b.textContent = on ? "Ukázat všechny odpovědi" : "Zkoušej mě: schovat odpovědi";
+      s.querySelectorAll(".odpoved").forEach(function (o) { o.classList.remove("odkryta"); });
+    });
+  });
+  document.addEventListener("click", function (e) { var o = e.target.closest(".schovane .odpoved"); if (o) o.classList.add("odkryta"); });
+</script>
+</body>
+</html>

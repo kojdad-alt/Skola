@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canada – angličtina</title>
+  <script src="../../../menu.js?v=4"></script>
+  <style>
+    :root { --pozadi: #eef1f4; --karta: #ffffff; --text: #16191d; --popis: #2f3740; --cara: #e2e6eb; --kod: #f3f5f8; --akcent: #e95420; --akcent-text: #b13d10; --vysv: #fff6ef; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--pozadi); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Ubuntu, sans-serif; font-size: 18px; line-height: 1.5; }
+    main { max-width: 1000px; margin: 0 auto; padding: 26px 16px 56px; }
+    h1 { font-size: 1.9rem; margin: 0 0 12px; }
+    .uvod { margin: 0 0 26px; font-size: 1.05rem; color: var(--popis); }
+    section { background: var(--karta); border-radius: 12px; padding: 18px 22px 14px; margin: 0 0 18px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    h2 { font-size: 1.2rem; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 3px solid var(--akcent); display: inline-block; }
+    h2 small { font-size: .75rem; font-weight: 600; color: var(--popis); margin-left: 6px; }
+    .vysvetleni { background: var(--vysv); border-left: 4px solid var(--akcent); border-radius: 6px; padding: 10px 14px; margin: 0 0 10px; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 4px 24px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--cara); }
+    li:first-child { border-top: 0; }
+    .pojem { justify-self: start; }
+    .popis { color: var(--popis); }
+    .pozor { background: #fdecea; border-left: 4px solid #c62828; border-radius: 6px; padding: 8px 12px; margin: 8px 0; }
+    .tab-obal { max-width: 100%; overflow-x: auto; }
+    table { border-collapse: collapse; margin: 6px 0 12px; width: 100%; }
+    th, td { text-align: left; padding: 7px 14px 7px 0; border-bottom: 1px solid var(--cara); vertical-align: baseline; }
+    th { font-size: .9rem; color: var(--popis); font-weight: 600; }
+    td:first-child { font-weight: 700; white-space: nowrap; }
+
+    .vlajka { display: block; aspect-ratio: 2 / 1; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 24px rgba(0,0,0,.22), 0 0 0 1px rgba(0,0,0,.08); background: #fff; }
+    .vlajka img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .vlajka-maturita { display: grid; place-items: center; text-align: center; color: #fff; background: radial-gradient(ellipse 70% 90% at 30% 20%, rgba(233,84,32,.55), transparent 70%), #1d2633; }
+    .vlajka-maturita b { display: block; font-size: 1.9em; letter-spacing: -.02em; line-height: 1; }
+    .vlajka-maturita span { font-size: .8em; font-weight: 700; letter-spacing: .18em; opacity: .85; }
+    .police { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px 24px; }
+    .zeme { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+    .zeme .vlajka { transition: transform .2s ease; font-size: 16px; }
+    .zeme:hover .vlajka, .zeme:focus-visible .vlajka { transform: translateY(-4px) rotate(-1deg); }
+    .zeme:focus-visible { outline: none; }
+    .zeme .nazev { margin-top: 14px; font-weight: 700; font-size: 1.08rem; line-height: 1.25; }
+    .zeme .kdo { color: var(--popis); font-size: .92rem; }
+
+    .zpet { display: inline-block; margin: 0 0 14px; color: var(--akcent-text); font-weight: 600; text-decoration: none; }
+    .zpet:hover { text-decoration: underline; }
+    .hlava { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 26px; align-items: center; background: var(--karta); border: 1px solid var(--cara); border-radius: 14px; padding: 24px; margin: 0 0 14px; }
+    .hlava .vlajka { font-size: 14px; }
+    .nadtitul { margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .1em; color: var(--akcent-text); }
+    .hlava h1 { font-size: 2.2rem; line-height: 1.1; margin: 4px 0 4px; }
+    .hlava .kdo { margin: 0 0 10px; font-size: 1.05rem; color: var(--popis); }
+    .hlava .vysvetleni { margin: 12px 0 0; }
+    .stitky { display: flex; flex-wrap: wrap; gap: 6px; }
+    .stitky span { font-size: .78rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--kod); border: 1px solid var(--cara); color: var(--popis); }
+    .kapitoly { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+    .kapitoly a { font-size: .9rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: var(--karta); border: 1px solid var(--cara); color: inherit; text-decoration: none; }
+    .kapitoly a:hover { border-color: var(--akcent); color: var(--akcent-text); }
+    .dalsi { display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: space-between; margin: 22px 0 0; }
+    .dalsi a { color: var(--akcent-text); font-weight: 700; text-decoration: none; }
+    .zdroj { margin: 18px 0 0; font-size: .8rem; color: var(--popis); }
+
+    .qa { padding: 10px 0; border-top: 1px solid var(--cara); }
+    .qa:first-of-type { border-top: 0; }
+    .otazka { margin: 0 0 3px; font-weight: 700; }
+    .odpoved { margin: 0; color: var(--popis); }
+    .zkousej { font: inherit; font-size: .9rem; font-weight: 700; margin: 0 0 6px 12px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--akcent); background: var(--vysv); color: var(--akcent-text); cursor: pointer; vertical-align: middle; }
+    .schovane .odpoved:not(.odkryta) { filter: blur(8px); opacity: .55; cursor: pointer; user-select: none; }
+    .doplnovacka .odpoved b { color: var(--akcent-text); }
+    @media (max-width: 700px) {
+      body { font-size: 17px; }
+      li { grid-template-columns: 1fr; }
+      section { padding: 14px 14px 10px; }
+      table { font-size: .85rem; }
+      td:first-child { white-space: normal; }
+      .police { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
+      .hlava { grid-template-columns: 1fr; padding: 18px; gap: 16px; }
+      .hlava .vlajka { width: 200px; }
+      .hlava h1 { font-size: 1.8rem; }
+      .zkousej { display: block; margin: 4px 0 8px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <a class="zpet" href="../">← Všechny země</a>
+  <header class="hlava">
+    <span class="vlajka"><img src="../vlajky/kanada.svg" alt=""></span>
+    <div>
+      <p class="nadtitul">ANGLICKY MLUVÍCÍ ZEMĚ</p>
+      <h1>Canada</h1>
+      <p class="kdo">Kanada</p>
+      <div class="stitky"><span>Ottawa</span><span>about 41 million people</span><span>Canadian dollar</span></div>
+      <p class="vysvetleni"><b>In one sentence:</b> Canada is the second largest country in the world, in the north of North America, a bilingual and multicultural country with Ottawa as its capital.</p>
+    </div>
+  </header>
+  <nav class="kapitoly"><a href="#fakta">Quick facts</a><a href="#geografie">Geography</a><a href="#mesta">Cities</a><a href="#mista">Places</a><a href="#lide">People</a><a href="#historie">History</a><a href="#kultura">Culture</a><a href="#doplnovacka">Complete</a><a href="#otazky">Test questions</a><a href="#slovicka">Vocabulary</a><a href="#pozor">Watch out</a></nav>
+  <section id="fakta">
+    <h2>QUICK FACTS<small>základní údaje</small></h2>
+    <ul>
+      <li><b class="pojem">official name</b><span class="popis">Canada</span></li>
+      <li><b class="pojem">capital</b><span class="popis"><b>Ottawa</b> (in Ontario)</span></li>
+      <li><b class="pojem">largest city</b><span class="popis"><b>Toronto</b>; then Montreal and Vancouver</span></li>
+      <li><b class="pojem">provinces</b><span class="popis">10 provinces and 3 territories</span></li>
+      <li><b class="pojem">population</b><span class="popis">about 41 million – most people live in the south, near the US border</span></li>
+      <li><b class="pojem">area</b><span class="popis">about 10 million km² – the <b>second largest country in the world</b> (after Russia)</span></li>
+      <li><b class="pojem">official languages</b><span class="popis"><b>English and French</b>; most French speakers live in <b>Quebec</b></span></li>
+      <li><b class="pojem">currency</b><span class="popis">Canadian dollar; the 1-dollar coin is called a <i>loonie</i>, the 2-dollar coin a <i>toonie</i></span></li>
+      <li><b class="pojem">government</b><span class="popis">parliamentary democracy and constitutional monarchy</span></li>
+      <li><b class="pojem">head of state</b><span class="popis">King <b>Charles III</b>, represented by the Governor General</span></li>
+      <li><b class="pojem">government leader</b><span class="popis">the Prime Minister (Mark Carney became Prime Minister in 2025)</span></li>
+      <li><b class="pojem">parliament</b><span class="popis">the House of Commons and the Senate, on Parliament Hill in Ottawa</span></li>
+      <li><b class="pojem">national day</b><span class="popis"><b>Canada Day – 1 July</b> (1867)</span></li>
+      <li><b class="pojem">flag</b><span class="popis">the red <b>maple leaf</b> on a white square with red bars on both sides (since 1965)</span></li>
+      <li><b class="pojem">symbols</b><span class="popis">the maple leaf, the <b>beaver</b> (national animal), the <b>Mountie</b> (police officer of the RCMP in a red uniform), the loon</span></li>
+      <li><b class="pojem">anthem</b><span class="popis">O Canada</span></li>
+    </ul>
+  </section>
+  <section id="geografie">
+    <h2>GEOGRAPHY<small>zeměpis, hory, řeky</small></h2>
+    <ul>
+      <li><b class="pojem">location</b><span class="popis">the northern part of North America; the only neighbour is the USA (south and Alaska in the north-west)</span></li>
+      <li><b class="pojem">oceans</b><span class="popis">three oceans: the Atlantic, the Pacific and the Arctic Ocean; the longest coastline in the world</span></li>
+      <li><b class="pojem">border</b><span class="popis">the border with the USA is the longest border between two countries in the world</span></li>
+      <li><b class="pojem">highest mountain</b><span class="popis"><b>Mount Logan</b> in the Yukon, <b>5,959 m</b> – the second highest in North America</span></li>
+      <li><b class="pojem">longest river</b><span class="popis">the <b>Mackenzie River</b>; the St. Lawrence River connects the Great Lakes with the Atlantic</span></li>
+      <li><b class="pojem">lakes</b><span class="popis">more lakes than any other country; the Great Lakes are on the border with the USA</span></li>
+      <li><b class="pojem">mountains</b><span class="popis">the Rocky Mountains in the west</span></li>
+      <li><b class="pojem">climate</b><span class="popis">long, very cold winters and warm summers; the north is Arctic; the west coast (Vancouver) is mild and rainy</span></li>
+    </ul>
+  </section>
+  <section id="mesta">
+    <h2>CITIES<small>města</small></h2>
+    <ul>
+      <li><b class="pojem">Ottawa</b><span class="popis">the capital, Parliament Hill, the Rideau Canal (skating in winter)</span></li>
+      <li><b class="pojem">Toronto</b><span class="popis">the biggest city, the CN Tower (553 m)</span></li>
+      <li><b class="pojem">Montreal</b><span class="popis">the second biggest city, the biggest French-speaking city in North America</span></li>
+      <li><b class="pojem">Quebec City</b><span class="popis">an old French city with city walls</span></li>
+      <li><b class="pojem">Vancouver</b><span class="popis">a city between the sea and the mountains, Stanley Park</span></li>
+      <li><b class="pojem">Calgary</b><span class="popis">the Calgary Stampede – a big rodeo festival</span></li>
+    </ul>
+  </section>
+  <section id="mista">
+    <h2>PLACES TO VISIT<small>zajímavá místa</small></h2>
+    <ul>
+      <li><b class="pojem">Niagara Falls</b><span class="popis">huge waterfalls on the border with the USA; the Canadian part is the Horseshoe Falls</span></li>
+      <li><b class="pojem">Banff National Park</b><span class="popis">the Rocky Mountains, blue lakes like Lake Louise and Moraine Lake</span></li>
+      <li><b class="pojem">the CN Tower</b><span class="popis">a 553-metre tower in Toronto with a glass floor</span></li>
+      <li><b class="pojem">Old Quebec</b><span class="popis">the old town of Quebec City</span></li>
+      <li><b class="pojem">the Northern Lights</b><span class="popis">you can see them in the Yukon and the Northwest Territories</span></li>
+      <li><b class="pojem">the Bay of Fundy</b><span class="popis">the highest tides in the world</span></li>
+      <li><b class="pojem">Churchill</b><span class="popis">a town where you can see polar bears</span></li>
+      <li><b class="pojem">Whistler</b><span class="popis">a famous ski resort near Vancouver</span></li>
+    </ul>
+  </section>
+  <section id="lide">
+    <h2>FAMOUS PEOPLE<small>slavní lidé</small></h2>
+    <ul>
+      <li><b class="pojem">Justin Bieber, Celine Dion, Drake, The Weeknd, Shawn Mendes</b><span class="popis">singers</span></li>
+      <li><b class="pojem">Ryan Reynolds, Ryan Gosling, Jim Carrey</b><span class="popis">actors</span></li>
+      <li><b class="pojem">Wayne Gretzky</b><span class="popis">the greatest ice hockey player, called <i>The Great One</i></span></li>
+      <li><b class="pojem">Frederick Banting</b><span class="popis">discovered insulin (1921), won the Nobel Prize</span></li>
+      <li><b class="pojem">James Naismith</b><span class="popis">Canadian who invented basketball (1891)</span></li>
+      <li><b class="pojem">Alexander Graham Bell</b><span class="popis">invented the telephone (born in Scotland, lived in Canada and the USA)</span></li>
+      <li><b class="pojem">Terry Fox</b><span class="popis">ran across Canada with one leg to collect money for cancer research (1980)</span></li>
+      <li><b class="pojem">Margaret Atwood</b><span class="popis">writer (<i>The Handmaid's Tale</i>)</span></li>
+      <li><b class="pojem">Josef Škvorecký</b><span class="popis">Czech writer who lived in Toronto and published banned Czech books there</span></li>
+    </ul>
+  </section>
+  <section id="historie">
+    <h2>HISTORY<small>historie</small></h2>
+    <ul>
+      <li><b class="pojem">thousands of years ago</b><span class="popis">Indigenous peoples: First Nations, Inuit and Métis</span></li>
+      <li><b class="pojem">around 1000</b><span class="popis">Vikings came to Newfoundland (L'Anse aux Meadows)</span></li>
+      <li><b class="pojem">1534</b><span class="popis">Jacques Cartier claimed the land for France</span></li>
+      <li><b class="pojem">1608</b><span class="popis">Samuel de Champlain founded Quebec City – New France</span></li>
+      <li><b class="pojem">1759–1763</b><span class="popis">Britain won the war against France, Canada became British</span></li>
+      <li><b class="pojem">1 July 1867</b><span class="popis">Confederation – Canada became a country (Canada Day)</span></li>
+      <li><b class="pojem">1885</b><span class="popis">the railway across Canada was finished</span></li>
+      <li><b class="pojem">1965</b><span class="popis">the maple leaf flag</span></li>
+      <li><b class="pojem">1971</b><span class="popis">the first country with an official policy of multiculturalism</span></li>
+      <li><b class="pojem">1982</b><span class="popis">Canada got its own Constitution</span></li>
+      <li><b class="pojem">1999</b><span class="popis">the new territory Nunavut for the Inuit</span></li>
+    </ul>
+  </section>
+  <section id="kultura">
+    <h2>CULTURE, FOOD AND SPORT<small>kultura, jídlo, sport</small></h2>
+    <ul>
+      <li><b class="pojem">food</b><span class="popis"><b>poutine</b> (French fries with cheese curds and gravy, from Quebec), <b>maple syrup</b> (Canada makes most of the world's maple syrup), <b>tourtière</b> (a meat pie from Quebec), butter tarts, Tim Hortons coffee and doughnuts</span></li>
+      <li><b class="pojem">sport</b><span class="popis"><b>ice hockey</b> (the national winter sport, the NHL), lacrosse (the national summer sport), curling, skiing, skating, canoeing</span></li>
+      <li><b class="pojem">multiculturalism</b><span class="popis">people from all over the world live together; Indigenous peoples, French and British Canadians and many immigrants</span></li>
+      <li><b class="pojem">bilingual</b><span class="popis">signs, products and government services are in English and French</span></li>
+      <li><b class="pojem">Indigenous peoples</b><span class="popis">First Nations, Inuit (in the Arctic) and Métis; the old word <i>Indians</i> is not used today</span></li>
+    </ul>
+  </section>
+  <section id="doplnovacka" class="doplnovacka">
+    <h2>COMPLETE THE SENTENCES<small>doplň slova</small></h2><button type="button" class="zkousej">Zkoušej mě: schovat odpovědi</button>
+    <div class="qa"><p class="otazka">1. People in Quebec speak mostly ____.</p><p class="odpoved">People in Quebec speak mostly <b>French</b>.</p></div>
+    <div class="qa"><p class="otazka">2. Tourtière is a traditional ____ pie.</p><p class="odpoved">Tourtière is a traditional <b>meat</b> pie.</p></div>
+    <div class="qa"><p class="otazka">3. The ____ leaf is a national symbol of Canada.</p><p class="odpoved">The <b>maple</b> leaf is a national symbol of Canada.</p></div>
+    <div class="qa"><p class="otazka">4. Canada is known for its ____ with people from different cultures.</p><p class="odpoved">Canada is known for its <b>multiculturalism (diversity)</b> with people from different cultures.</p></div>
+    <div class="qa"><p class="otazka">5. Many Canadians enjoy winter sports like ____.</p><p class="odpoved">Many Canadians enjoy winter sports like <b>ice hockey, skiing and skating</b>.</p></div>
+  </section>
+  <section id="otazky">
+    <h2>TEST QUESTIONS<small>typické otázky s odpověďmi</small></h2><button type="button" class="zkousej">Zkoušej mě: schovat odpovědi</button>
+    <p class="vysvetleni">Odpovědi jsou celými větami, jak je chce učitel. U otázek na názor (<i>Example</i>) je jen příklad – řekni to po svém.</p>
+    <div class="qa"><p class="otazka">1. Where is Canada located?</p><p class="odpoved">Canada is located in North America, north of the United States. It is the second largest country in the world.</p></div>
+    <div class="qa"><p class="otazka">2. What is the capital city of Canada?</p><p class="odpoved">The capital city of Canada is Ottawa. The biggest city is Toronto.</p></div>
+    <div class="qa"><p class="otazka">3. What are the two official languages of Canada?</p><p class="odpoved">The two official languages are English and French.</p></div>
+    <div class="qa"><p class="otazka">4. In which province do most French speakers live?</p><p class="odpoved">Most French speakers live in the province of Quebec.</p></div>
+    <div class="qa"><p class="otazka">5. What kind of government does Canada have?</p><p class="odpoved">Canada is a parliamentary democracy and a constitutional monarchy. The head of state is King Charles III and the country is led by the Prime Minister.</p></div>
+    <div class="qa"><p class="otazka">6. Name three popular outdoor activities in Canada.</p><p class="odpoved">Popular outdoor activities are ice hockey, skiing and canoeing. Hiking and skating are popular too.</p></div>
+    <div class="qa"><p class="otazka">7. What is poutine?</p><p class="odpoved">Poutine is a dish from Quebec. It is French fries with cheese curds and gravy.</p></div>
+    <div class="qa"><p class="otazka">8. What is Canada's most popular national sport?</p><p class="odpoved">The most popular sport is ice hockey. Officially, ice hockey is the national winter sport and lacrosse is the national summer sport.</p></div>
+    <div class="qa"><p class="otazka">9. What is the meaning of the maple leaf on the flag?</p><p class="odpoved">The maple leaf is the national symbol of Canada. Maple trees grow all over the country, so the leaf stands for Canadian nature and for all Canadians. The flag has been used since 1965.</p></div>
+    <div class="qa"><p class="otazka">10. What makes Canada a multicultural country?</p><p class="odpoved">People from all over the world live in Canada – Indigenous peoples, descendants of French and British settlers and many immigrants. In 1971 Canada was the first country with an official multiculturalism policy.</p></div>
+    <div class="qa"><p class="otazka">11. Would you like to visit Canada? Why or why not?</p><p class="odpoved"><i>Example:</i> Yes, I would, because I would like to see the Rocky Mountains and Niagara Falls.</p></div>
+    <div class="qa"><p class="otazka">12. What would you like to see in Canada – nature, cities, or both?</p><p class="odpoved"><i>Example:</i> Both. I would like to see nature in Banff National Park and cities like Toronto and Vancouver.</p></div>
+    <div class="qa"><p class="otazka">13. Have you ever tried poutine or maple syrup?</p><p class="odpoved"><i>Example:</i> Yes, I have tried maple syrup on pancakes, but I have never tried poutine.</p></div>
+    <div class="qa"><p class="otazka">14. Do you think it's difficult to live in a very cold climate?</p><p class="odpoved"><i>Example:</i> Yes, I think it is difficult, because the winters are long and very cold, so you need warm clothes and a warm house.</p></div>
+    <div class="qa"><p class="otazka">15. Would you enjoy living in a bilingual country? Why?</p><p class="odpoved"><i>Example:</i> Yes, I would, because I could learn two languages. / No, I wouldn't, because speaking two languages every day would be hard for me.</p></div>
+    <div class="qa"><p class="otazka">16. What do you know about Canada's Indigenous peoples?</p><p class="odpoved">Indigenous peoples were the first people in Canada. There are three groups: First Nations, Inuit and Métis. The Inuit live in the Arctic north.</p></div>
+    <div class="qa"><p class="otazka">17. Which Canadian symbol do you like most – the beaver, the Mountie, or the maple leaf?</p><p class="odpoved"><i>Example:</i> I like the maple leaf most, because it is on the flag and it looks nice.</p></div>
+    <div class="qa"><p class="otazka">18. Do you think sports like ice hockey are important for national identity?</p><p class="odpoved"><i>Example:</i> Yes, I do. Ice hockey brings Canadians together and they are proud of their team.</p></div>
+    <div class="qa"><p class="otazka">19. What is one country that shows good multicultural harmony, in your opinion?</p><p class="odpoved"><i>Example:</i> I think it is Switzerland, because people with four different languages live there together peacefully.</p></div>
+    <div class="qa"><p class="otazka">20. What would you like to learn about Canadian culture?</p><p class="odpoved"><i>Example:</i> I would like to learn more about Indigenous culture and about Canadian traditions like Canada Day.</p></div>
+    <div class="qa"><p class="otazka">21. What is the highest mountain in Canada?</p><p class="odpoved">The highest mountain is Mount Logan in the Yukon. It is 5,959 metres high.</p></div>
+    <div class="qa"><p class="otazka">22. When is Canada Day?</p><p class="odpoved">Canada Day is on 1 July. On this day in 1867 Canada became a country.</p></div>
+  </section>
+  <section id="slovicka">
+    <h2>VOCABULARY<small>slovíčka</small></h2>
+    <ul>
+      <li><b class="pojem">province / territory</b><span class="popis">provincie / teritorium</span></li>
+      <li><b class="pojem">bilingual</b><span class="popis">dvojjazyčný</span></li>
+      <li><b class="pojem">multicultural</b><span class="popis">multikulturní</span></li>
+      <li><b class="pojem">Indigenous peoples</b><span class="popis">původní obyvatelé</span></li>
+      <li><b class="pojem">maple</b><span class="popis">javor</span></li>
+      <li><b class="pojem">maple syrup</b><span class="popis">javorový sirup</span></li>
+      <li><b class="pojem">beaver</b><span class="popis">bobr</span></li>
+      <li><b class="pojem">Mountie</b><span class="popis">kanadský jízdní policista</span></li>
+      <li><b class="pojem">cheese curds</b><span class="popis">kousky čerstvého sýra</span></li>
+      <li><b class="pojem">gravy</b><span class="popis">omáčka (z výpeku)</span></li>
+      <li><b class="pojem">meat pie</b><span class="popis">masový koláč</span></li>
+      <li><b class="pojem">settler</b><span class="popis">osadník</span></li>
+      <li><b class="pojem">immigrant</b><span class="popis">přistěhovalec</span></li>
+      <li><b class="pojem">tide</b><span class="popis">příliv a odliv</span></li>
+      <li><b class="pojem">Northern Lights</b><span class="popis">polární záře</span></li>
+      <li><b class="pojem">coastline</b><span class="popis">pobřeží</span></li>
+    </ul>
+  </section>
+  <section id="pozor">
+    <h2>WATCH OUT<small>na co si dát pozor</small></h2>
+    <p class="pozor">Hlavní město Kanady je <b>Ottawa</b>, ne Toronto, Montreal ani Vancouver.</p>
+    <p class="pozor">Píše se <b>Canada</b> bez <i>the</i>. Obyvatelé jsou <i>Canadians</i>, přídavné jméno <i>Canadian</i>.</p>
+    <p class="pozor">Pravopis: <b>Quebec</b>, <b>North America</b>, <b>ice hockey</b>, <b>English</b>, <b>French</b>, <b>maple</b>.</p>
+    <p class="pozor">Slovo <i>Indians</i> se o původních obyvatelích Kanady neříká. Správně je <b>Indigenous peoples</b> (First Nations, Inuit, Métis).</p>
+    <p class="pozor">Na otázku <i>Have you ever tried…?</i> odpovídej předpřítomným časem: <i>Yes, I <b>have</b> tried… / No, I <b>have never</b> tried…</i> Na <i>Would you like…?</i> odpovídej <i>Yes, I <b>would</b>. / No, I <b>wouldn't</b>.</i></p>
+  </section>
+  <p class="dalsi"><a href="../">← Všechny země</a><a href="../maturita/">Srovnání a maturita →</a></p>
+  <p class="zdroj">Vlajka: Wikimedia Commons, volné dílo. Počty obyvatel jsou zaokrouhlené (2025).</p>
+</main>
+<script>
+  // Zkoušej mě: odpovědi se rozmažou, kliknutím na odpověď se ukáže.
+  document.querySelectorAll(".zkousej").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var s = b.closest("section"), on = s.classList.toggle("schovane");
+      b.textContent = on ? "Ukázat všechny odpovědi" : "Zkoušej mě: schovat odpovědi";
+      s.querySelectorAll(".odpoved").forEach(function (o) { o.classList.remove("odkryta"); });
+    });
+  });
+  document.addEventListener("click", function (e) { var o = e.target.closest(".schovane .odpoved"); if (o) o.classList.add("odkryta"); });
+</script>
+</body>
+</html>
