@@ -1,11 +1,21 @@
-// Menu a vyhledávač pro stránky Školy (https://kojdad-alt.github.io/Skola/).
-// Na stránku se přidá jedním řádkem v <head>:  <script src="…/menu.js" defer></script>
+// Tahákárna (https://kojdad-alt.github.io/Skola/): horní lišta s menu, vyhledávačem a černým režimem.
+// Na stránku se přidá jedním řádkem na konec <head> (bez defer, ať černý režim neprobliká):  <script src="…/menu.js"></script>
+// Černý režim: data-theme="dark" na <html>, uložený v localStorage pod „psi-theme“ (stejně jako Počítačové sítě).
 // Vyhledávač si při prvním kliknutí do pole stáhne stránky označené „hledat“ a hledá v jejich textu
 // (bez háčků a čárek, malá i velká písmena stejně). Nová stránka = nový řádek v MENU.
 (function () {
   "use strict";
 
   var KOREN = new URL(".", document.currentScript.src).href;
+
+  // ---------- černý režim (hned, ještě před vykreslením stránky) ----------
+  function nastavMotiv(m, ulozit) {
+    document.documentElement.setAttribute("data-theme", m);
+    if (ulozit) { try { localStorage.setItem("psi-theme", m); } catch (e) {} }
+  }
+  var ulozeny = null;
+  try { ulozeny = localStorage.getItem("psi-theme"); } catch (e) {}
+  nastavMotiv(ulozeny || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"), false);
 
   var MENU = [
     { nazev: "IT", stranky: [
@@ -145,117 +155,146 @@
   }
 
   // ---------- vzhled ----------
+  // Barvy bere lišta z proměnných stránky (--karta, --text…), takže sedí ke světlému i černému režimu.
   var CSS = [
-    ".skm-lista{position:sticky;top:0;z-index:50;background:#fff;border-bottom:3px solid #e95420;box-shadow:0 1px 3px rgba(0,0,0,.08);font-family:system-ui,-apple-system,'Segoe UI',Ubuntu,sans-serif;font-size:16px;line-height:1.4;color:#16191d}",
-    ".skm-vnitrek{max-width:1000px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}",
-    ".skm-znacka{font-weight:800;font-size:1.05rem;color:#16191d;text-decoration:none;letter-spacing:.03em}",
+    ":root{--skm-mark:#ffd9b8}",
+    ":root[data-theme=dark]{color-scheme:dark;--pozadi:#121417;--karta:#1b1f25;--text:#e9eaec;--popis:#b9c1ca;--cara:#2c323a;--kod:#252a31;--akcent:#ff7a45;--akcent-text:#ff9a6b;--vysv:#2a1f19;--pozn:#21262d;--pozn-cara:#6b7785;--skm-mark:#7a3814}",
+    ":root[data-theme=dark] .pozor{background:#361d1d;border-left-color:#e57373}",
+    ":root[data-theme=dark] section{box-shadow:none;border:1px solid var(--cara)}",
+    ".skm-lista{position:sticky;top:0;z-index:50;background:var(--karta,#fff);color:var(--text,#16191d);border-bottom:3px solid var(--akcent,#e95420);box-shadow:0 1px 3px rgba(0,0,0,.08);font-family:system-ui,-apple-system,'Segoe UI',Ubuntu,sans-serif;font-size:16px;line-height:1.4}",
+    ".skm-vnitrek{max-width:1000px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}",
+    ".skm-znacka{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.1rem;color:inherit;text-decoration:none;letter-spacing:-.01em}",
+    ".skm-znacka img{width:28px;height:28px;display:block}",
     ".skm-hledat{flex:1 1 260px}",
-    ".skm-hledat input{box-sizing:border-box;width:100%;font:inherit;padding:7px 12px;border:1px solid #c9d0d8;border-radius:8px;background:#f3f5f8;color:inherit}",
-    ".skm-hledat input:focus{outline:2px solid #e95420;outline-offset:1px;background:#fff}",
-    ".skm-tlacitko{font:inherit;font-weight:700;padding:7px 14px;border:1px solid #c9d0d8;border-radius:8px;background:#fff;color:inherit;cursor:pointer}",
-    ".skm-tlacitko[aria-expanded=true]{background:#fff6ef;border-color:#e95420}",
+    ".skm-hledat input{box-sizing:border-box;width:100%;font:inherit;padding:7px 12px;border:1px solid var(--cara,#c9d0d8);border-radius:8px;background:var(--kod,#f3f5f8);color:inherit}",
+    ".skm-hledat input:focus{outline:2px solid var(--akcent,#e95420);outline-offset:1px}",
+    ".skm-tlacitko{font:inherit;font-weight:700;padding:7px 14px;border:1px solid var(--cara,#c9d0d8);border-radius:8px;background:transparent;color:inherit;cursor:pointer}",
+    ".skm-tlacitko:hover,.skm-tlacitko[aria-expanded=true]{background:var(--vysv,#fff6ef);border-color:var(--akcent,#e95420)}",
+    ".skm-motiv{padding:7px 11px;min-width:40px}",
     ".skm-okno{max-width:1000px;margin:0 auto;padding:0 16px 12px;max-height:70vh;overflow:auto}",
     ".skm-okno[hidden]{display:none}",
     ".skm-skupiny{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 24px}",
-    ".skm-nazev{font-weight:700;color:#b13d10;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;margin:10px 0 2px}",
-    ".skm-okno a{display:block;padding:7px 10px;border-radius:6px;color:#16191d;text-decoration:none}",
-    ".skm-okno a:hover,.skm-okno a:focus,.skm-okno a.skm-tady{background:#fff6ef}",
+    ".skm-nazev{font-weight:700;color:var(--akcent-text,#b13d10);font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;margin:10px 0 2px}",
+    ".skm-okno a{display:block;padding:7px 10px;border-radius:6px;color:inherit;text-decoration:none}",
+    ".skm-okno a:hover,.skm-okno a:focus,.skm-okno a.skm-tady{background:var(--vysv,#fff6ef)}",
     ".skm-okno a.skm-tady{font-weight:700}",
-    ".skm-vysl{border-top:1px solid #e2e6eb}",
-    ".skm-kde{display:block;font-size:.8rem;color:#5a6470}",
-    ".skm-okno mark{background:#ffd9b8;color:inherit;border-radius:3px;padding:0 1px}",
-    ".skm-info{padding:8px 10px;color:#5a6470}",
+    ".skm-vysl{border-top:1px solid var(--cara,#e2e6eb)}",
+    ".skm-kde{display:block;font-size:.8rem;color:var(--popis,#5a6470)}",
+    ".skm-okno mark{background:var(--skm-mark);color:inherit;border-radius:3px;padding:0 1px}",
+    ".skm-info{padding:8px 10px;color:var(--popis,#5a6470)}",
     ".skm-blik{animation:skm-blik 2.5s ease-out}",
     "[id]{scroll-margin-top:110px}",
-    "@keyframes skm-blik{0%,40%{background:#ffd9b8}100%{background:transparent}}",
-    "@media (max-width:700px){.skm-hledat{order:3;flex-basis:100%}.skm-tlacitko{margin-left:auto}}"
+    "@keyframes skm-blik{0%,40%{background:var(--skm-mark)}100%{background:transparent}}",
+    "@media (max-width:700px){.skm-hledat{order:3;flex-basis:100%}.skm-menu-tl{margin-left:auto}}"
   ].join("\n");
 
   var styl = document.createElement("style");
   styl.textContent = CSS;
   document.head.appendChild(styl);
-
-  var tady = bezIndexu(location.pathname);
-  var lista = document.createElement("header");
-  lista.className = "skm-lista";
-  lista.innerHTML =
-    '<div class="skm-vnitrek">' +
-      '<a class="skm-znacka" href="' + KOREN + '">ŠKOLA</a>' +
-      '<div class="skm-hledat"><input type="search" placeholder="Hledat (příkaz, kniha, pojem…)" aria-label="Hledat ve všech stránkách" autocomplete="off"></div>' +
-      '<button type="button" class="skm-tlacitko" aria-expanded="false">Menu</button>' +
-    '</div>' +
-    '<div class="skm-okno skm-menu" hidden><div class="skm-skupiny">' +
-      MENU.map(function (sk) {
-        return '<div><div class="skm-nazev">' + esc(sk.nazev) + '</div>' + sk.stranky.map(function (s) {
-          var url = new URL(s.u, KOREN);
-          var je = tady.indexOf(bezIndexu(url.pathname)) === 0;
-          return '<a href="' + url.href + '"' + (je ? ' class="skm-tady" aria-current="page"' : "") + ">" + esc(s.t) + "</a>";
-        }).join("") + "</div>";
-      }).join("") +
-    "</div></div>" +
-    '<div class="skm-okno skm-vysledky" hidden></div>';
-  document.body.insertBefore(lista, document.body.firstChild);
-
-  var pole = lista.querySelector("input");
-  var tlacitko = lista.querySelector(".skm-tlacitko");
-  var menu = lista.querySelector(".skm-menu");
-  var okno = lista.querySelector(".skm-vysledky");
-  var posledni = [];
-
-  function zavriMenu() { menu.hidden = true; tlacitko.setAttribute("aria-expanded", "false"); }
-
-  function vykresli() {
-    var q = pole.value.trim();
-    if (!q) { okno.hidden = true; okno.innerHTML = ""; return; }
-    zavriMenu();
-    okno.hidden = false;
-    if (!korpus) { okno.innerHTML = '<div class="skm-info">Načítám stránky…</div>'; nacti().then(vykresli); return; }
-    var r = hledej(q);
-    posledni = r.vys;
-    if (!r.vys.length) { okno.innerHTML = '<div class="skm-info">Nic jsem nenašel. Zkus jiné nebo kratší slovo.</div>'; return; }
-    okno.innerHTML = '<div class="skm-info">Nalezeno: ' + r.vys.length + (r.vys.length > MAX ? " (ukazuju prvních " + MAX + ")" : "") + "</div>" +
-      r.vys.slice(0, MAX).map(function (x, k) {
-        if (!x.v) return '<a class="skm-vysl" href="' + x.href + '"><span class="skm-kde">' + esc(x.kde) + " · stránka</span>" + zvyrazni(x.text, r.slova) + "</a>";
-        var v = x.v;
-        var kde = v.skupina + " · " + v.stranka + (v.nadpis ? " › " + v.nadpis : "");
-        return '<a class="skm-vysl" data-k="' + k + '" href="' + esc(odkaz(v, r.slova)) + '"><span class="skm-kde">' + esc(kde) + "</span>" + zvyrazni(useknout(v.text, r.slova), r.slova) + "</a>";
-      }).join("");
+  if (!document.querySelector("link[rel~=icon]")) {
+    document.head.insertAdjacentHTML("beforeend", '<link rel="icon" href="' + KOREN + 'vzhled/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="' + KOREN + 'vzhled/apple-touch-icon.png">');
   }
 
-  var cekej;
-  pole.addEventListener("input", function () { clearTimeout(cekej); cekej = setTimeout(vykresli, 120); });
-  pole.addEventListener("focus", function () { nacti(); if (pole.value.trim()) vykresli(); });
-  pole.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { pole.value = ""; vykresli(); pole.blur(); }
-    if (e.key === "Enter") { var a = okno.querySelector("a"); if (a) a.click(); }
-  });
+  function postav() {
+    var tady = bezIndexu(location.pathname);
+    var lista = document.createElement("header");
+    lista.className = "skm-lista";
+    lista.innerHTML =
+      '<div class="skm-vnitrek">' +
+        '<a class="skm-znacka" href="' + KOREN + '"><img src="' + KOREN + 'vzhled/favicon.svg" alt="">Tahákárna</a>' +
+        '<div class="skm-hledat"><input type="search" placeholder="Hledat (příkaz, kniha, pojem…)" aria-label="Hledat ve všech stránkách" autocomplete="off"></div>' +
+        '<button type="button" class="skm-tlacitko skm-menu-tl" aria-expanded="false">Menu</button>' +
+        '<button type="button" class="skm-tlacitko skm-motiv"></button>' +
+      '</div>' +
+      '<div class="skm-okno skm-menu" hidden><div class="skm-skupiny">' +
+        MENU.map(function (sk) {
+          return '<div><div class="skm-nazev">' + esc(sk.nazev) + '</div>' + sk.stranky.map(function (s) {
+            var url = new URL(s.u, KOREN);
+            var je = tady.indexOf(bezIndexu(url.pathname)) === 0;
+            return '<a href="' + url.href + '"' + (je ? ' class="skm-tady" aria-current="page"' : "") + ">" + esc(s.t) + "</a>";
+          }).join("") + "</div>";
+        }).join("") +
+      "</div></div>" +
+      '<div class="skm-okno skm-vysledky" hidden></div>';
+    document.body.insertBefore(lista, document.body.firstChild);
 
-  okno.addEventListener("click", function (e) {
-    var a = e.target.closest("a[data-k]");
-    if (!a) return;
-    var v = posledni[+a.getAttribute("data-k")].v;
-    if (bezIndexu(new URL(v.u, KOREN).pathname) !== tady) return;   // jiná stránka: normální odkaz
-    e.preventDefault();                                                // tahle stránka: dojet na místo a bliknout
-    var el = document.body.querySelectorAll(BLOKY)[v.i];
-    okno.hidden = true;
-    if (!el) return;
-    el.scrollIntoView({ block: "center" });
-    el.classList.remove("skm-blik"); void el.offsetWidth; el.classList.add("skm-blik");
-  });
+    var pole = lista.querySelector("input");
+    var tlacitko = lista.querySelector(".skm-menu-tl");
+    var motivTl = lista.querySelector(".skm-motiv");
+    var menu = lista.querySelector(".skm-menu");
+    var okno = lista.querySelector(".skm-vysledky");
+    var posledni = [];
 
-  tlacitko.addEventListener("click", function () {
-    var otevrit = menu.hidden;
-    okno.hidden = true;
-    menu.hidden = !otevrit;
-    tlacitko.setAttribute("aria-expanded", otevrit ? "true" : "false");
-  });
+    function popisMotivu() {
+      var tmavy = document.documentElement.getAttribute("data-theme") === "dark";
+      motivTl.textContent = tmavy ? "☀" : "☾";
+      motivTl.title = tmavy ? "Světlý režim" : "Černý režim";
+      motivTl.setAttribute("aria-label", motivTl.title);
+    }
+    popisMotivu();
+    motivTl.addEventListener("click", function () {
+      nastavMotiv(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
+      popisMotivu();
+    });
 
-  document.addEventListener("click", function (e) {
-    if (!lista.contains(e.target)) { zavriMenu(); okno.hidden = true; }
-  });
-  document.addEventListener("keydown", function (e) {
-    var pise = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
-    if (e.key === "/" && !pise) { e.preventDefault(); pole.focus(); }
-    if (e.key === "Escape") { zavriMenu(); okno.hidden = true; }
-  });
+    function zavriMenu() { menu.hidden = true; tlacitko.setAttribute("aria-expanded", "false"); }
+
+    function vykresli() {
+      var q = pole.value.trim();
+      if (!q) { okno.hidden = true; okno.innerHTML = ""; return; }
+      zavriMenu();
+      okno.hidden = false;
+      if (!korpus) { okno.innerHTML = '<div class="skm-info">Načítám stránky…</div>'; nacti().then(vykresli); return; }
+      var r = hledej(q);
+      posledni = r.vys;
+      if (!r.vys.length) { okno.innerHTML = '<div class="skm-info">Nic jsem nenašel. Zkus jiné nebo kratší slovo.</div>'; return; }
+      okno.innerHTML = '<div class="skm-info">Nalezeno: ' + r.vys.length + (r.vys.length > MAX ? " (ukazuju prvních " + MAX + ")" : "") + "</div>" +
+        r.vys.slice(0, MAX).map(function (x, k) {
+          if (!x.v) return '<a class="skm-vysl" href="' + x.href + '"><span class="skm-kde">' + esc(x.kde) + " · stránka</span>" + zvyrazni(x.text, r.slova) + "</a>";
+          var v = x.v;
+          var kde = v.skupina + " · " + v.stranka + (v.nadpis ? " › " + v.nadpis : "");
+          return '<a class="skm-vysl" data-k="' + k + '" href="' + esc(odkaz(v, r.slova)) + '"><span class="skm-kde">' + esc(kde) + "</span>" + zvyrazni(useknout(v.text, r.slova), r.slova) + "</a>";
+        }).join("");
+    }
+
+    var cekej;
+    pole.addEventListener("input", function () { clearTimeout(cekej); cekej = setTimeout(vykresli, 120); });
+    pole.addEventListener("focus", function () { nacti(); if (pole.value.trim()) vykresli(); });
+    pole.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { pole.value = ""; vykresli(); pole.blur(); }
+      if (e.key === "Enter") { var a = okno.querySelector("a"); if (a) a.click(); }
+    });
+
+    okno.addEventListener("click", function (e) {
+      var a = e.target.closest("a[data-k]");
+      if (!a) return;
+      var v = posledni[+a.getAttribute("data-k")].v;
+      if (bezIndexu(new URL(v.u, KOREN).pathname) !== tady) return;   // jiná stránka: normální odkaz
+      e.preventDefault();                                                // tahle stránka: dojet na místo a bliknout
+      var el = document.body.querySelectorAll(BLOKY)[v.i];
+      okno.hidden = true;
+      if (!el) return;
+      el.scrollIntoView({ block: "center" });
+      el.classList.remove("skm-blik"); void el.offsetWidth; el.classList.add("skm-blik");
+    });
+
+    tlacitko.addEventListener("click", function () {
+      var otevrit = menu.hidden;
+      okno.hidden = true;
+      menu.hidden = !otevrit;
+      tlacitko.setAttribute("aria-expanded", otevrit ? "true" : "false");
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!lista.contains(e.target)) { zavriMenu(); okno.hidden = true; }
+    });
+    document.addEventListener("keydown", function (e) {
+      var pise = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
+      if (e.key === "/" && !pise) { e.preventDefault(); pole.focus(); }
+      if (e.key === "Escape") { zavriMenu(); okno.hidden = true; }
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", postav);
+  else postav();
 })();
