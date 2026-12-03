@@ -58,6 +58,7 @@
     }).join("");
 
     sidebar.innerHTML = `
+      <a class="skola-zpet" href="../../">← Škola</a>
       <a class="brand" href="index.html">
         <span class="logo" aria-hidden="true">PSI</span>
         <span>Počítačové sítě<small>od nuly k maturitě</small></span>

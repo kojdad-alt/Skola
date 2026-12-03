@@ -738,3 +738,5 @@ tr:last-child td { border-bottom: 0; }
   padding: 0.45rem 0.55rem;
   font-family: var(--mono);
 }
+.skola-zpet { display: block; padding: 0 0.8rem 0.6rem; color: var(--sidebar-dim); font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+.skola-zpet:hover { color: var(--sidebar-ink); }
