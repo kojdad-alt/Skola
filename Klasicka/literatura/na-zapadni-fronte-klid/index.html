@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Na západní frontě klid – rozbor</title>
+  <script src="../../../menu.js?v=3"></script>
+  <style>
+    :root { --pozadi: #eef1f4; --karta: #ffffff; --text: #16191d; --popis: #2f3740; --cara: #e2e6eb; --kod: #f3f5f8; --akcent: #e95420; --akcent-text: #b13d10; --vysv: #fff6ef; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--pozadi); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Ubuntu, sans-serif; font-size: 18px; line-height: 1.5; }
+    main { max-width: 1000px; margin: 0 auto; padding: 26px 16px 56px; }
+    h1 { font-size: 1.9rem; margin: 0 0 12px; }
+    .uvod { margin: 0 0 26px; font-size: 1.05rem; color: var(--popis); }
+    section { background: var(--karta); border-radius: 12px; padding: 18px 22px 12px; margin: 0 0 18px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    h2 { font-size: 1.2rem; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 3px solid var(--akcent); display: inline-block; }
+    .vysvetleni { background: var(--vysv); border-left: 4px solid var(--akcent); border-radius: 6px; padding: 10px 14px; margin: 0 0 10px; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 4px 24px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--cara); }
+    li:first-child { border-top: 0; }
+    li.mezi { display: block; font-weight: 700; color: var(--akcent-text); padding-top: 16px; }
+    ul.body { list-style: disc; padding-left: 1.3em; margin: 0 0 8px; }
+    ul.body li { display: list-item; border-top: 0; padding: 4px 0; }
+    .pojem { justify-self: start; }
+    .popis { color: var(--popis); }
+    .pozor { background: #fdecea; border-left: 4px solid #c62828; border-radius: 6px; padding: 8px 12px; margin: 8px 0; }
+    .tab-obal { max-width: 100%; overflow-x: auto; }
+    table { border-collapse: collapse; margin: 6px 0 12px; width: 100%; }
+    th, td { text-align: left; padding: 7px 14px 7px 0; border-bottom: 1px solid var(--cara); vertical-align: baseline; }
+    th { font-size: .9rem; color: var(--popis); font-weight: 600; }
+    td:first-child { font-weight: 700; white-space: nowrap; }
+
+    /* knížky */
+    .obal { position: relative; display: block; aspect-ratio: 5 / 7; border-radius: 3px 9px 9px 3px; overflow: hidden; background: #cfc6b8;
+      box-shadow: 0 14px 28px rgba(0,0,0,.28), 0 2px 5px rgba(0,0,0,.22); }
+    .obal::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(90deg, rgba(0,0,0,.30) 0, rgba(255,255,255,.22) 2.5%, rgba(0,0,0,.08) 5%, transparent 10%); }
+    .obal img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .obal-slovnik { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #e9c87c;
+      font-family: Georgia, "Times New Roman", serif; background: repeating-linear-gradient(45deg, rgba(255,255,255,.035) 0 2px, transparent 2px 6px), #1d4a3b; }
+    .obal-slovnik::before { content: ""; position: absolute; inset: 9%; border: 2px solid rgba(233,200,124,.55); border-radius: 4px; }
+    .obal-slovnik .velke { font-size: 3.4em; line-height: 1; font-weight: 700; }
+    .obal-slovnik .titul { margin-top: .7em; font-size: .9em; font-weight: 700; letter-spacing: .2em; }
+    .obal-srovnani { display: grid; grid-template-columns: 1fr 1fr; }
+    .obal-srovnani img { object-position: left center; }
+    .obal-srovnani .vs { position: absolute; left: 50%; top: 50%; z-index: 1; transform: translate(-50%, -50%); width: 2.6em; height: 2.6em; border-radius: 50%;
+      display: grid; place-items: center; background: var(--akcent); color: #fff; font-weight: 800; box-shadow: 0 4px 12px rgba(0,0,0,.35); }
+
+    .police { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 30px 24px; }
+    .kniha { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+    .kniha .obal { transition: transform .2s ease; font-size: 16px; }
+    .kniha:hover .obal, .kniha:focus-visible .obal { transform: translateY(-5px) rotate(-1.2deg); }
+    .kniha:focus-visible { outline: none; }
+    .kniha .nazev { margin-top: 14px; font-weight: 700; font-size: 1.05rem; line-height: 1.25; }
+    .kniha .kdo { color: var(--popis); font-size: .92rem; }
+
+    .zpet { display: inline-block; margin: 0 0 14px; color: var(--akcent-text); font-weight: 600; text-decoration: none; }
+    .zpet:hover { text-decoration: underline; }
+    .hlava { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 26px; align-items: center; background: var(--karta); border: 1px solid var(--cara); border-radius: 14px; padding: 24px; margin: 0 0 14px; }
+    .hlava .obal { font-size: 13px; }
+    .nadtitul { margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .1em; color: var(--akcent-text); }
+    .hlava h1 { font-size: 2.3rem; line-height: 1.1; margin: 4px 0 4px; }
+    .hlava .kdo { margin: 0 0 10px; font-size: 1.1rem; color: var(--popis); }
+    .hlava .vysvetleni { margin: 12px 0 0; }
+    .stitky { display: flex; flex-wrap: wrap; gap: 6px; }
+    .stitky span { font-size: .78rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--kod); border: 1px solid var(--cara); color: var(--popis); }
+    .kapitoly { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+    .kapitoly a { font-size: .9rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: var(--karta); border: 1px solid var(--cara); color: inherit; text-decoration: none; }
+    .kapitoly a:hover { border-color: var(--akcent); color: var(--akcent-text); }
+    .dalsi { display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: space-between; margin: 22px 0 0; }
+    .dalsi a { color: var(--akcent-text); font-weight: 700; text-decoration: none; }
+    .zdroj { margin: 18px 0 0; font-size: .8rem; color: var(--popis); }
+    .zdroj a { color: inherit; }
+    @media (max-width: 700px) {
+      body { font-size: 17px; }
+      li { grid-template-columns: 1fr; }
+      section { padding: 14px 14px 8px; }
+      table { font-size: .9rem; }
+      td:first-child { white-space: normal; }
+      .police { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+      .hlava { grid-template-columns: 1fr; padding: 18px; gap: 16px; }
+      .hlava .obal { width: 140px; }
+      .hlava h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <a class="zpet" href="../">← Všechny knihy</a>
+  <header class="hlava">
+    <span class="obal"><img src="../obalky/na-zapadni-fronte-klid.jpg" alt=""></span>
+    <div>
+      <p class="nadtitul">ROZBOR KNIHY</p>
+      <h1>Na západní frontě klid</h1>
+      <p class="kdo">Erich Maria Remarque</p>
+      <div class="stitky"><span>1929</span><span>román</span><span>1. světová válka</span></div>
+      <p class="vysvetleni"><b>Jednou větou:</b> Devatenáctiletý Paul Bäumer jde se spolužáky rovnou ze školy do 1. světové války. Na frontě postupně umírají všichni jeho kamarádi a nakonec i on.</p>
+    </div>
+  </header>
+  <nav class="kapitoly"><a href="#udaje">Základní údaje</a><a href="#dej">Hlavní děj</a><a href="#postavy">Postavy</a><a href="#autor">O autorovi</a><a href="#obdobi">Autoři stejného období</a><a href="#pozor">Na co si dát pozor</a></nav>
+  <section id="udaje">
+    <h2>ZÁKLADNÍ ÚDAJE</h2>
+    <ul>
+      <li><b class="pojem">autor</b><span class="popis">Erich Maria Remarque (1898–1970), německý spisovatel</span></li>
+      <li><b class="pojem">vyšlo</b><span class="popis">1929 (v novinách na pokračování už koncem roku 1928)</span></li>
+      <li><b class="pojem">původní název</b><span class="popis"><i>Im Westen nichts Neues</i>, doslova „Na západě nic nového“</span></li>
+      <li><b class="pojem">období</b><span class="popis">meziválečná literatura, 1. polovina 20. století</span></li>
+      <li><b class="pojem">literární druh</b><span class="popis">epika</span></li>
+      <li><b class="pojem">žánr</b><span class="popis"><b>protiválečný (válečný) román</b>, 12 kapitol</span></li>
+      <li><b class="pojem">forma vyprávění</b><span class="popis">próza, <b>ich-forma</b> (vypráví Paul), většinou v přítomném čase. Jen poslední odstavec je v er-formě, protože Paul už je mrtvý</span></li>
+      <li><b class="pojem">umělecký směr</b><span class="popis"><b>realismus</b>, protiválečná literatura. Autor patří ke <b>ztracené generaci</b></span></li>
+      <li><b class="pojem">místo a čas</b><span class="popis">západní fronta ve Francii a Flandrech (Belgie), roky 1917–1918. Část děje doma v Německu, když má Paul dovolenou</span></li>
+      <li><b class="pojem">téma</b><span class="popis">život a smrt mladých vojáků v zákopech 1. světové války</span></li>
+      <li><b class="pojem">hlavní myšlenka</b><span class="popis">válka je nesmyslná a zničí celou generaci, i ty, kdo přežijí granáty. Nepřítel je taky jen člověk. Drží je nad vodou jen kamarádství</span></li>
+      <li><b class="pojem">úvod knihy</b><span class="popis">autor napíše, že kniha nechce nikoho obviňovat ani se zpovídat. Chce jen podat zprávu o generaci, kterou válka zničila, i když unikla granátům</span></li>
+      <li><b class="pojem">jazyk a styl</b><span class="popis">hovorový jazyk a vojenský slang, krátké věty, otevřené (naturalistické) popisy zranění a smrti. Střídají se boje a klidné chvíle s kamarády, k tomu Paulovy úvahy</span></li>
+    </ul>
+  </section>
+  <section id="dej">
+    <h2>HLAVNÍ DĚJ</h2>
+    <ul class="body">
+      <li>Třídní učitel <b>Kantorek</b> přemluví celou třídu, ať se přihlásí do války jako dobrovolníci. Kdo váhá, je za zbabělce. Josef Behm váhal nejdéle a padl mezi prvními.</li>
+      <li>Deset týdnů výcviku kluky šikanuje desátník <b>Himmelstoss</b>. Před odjezdem na frontu mu to oplatí: v noci ho chytí, přehodí mu přes hlavu prostěradlo a zbijí ho.</li>
+      <li>Kniha začíná kousek za frontou. Rota šla do boje se 150 muži a vrátilo se jich 80, takže je dvojitá porce jídla.</li>
+      <li>Spolužák <b>Franz Kemmerich</b> leží v polní nemocnici s uříznutou nohou a umírá. Jeho dobré boty dostane Müller, po Müllerově smrti Paul.</li>
+      <li>Na frontě: dělostřelecká palba, plyn, krysy v zákopech, útoky a protiútoky, hlad. Nováčci umírají, protože nic neumějí. Kat dokáže sehnat jídlo kdekoli, s Paulem si v noci upečou ukradenou husu.</li>
+      <li>Ve velké ofenzivě zemře <b>Haie Westhus</b>. Z roty zbude jen 32 mužů.</li>
+      <li>Paul dostane <b>dovolenou</b> a jede domů. Cítí se tam cizí: dospělí u piva radí, jak vyhrát válku, a o skutečné frontě nic nevědí. Matka má rakovinu. Kemmerichově matce Paul odpřisáhne, že syn zemřel hned a netrpěl, i když to není pravda.</li>
+      <li>Po dovolené hlídá v táboře na vřesovišti hladovějící <b>ruské zajatce</b> a vidí, že jsou to obyčejní lidé.</li>
+      <li>Zpátky na frontě se Paul při hlídce schová v kráteru od granátu. Skočí tam francouzský voják <b>Gérard Duval</b> a Paul ho bodne dýkou. Duval umírá několik hodin a Paul od něj nemůže odejít. V jeho peněžence najde fotku manželky a dcerky a pochopí, že nepřítel je stejný člověk jako on. Slíbí, že jeho rodině napíše.</li>
+      <li>Krátká klidná chvíle: parta hlídá zásoby v opuštěné vesnici a hoduje.</li>
+      <li>Při evakuaci vesnice jsou <b>Paul a Albert Kropp zraněni</b>. V nemocnici Albertovi uříznou nohu. Paul se uzdraví, dostane dovolenou a pak musí zpátky na frontu.</li>
+      <li>Rok 1918: Německo prohrává, vojáci hladovějí. <b>Detering</b> uteče domů (dezertuje), ale chytí ho. <b>Müller</b> zemře (světlice do břicha), <b>Leer</b> vykrvácí, padne i poručík <b>Bertinck</b>.</li>
+      <li><b>Kat</b> má rozstřílenou holeň a Paul ho nese na zádech na obvaziště. Cestou Kata zasáhne střepina do hlavy. Paul si toho nevšimne, dokud mu saniťák neřekne, že nese mrtvého.</li>
+      <li>Ze spolužáků zůstal na frontě Paul poslední. Na podzim 1918 se nadýchá plynu a dostane 14 dní volna. Všichni už čekají mír.</li>
+      <li><b>Paul padne v říjnu 1918</b>, měsíc před koncem války. Ten den byl na frontě takový klid, že vojenské hlášení napsalo jen „Na západní frontě klid“. Ve tváři měl klidný výraz, jako by byl rád, že je konec.</li>
+    </ul>
+  </section>
+  <section id="postavy">
+    <h2>POSTAVY</h2>
+    <ul>
+      <li><b class="pojem">Paul Bäumer</b><span class="popis">vypravěč, 19 let, citlivý, ve škole psal básně. Válka mu vezme mládí, víru v dospělé i budoucnost</span></li>
+      <li><b class="pojem">Stanislaus Katczinsky (Kat)</b><span class="popis">40 let, v civilu švec. Vůdce party, zkušený, sežene jídlo kdekoli. Pro Paula skoro jako otec</span></li>
+      <li><b class="pojem">Albert Kropp</b><span class="popis">spolužák a Paulův nejlepší kamarád, nejchytřejší z nich. Přijde o nohu</span></li>
+      <li><b class="pojem">Müller</b><span class="popis">spolužák, i na frontu si nosí učebnice, chce udělat maturitu. Zemře</span></li>
+      <li><b class="pojem">Leer</b><span class="popis">spolužák, má plnovous, rád mluví o holkách. Zemře</span></li>
+      <li><b class="pojem">Franz Kemmerich</b><span class="popis">spolužák, umře v nemocnici na začátku knihy. Jeho boty putují dál</span></li>
+      <li><b class="pojem">Josef Behm</b><span class="popis">spolužák, nechtěl do války, padl mezi prvními</span></li>
+      <li><b class="pojem">Tjaden</b><span class="popis">zámečník, hubený, ale největší jedlík v rotě. Nesnáší Himmelstosse</span></li>
+      <li><b class="pojem">Haie Westhus</b><span class="popis">rašelinář, obrovský silák. Zemře</span></li>
+      <li><b class="pojem">Detering</b><span class="popis">rolník, stýská se mu po ženě a statku. Dezertuje</span></li>
+      <li><b class="pojem">Himmelstoss</b><span class="popis">desátník, v civilu listonoš. Při výcviku kluky šikanuje. Na frontě je nejdřív zbabělý, pak se polepší</span></li>
+      <li><b class="pojem">Kantorek</b><span class="popis">třídní učitel, přemluvil třídu jít do války. Později ho samotného povolají a cvičí ho jeho bývalý žák Mittelstaedt</span></li>
+      <li><b class="pojem">Gérard Duval</b><span class="popis">francouzský voják, v civilu typograf. Paul ho zabije v kráteru</span></li>
+      <li><b class="pojem">Paulova rodina</b><span class="popis">nemocná matka, otec a sestra Erna</span></li>
+    </ul>
+  </section>
+  <section id="autor">
+    <h2>O AUTOROVI</h2>
+    <ul class="body">
+      <li>Vlastním jménem Erich Paul Remark, narodil se v Osnabrücku v Německu.</li>
+      <li>V 18 letech narukoval, v roce 1917 bojoval na západní frontě a byl těžce raněn střepinami. Do konce války ležel v nemocnici. Válku tedy zažil sám.</li>
+      <li>Po válce byl krátce učitelem, pak novinářem. Slavný se stal právě touto knihou.</li>
+      <li>Nacisti jeho knihy v roce 1933 pálili. Odešel do Švýcarska, v roce 1938 mu vzali německé občanství, žil v USA a nakonec znovu ve Švýcarsku. Jeho sestru Elfriede nacisti popravili.</li>
+      <li>Zemřel v roce 1970 v Locarnu ve Švýcarsku.</li>
+      <li>Další díla: <i>Cesta zpátky</i> (pokračování, návrat vojáků domů), <i>Tři kamarádi</i>, <i>Vítězný oblouk</i>, <i>Jiskra života</i>, <i>Čas žít, čas umírat</i>, <i>Noc v Lisabonu</i>.</li>
+    </ul>
+  </section>
+  <section id="obdobi">
+    <h2>AUTOŘI STEJNÉHO OBDOBÍ</h2>
+    <ul>
+      <li class="mezi">Světová literatura o 1. světové válce</li>
+      <li><b class="pojem">Ernest Hemingway</b><span class="popis"><i>Sbohem, armádo!</i> (1929, válka v Itálii)</span></li>
+      <li><b class="pojem">Henri Barbusse</b><span class="popis"><i>Oheň</i> (1916, francouzští vojáci v zákopech)</span></li>
+      <li><b class="pojem">Romain Rolland</b><span class="popis"><i>Petr a Lucie</i> (1920)</span></li>
+      <li><b class="pojem">Arnold Zweig</b><span class="popis"><i>Spor o seržanta Gríšu</i> (1927)</span></li>
+      <li><b class="pojem">F. Scott Fitzgerald</b><span class="popis"><i>Velký Gatsby</i> (1925, ztracená generace)</span></li>
+      <li class="mezi">Česká literatura</li>
+      <li><b class="pojem">Jaroslav Hašek</b><span class="popis"><i>Osudy dobrého vojáka Švejka za světové války</i> (1921–1923)</span></li>
+      <li><b class="pojem">Vladislav Vančura</b><span class="popis"><i>Pole orná a válečná</i> (1925)</span></li>
+      <li><b class="pojem">Karel Čapek</b><span class="popis"><i>Bílá nemoc</i> (1937), <i>Matka</i> (1938)</span></li>
+    </ul>
+  </section>
+  <section id="pozor">
+    <h2>NA CO SI DÁT POZOR</h2>
+    <p class="pozor"><b>Film z roku 2022 (Netflix) se od knihy hodně liší.</b> Paul tam padne 11. 11. 1918 chvíli před 11. hodinou, kdy začalo platit příměří. V knize padne v <b>říjnu 1918</b>. Některé postavy ve filmu umírají jinak. Uč se z knihy, ne z filmu.</p>
+    <p class="pozor"><b>Kat</b> nezemře na kulku v boji. Zasáhne ho střepina do hlavy, když ho Paul nese raněného na zádech.</p>
+    <p class="pozor">Název <i>Na západní frontě klid</i> je podle vojenského hlášení z Paulova posledního dne.</p>
+  </section>
+  <p class="dalsi"><a href="../">← Všechny knihy</a><a href="../starec-a-more/">Další kniha: Stařec a moře →</a></p>
+  <p class="zdroj">Foto obálky prvního vydání: H.-P. Haack, <a href="https://commons.wikimedia.org/wiki/File:Remarque_Im_Westen_nichts_Neues_1929.jpg">Wikimedia Commons</a>, licence <a href="https://creativecommons.org/licenses/by/3.0/deed.cs">CC BY 3.0</a> (oříznuto).</p>
+</main>
+</body>
+</html>

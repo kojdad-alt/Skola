@@ -1,6 +1,11 @@
 # ROZBORY KNIH
 
-Živě: https://kojdad-alt.github.io/Skola/Klasicka/literatura/
+Živě: https://kojdad-alt.github.io/Skola/Klasicka/literatura/ (polička s knihami, každá kniha má svou stránku)
+
+- [Na západní frontě klid](https://kojdad-alt.github.io/Skola/Klasicka/literatura/na-zapadni-fronte-klid/) – Erich Maria Remarque
+- [Stařec a moře](https://kojdad-alt.github.io/Skola/Klasicka/literatura/starec-a-more/) – Ernest Hemingway
+- [Srovnání obou knih](https://kojdad-alt.github.io/Skola/Klasicka/literatura/srovnani/)
+- [Slovníček pojmů](https://kojdad-alt.github.io/Skola/Klasicka/literatura/slovnicek/)
 
 ## 1. NA ZÁPADNÍ FRONTĚ KLID – ERICH MARIA REMARQUE
 
@@ -80,6 +85,12 @@
 - **Vladislav Vančura** – *Pole orná a válečná* (1925)
 - **Karel Čapek** – *Bílá nemoc* (1937), *Matka* (1938)
 
+### Na co si dát pozor
+
+- **Film z roku 2022 (Netflix) se od knihy hodně liší.** Paul tam padne 11. 11. 1918 chvíli před 11. hodinou, kdy začalo platit příměří. V knize padne v **říjnu 1918**. Některé postavy ve filmu umírají jinak. Uč se z knihy, ne z filmu.
+- **Kat** nezemře na kulku v boji. Zasáhne ho střepina do hlavy, když ho Paul nese raněného na zádech.
+- Název *Na západní frontě klid* je podle vojenského hlášení z Paulova posledního dne.
+
 ## 2. STAŘEC A MOŘE – ERNEST HEMINGWAY
 
 **Jednou větou:** Starý kubánský rybář Santiago chytí po 84 dnech bez úlovku obrovskou rybu. Tři dny s ní bojuje, ale cestou domů mu ji sežerou žraloci. Doveze jen kostru, a přesto neprohrál.
@@ -149,6 +160,12 @@
 - **George Orwell** – *Farma zvířat* (1945), *1984* (1949)
 - **Albert Camus** – *Cizinec* (1942), *Mor* (1947)
 
+### Na co si dát pozor
+
+- **Stařec a moře je novela, ne román.** Ryba je **marlín**, ne žralok a ne tuňák. Žraloci ji sežerou až cestou domů.
+- Stařec nechytal **84 dní**, rybu chytí **85. den**. Stařec se jmenuje **Santiago**, chlapec **Manolin**.
+- Stařec ve skutečnosti **neprohrál**. O rybu přišel, ale nevzdal se. To je hlavní myšlenka knihy.
+
 ## 3. SROVNÁNÍ OBOU KNIH
 
 | | Na západní frontě klid | Stařec a moře |
@@ -167,14 +184,6 @@
 
 **Společné:** Oba autoři zažili 1. světovou válku a byli v ní raněni. Oba se řadí ke ztracené generaci.
 
-## 4. NA CO SI DÁT POZOR
-
-- **Film z roku 2022 (Netflix) se od knihy hodně liší.** Paul tam padne 11. 11. 1918 chvíli před 11. hodinou, kdy začalo platit příměří. V knize padne v **říjnu 1918**. Některé postavy ve filmu umírají jinak. Uč se z knihy, ne z filmu.
-- **Kat** nezemře na kulku v boji. Zasáhne ho střepina do hlavy, když ho Paul nese raněného na zádech.
-- Název *Na západní frontě klid* je podle vojenského hlášení z Paulova posledního dne.
-- **Stařec a moře je novela, ne román.** Ryba je **marlín**, ne žralok a ne tuňák. Žraloci ji sežerou až cestou domů.
-- Stařec nechytal **84 dní**, rybu chytí **85. den**. Stařec se jmenuje **Santiago**, chlapec **Manolin**.
-- Stařec ve skutečnosti **neprohrál**. O rybu přišel, ale nevzdal se. To je hlavní myšlenka knihy.
 - Literární směr se v učebnicích píše různě. Většinou stačí **realismus + ztracená generace**, ale drž se toho, co říkal učitel.
 
 ## SLOVNÍČEK
@@ -193,3 +202,8 @@
 - **princip ledovce** – Hemingwayův styl: na povrchu je jen malá část (krátké věty, co se děje), většina významu je „pod vodou“ a čtenář si ji domyslí
 - **alegorie (podobenství)** – příběh, který má vedle doslovného i skrytý, obecný význam
 - **symbol** – věc, která znamená něco víc (lvi ve snu = mládí a síla)
+
+## Obrázky obálek
+
+- Foto obálky prvního vydání: H.-P. Haack, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Remarque_Im_Westen_nichts_Neues_1929.jpg), licence [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.cs) (oříznuto).
+- Obálka prvního vydání (Scribner, 1952) je volné dílo, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Old_Man_and_the_Sea_(1952)_front_cover,_first_edition.jpg) (oříznuto).

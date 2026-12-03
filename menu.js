@@ -1,5 +1,5 @@
 // Tahákárna (https://kojdad-alt.github.io/Skola/): horní lišta s menu, vyhledávačem a černým režimem.
-// Na stránku se přidá jedním řádkem na konec <head> (bez defer, ať černý režim neprobliká):  <script src="…/menu.js?v=2"></script>
+// Na stránku se přidá jedním řádkem na konec <head> (bez defer, ať černý režim neprobliká):  <script src="…/menu.js?v=3"></script>
 // Po změně menu.js zvýšit ?v= na všech stránkách, jinak prohlížeče až 10 minut drží starou verzi.
 // Černý režim: data-theme="dark" na <html>, uložený v localStorage pod „psi-theme“ (stejně jako Počítačové sítě).
 // Vyhledávač si při prvním kliknutí do pole stáhne stránky označené „hledat“ a hledá v jejich textu
@@ -28,7 +28,9 @@
       { t: "Jednoduchý web – černý", u: "IT/jednoduchy-web-cerny/" }
     ] },
     { nazev: "Klasická", stranky: [
-      { t: "Rozbory knih", u: "Klasicka/literatura/", hledat: true },
+      { t: "Rozbory knih", u: "Klasicka/literatura/", hledat: [
+        ["na-zapadni-fronte-klid/", "Na západní frontě klid"], ["starec-a-more/", "Stařec a moře"],
+        ["srovnani/", "Srovnání"], ["slovnicek/", "Slovníček"]] },
       { t: "Absolutní nula", u: "Klasicka/absolutni-nula/" }
     ] }
   ];
@@ -91,6 +93,7 @@
       sk.stranky.forEach(function (s) {
         if (s.hledat === true) ulohy.push(stahni(s.u, s.t, sk.nazev));
         else if (s.hledat === "kapitoly") ulohy.push(stahniKapitoly(s, sk.nazev));
+        else if (Array.isArray(s.hledat)) s.hledat.forEach(function (p) { ulohy.push(stahni(s.u + p[0], s.t + " · " + p[1], sk.nazev)); });
       });
     });
     nacitani = Promise.all(ulohy).then(function (vse) { korpus = [].concat.apply([], vse); return korpus; });
