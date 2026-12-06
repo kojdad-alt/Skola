@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Značky přednosti – autoškola</title>
+  <script src="../../menu.js?v=5"></script>
+  <style>
+    :root { --pozadi: #eef1f4; --karta: #ffffff; --text: #16191d; --popis: #2f3740; --cara: #e2e6eb; --kod: #f3f5f8; --akcent: #e95420; --akcent-text: #b13d10; --vysv: #fff6ef;
+            --trava: #cfe2c4; --asfalt: #6b7280; --carky: #ffffff; --kolej: #3d434b; }
+    :root[data-theme="dark"] { --trava: #1f2a22; --asfalt: #3b4149; --carky: #d7dbe0; --kolej: #9aa3ad; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--pozadi); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Ubuntu, sans-serif; font-size: 18px; line-height: 1.5; }
+    main { max-width: 1040px; margin: 0 auto; padding: 26px 16px 56px; }
+    h1 { font-size: 1.9rem; margin: 0 0 8px; }
+    .uvod { margin: 0 0 24px; font-size: 1.05rem; color: var(--popis); }
+    section { background: var(--karta); border-radius: 12px; padding: 18px 22px 14px; margin: 0 0 18px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    h2 { font-size: 1.2rem; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 3px solid var(--akcent); display: inline-block; }
+    .vysvetleni { background: var(--vysv); border-left: 4px solid var(--akcent); border-radius: 6px; padding: 10px 14px; margin: 0 0 10px; }
+    .pozor { background: #fdecea; border-left: 4px solid #c62828; border-radius: 6px; padding: 8px 12px; margin: 8px 0; }
+    ul.pravidla { list-style: none; margin: 0; padding: 0; }
+    ul.pravidla li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 18px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--cara); }
+    ul.pravidla li:first-child { border-top: 0; }
+    .par { font-size: .8rem; font-weight: 600; color: var(--popis); white-space: nowrap; }
+    ol.postup { margin: 0; padding-left: 1.4em; } ol.postup li { padding: 4px 0; }
+    .zpet { display: inline-block; margin: 0 0 14px; color: var(--akcent-text); font-weight: 600; text-decoration: none; }
+    .tema-hlava { display: flex; align-items: center; gap: 18px; margin: 0 0 14px; }
+    .tema-hlava img { width: 64px; height: 64px; flex: none; }
+    .tema-hlava p { margin: 0; color: var(--popis); }
+    .kapitoly { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+    .kapitoly a { font-size: .9rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: var(--karta); border: 1px solid var(--cara); color: inherit; text-decoration: none; }
+    .kapitoly a:hover { border-color: var(--akcent); color: var(--akcent-text); }
+    .dalsi { display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: space-between; margin: 22px 0 0; }
+    .dalsi a { color: var(--akcent-text); font-weight: 700; text-decoration: none; }
+    .zdroj { margin: 18px 0 0; font-size: .8rem; color: var(--popis); }
+
+    .scena { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 18px 24px; align-items: start; padding: 18px 0; border-top: 1px solid var(--cara); }
+    .scena:first-of-type { border-top: 0; }
+    .platno svg { width: 100%; height: auto; display: block; border-radius: 12px; }
+    .scena h3 { margin: 0 0 4px; font-size: 1.1rem; }
+    .otazka { margin: 0 0 12px; font-weight: 600; }
+    .ovladani { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+    .as-tl { font: inherit; font-size: .92rem; font-weight: 700; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--cara); background: var(--karta); color: inherit; cursor: pointer; }
+    .as-tl:hover { border-color: var(--akcent); }
+    .as-tl.as-hlavni { background: var(--akcent); border-color: var(--akcent); color: #fff; }
+    .as-tl[hidden] { display: none; }
+    ol.kroky { margin: 0 0 10px; padding-left: 1.4em; }
+    ol.kroky li { padding: 4px 8px; border-radius: 6px; transition: background .2s; }
+    ol.kroky li.ted { background: var(--vysv); }
+    ol.kroky.skryte li { filter: blur(6px); opacity: .5; user-select: none; }
+    .scena .par { display: block; }
+
+    .as-trava { fill: var(--trava); } .as-silnice { fill: var(--asfalt); } .as-ostruvek { fill: var(--trava); stroke: var(--carky); stroke-width: 2; }
+    .as-vyjezd { fill: var(--asfalt); opacity: .85; } .as-parkoviste { fill: var(--asfalt); opacity: .55; }
+    .as-obrubnik { stroke: var(--carky); stroke-width: 2; stroke-dasharray: 4 4; }
+    .as-stred { stroke: var(--carky); stroke-width: 2; stroke-dasharray: 12 10; } .as-plna { stroke: var(--carky); stroke-width: 2.5; }
+    .as-stop { stroke: var(--carky); stroke-width: 5; } .as-dej { stroke: var(--carky); stroke-width: 4; stroke-dasharray: 5 4; }
+    .as-kolej { fill: none; stroke: var(--kolej); stroke-width: 13; } .as-kolej-vnitrek { fill: none; stroke: var(--asfalt); stroke-width: 9; }
+    .as-trasa { fill: none; stroke-width: 3; stroke-dasharray: 2 6; stroke-linecap: round; opacity: .75; }
+    .as-karoserie { stroke: rgba(0,0,0,.45); stroke-width: 1.2; } .as-okno { fill: rgba(20,30,45,.55); }
+    .as-stitek { font: 800 14px system-ui, sans-serif; fill: #fff; stroke: rgba(0,0,0,.7); stroke-width: 3; paint-order: stroke; }
+    .as-blinkr { fill: #ffb020; animation: as-blik .7s steps(1) infinite; }
+    .as-majak { fill: #2f6fdf; animation: as-majak .5s steps(1) infinite; }
+    .as-prekazka { fill: #d9483b; } .as-prekazka-pruh { fill: #ffffff; }
+    .as-tabulka { fill: #fff; stroke: #222; stroke-width: 1; } .as-tab-hlavni { stroke: #111; stroke-width: 6; stroke-linecap: square; } .as-tab-vedlejsi { stroke: #555; stroke-width: 2; }
+    @keyframes as-blik { 50% { opacity: .15; } }
+    @keyframes as-majak { 50% { fill: #9fd0ff; } }
+
+    .police { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+    .tema { display: grid; grid-template-columns: 56px 1fr; gap: 4px 14px; align-content: start; padding: 18px; border-radius: 14px; background: var(--karta); border: 1px solid var(--cara); color: inherit; text-decoration: none; transition: transform .15s, border-color .15s; }
+    .tema:hover { transform: translateY(-2px); border-color: var(--akcent); }
+    .tema img { grid-row: span 2; width: 56px; height: 56px; }
+    .tema b { font-size: 1.08rem; } .tema span { color: var(--popis); font-size: .95rem; }
+    .znacky { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+    .znacka { display: grid; grid-template-columns: 64px 1fr; gap: 4px 14px; padding: 14px; border-radius: 12px; border: 1px solid var(--cara); }
+    .znacka img, .znacka svg, .znacka .bez { grid-row: span 3; width: 64px; height: 64px; }
+    .znacka .bez { display: grid; place-items: center; border: 2px dashed var(--cara); border-radius: 8px; font-size: .7rem; color: var(--popis); text-align: center; }
+    .znacka .kod { font-size: .78rem; font-weight: 700; color: var(--akcent-text); } .znacka b { line-height: 1.25; } .znacka span { font-size: .9rem; color: var(--popis); }
+    @media (max-width: 760px) {
+      body { font-size: 17px; }
+      section { padding: 14px 14px 10px; }
+      .scena { grid-template-columns: 1fr; }
+      ul.pravidla li { grid-template-columns: 1fr; }
+      .par { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <a class="zpet" href="../">← Autoškola</a>
+  <div class="tema-hlava"><img src="obr/p1.svg" alt=""><div><h1>Značky přednosti</h1><p>Co znamenají a co máš udělat.</p></div></div>
+  <section>
+    <h2>ZNAČKY</h2>
+    <div class="znacky">
+    <div class="znacka"><img src="obr/p1.svg" alt=""><span class="kod">P 1</span><b>Křižovatka s vedlejší pozemní komunikací</b><span>Mimo obec: jsi na hlavní, na příští křižovatce máš přednost.</span></div>
+    <div class="znacka"><img src="obr/p2.svg" alt=""><span class="kod">P 2</span><b>Hlavní pozemní komunikace</b><span>Jsi na hlavní – na nejbližší křižovatce máš přednost před vedlejšími.</span></div>
+    <div class="znacka"><img src="obr/p3.svg" alt=""><span class="kod">P 3</span><b>Konec hlavní pozemní komunikace</b><span>Na nejbližší křižovatce už na hlavní nejsi. Dívej se na další značky, jinak pravá ruka.</span></div>
+    <div class="znacka"><img src="obr/p4.svg" alt=""><span class="kod">P 4</span><b>Dej přednost v jízdě!</b><span>Jsi na vedlejší. Pusť všechny na hlavní, zastavit musíš jen když je potřeba.</span></div>
+    <div class="znacka"><span class="bez">obrázek chybí</span><span class="kod">P 5</span><b>Dej přednost v jízdě tramvaji!</b><span>Pusť tramvaj. Používá se hlavně mimo křižovatku.</span></div>
+    <div class="znacka"><img src="obr/p6.svg" alt=""><span class="kod">P 6</span><b>Stůj, dej přednost v jízdě!</b><span>Vždycky úplně zastav (u čáry nebo tam, odkud vidíš do křižovatky) a pusť všechny na hlavní.</span></div>
+    <div class="znacka"><img src="obr/p7.svg" alt=""><span class="kod">P 7</span><b>Přednost protijedoucích vozidel</b><span>Zúžený úsek: pusť protijedoucí, pokud se nemůžete bezpečně vyhnout.</span></div>
+    <div class="znacka"><img src="obr/p8.svg" alt=""><span class="kod">P 8</span><b>Přednost před protijedoucími vozidly</b><span>Zúžený úsek: máš přednost, protijedoucí tě musí pustit.</span></div>
+    <div class="znacka"><img src="obr/a3.svg" alt=""><span class="kod">A 3</span><b>Křižovatka</b><span>Upozornění na křižovatku bez značek přednosti – platí pravá ruka.</span></div>
+    <div class="znacka"><img src="obr/a4.svg" alt=""><span class="kod">A 4</span><b>Křižovatka s kruhovým objezdem</b><span>Upozornění, že se blížíš ke kruhovému objezdu.</span></div>
+    <div class="znacka"><img src="obr/c1.svg" alt=""><span class="kod">C 1</span><b>Kruhový objezd</b><span>Jeď po kruháči ve směru šipek. S P 4 nebo STOP pouštíš auta na kruháči.</span></div>
+    <div class="znacka"><img src="obr/a25.svg" alt=""><span class="kod">A 25</span><b>Tramvaj</b><span>Upozornění na místo, kde tramvaj křižuje tvoji cestu.</span></div>
+    <div class="znacka"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="3" fill="#fff" stroke="#222" stroke-width="2"/><path d="M32 32V58M32 32H6" stroke="#111" stroke-width="8"/><path d="M32 32V6M32 32H58" stroke="#111" stroke-width="3"/></svg><span class="kod">E 2</span><b>Tvar křižovatky</b><span>Dodatková tabulka: ukazuje tvar křižovatky, hlavní silnice je tlustá čára.</span></div>
+    </div>
+  </section>
+  <section>
+    <h2>POZOR</h2>
+    <p class="pozor">Značky přednosti platí <b>jen pro nejbližší křižovatku</b>. Semafor a policista platí víc než značky.</p>
+  </section>
+  <p class="dalsi"><a href="../">← Autoškola</a><a href="../pravidla/">Jak poznat, kdo jede první →</a></p>
+  <p class="zdroj">Značky P 1, P 4, P 6, A 3, A 4, A 25 a C 1: Wikimedia Commons, volná díla. P 2, P 3, P 7, P 8 a E 2 jsou překreslené. Významy podle vyhlášky č. 294/2015 Sb.</p>
+</main>
+
+</body>
+</html>
