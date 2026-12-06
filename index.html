@@ -38,6 +38,7 @@
     .karta:hover, .karta:focus-visible { transform: translateY(-2px); border-color: var(--akcent); box-shadow: 0 8px 22px rgba(0, 0, 0, .10); outline: none; }
     .ikona { grid-row: span 3; width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: var(--akcent); color: #fff; font: 700 .95rem/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: -.03em; }
     .klasicka .ikona { background: var(--zelena); }
+    .autoskola .ikona { background: #1f4fa3; }
     .ikona.cerna { background: #2b2f36; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
     .nazev { font-weight: 700; font-size: 1.08rem; line-height: 1.3; }
     .popis { color: var(--popis); font-size: .95rem; line-height: 1.45; }
@@ -55,7 +56,7 @@
       .heslo { font-size: 1.2rem; }
     }
   </style>
-  <script src="menu.js?v=4"></script>
+  <script src="menu.js?v=5"></script>
 </head>
 <body>
 <main>
@@ -127,6 +128,16 @@
       <span class="nazev">Absolutní nula</span>
       <span class="popis">Interaktivní prezentace: co je absolutní nula a proč jí nejde dosáhnout.</span>
       <span class="stitky"><span>fyzika</span><span>prezentace</span></span>
+    </a>
+  </div>
+
+  <h2>Autoškola</h2>
+  <div class="karty autoskola">
+    <a class="karta" href="Autoskola/">
+      <span class="ikona">P</span>
+      <span class="nazev">Přednost v jízdě</span>
+      <span class="popis">Pravá ruka, hlavní a vedlejší, odbočování, tramvaje, kruháč a značky. Křižovatky, které se samy projedou.</span>
+      <span class="stitky"><span>autoškola</span><span>18 situací</span><span>značky</span></span>
     </a>
   </div>
 
